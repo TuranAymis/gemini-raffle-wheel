@@ -3,6 +3,7 @@ import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef 
 import { WheelSegment } from '../types';
 import { audioManager } from '../utils/audio';
 import { WHEEL_CHROME, WHEEL_PALETTE, labelColorFor, type WheelTheme } from './wheelPalette';
+import { fitLabel, labelPlacement } from './wheelLabel';
 
 interface WheelProps {
   segments: WheelSegment[];
@@ -63,8 +64,6 @@ const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinnin
       const labelColor = labelColorFor(segment.color);
       ctx.save();
       ctx.translate(centerX, centerY);
-      ctx.rotate(startAngle + sliceAngle / 2);
-      ctx.textAlign = 'right';
       ctx.fillStyle = labelColor;
 
       // Responsive font size, never below 12px
@@ -74,11 +73,18 @@ const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinnin
       ctx.shadowBlur = labelColor === '#FFFFFF' ? 6 : 0;
       ctx.shadowColor = 'rgba(0,0,0,0.8)';
 
-      // Trim long labels
-      const label = segment.label.length > 15 ? segment.label.substring(0, 13) + '..' : segment.label;
+      // The label reads upright on either half of the wheel (docs/tasarim/tasarim-sistemi.md, 3.3).
+      const outer = radius - 40;
+      const placement = labelPlacement(startAngle + sliceAngle / 2, outer);
+      ctx.rotate(placement.rotation);
+      ctx.textAlign = placement.align;
+
+      // Long names end with "…" once they would reach the hub. The hub button covers 16% of the wheel's width.
+      const hubRadius = 0.08 * width;
+      const label = fitLabel(segment.label, Math.max(0, outer - hubRadius), (text) => ctx.measureText(text).width);
       // A label is left out when its slice is too narrow to hold the text (many slices): the full names stay in the list.
-      const arcWidth = sliceAngle * (radius - 40);
-      if (arcWidth >= fontSize * 1.4) ctx.fillText(label, radius - 40, fontSize / 3);
+      const arcWidth = sliceAngle * outer;
+      if (label && arcWidth >= fontSize * 1.4) ctx.fillText(label, placement.anchor, fontSize / 3);
       ctx.restore();
     });
 
