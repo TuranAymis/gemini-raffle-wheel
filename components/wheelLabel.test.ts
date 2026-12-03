@@ -24,6 +24,11 @@ describe('fitLabel', () => {
     expect(fitLabel('Ali Veli', 50, measure)).toBe('Ali…');
   });
 
+  it('never cuts a character in half: an emoji stays whole or goes', () => {
+    expect(fitLabel('😀abc', 30, measure)).toBe('😀…');
+    expect(fitLabel('😀abc', 20, measure)).toBe('…');
+  });
+
   it('keeps only the ellipsis when nothing else fits, and returns nothing when not even that fits', () => {
     expect(fitLabel('Pizza', 10, measure)).toBe(ELLIPSIS);
     expect(fitLabel('Pizza', 5, measure)).toBe('');

@@ -5,14 +5,21 @@
 
 export const ELLIPSIS = '…';
 
+/** User-perceived characters, so an emoji or accented letter is never cut in half. */
+const graphemes = (text: string): string[] =>
+  typeof Intl !== 'undefined' && 'Segmenter' in Intl
+    ? Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text), (part) => part.segment)
+    : Array.from(text);
+
 /**
  * The label, shortened with "…" when it does not fit in `maxWidth` (in the units `measure` returns).
- * A label that fits is returned whole. Returns '' when not even the ellipsis fits.
+ * A label that fits is returned whole. Cuts only between characters. Returns '' when not even the ellipsis fits.
  */
 export function fitLabel(label: string, maxWidth: number, measure: (text: string) => number): string {
   if (measure(label) <= maxWidth) return label;
-  for (let end = label.length - 1; end > 0; end--) {
-    const candidate = label.slice(0, end).trimEnd() + ELLIPSIS;
+  const parts = graphemes(label);
+  for (let end = parts.length - 1; end > 0; end--) {
+    const candidate = parts.slice(0, end).join('').trimEnd() + ELLIPSIS;
     if (measure(candidate) <= maxWidth) return candidate;
   }
   return measure(ELLIPSIS) <= maxWidth ? ELLIPSIS : '';
