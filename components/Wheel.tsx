@@ -1,9 +1,6 @@
 
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from 'react';
 import { WheelSegment } from '../types';
-import { audioManager } from '../utils/audio';
-import { WHEEL_CHROME, WHEEL_PALETTE, labelColorFor, type WheelTheme } from './wheelPalette';
-import { fitLabel, labelPlacement } from './wheelLabel';
 import {
   SPIN_EASE,
   SPIN_EASE_REDUCED,
@@ -14,6 +11,9 @@ import {
   spinDuration,
   targetRotation,
 } from '../utils/motion';
+import { audioManager } from '../utils/audio';
+import { WHEEL_CHROME, WHEEL_PALETTE, labelColorFor, type WheelTheme } from './wheelPalette';
+import { fitLabel, labelPlacement } from './wheelLabel';
 
 interface WheelProps {
   segments: WheelSegment[];
