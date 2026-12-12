@@ -56,6 +56,7 @@ test('@regression other changes on the page do not restart the undo offer', asyn
   await options.leaveMessage();
   await page.clock.runFor(3000);
   await page.getByRole('combobox').selectOption('tr');
+  await expect(page.getByRole('button', { name: 'Geri al' })).toBeVisible();
   await page.clock.runFor(3000);
   await expect(page.getByRole('button', { name: 'Geri al' })).toHaveCount(0);
 });
