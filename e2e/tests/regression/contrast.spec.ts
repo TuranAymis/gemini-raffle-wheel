@@ -34,4 +34,16 @@ for (const theme of ['light', 'dark'] as const) {
     await wheel.openFromNav('Past results');
     expect.soft(await lowContrast(page), 'past results').toEqual([]);
   });
+
+  test(`@regression ${theme} theme: text contrast on the empty state and its messages`, async ({ page }) => {
+    const wheel = new WheelPage(page);
+    await wheel.useTheme(theme);
+    await wheel.open();
+    await wheel.askToClear();
+    await page.getByRole('button', { name: 'Yes, clear', exact: true }).click();
+    await expect(page.getByTestId('empty-wheel')).toBeVisible();
+    expect.soft(await lowContrast(page), 'empty state with the undo offer').toEqual([]);
+    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    expect.soft(await lowContrast(page), 'error message').toEqual([]);
+  });
 }
