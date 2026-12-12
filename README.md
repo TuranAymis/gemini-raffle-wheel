@@ -1,22 +1,19 @@
 ## Canlı Proje Özeti
 
-> Son güncelleme: 2026-12-02. Kaynak: GitHub Projects "Otonom Yazılım Merkezi" (bu repo için görev sayımı) ve Notion ana sayfası.
+**Durum (12 Aralık 2026):** Yayında (Cloudflare Workers), testte. Ana ekran, seçenek listesi, geçmiş ve sonuç penceresi otomatik testlerden geçti; SEO içeriği canlıda. Kalan işler çoğunlukla elle görsel/davranış onayı. GitHub'da 8 açık issue var.
 
-### Durum
-Testte. Ana ekran, seçenek listesi, geçmiş ve sonuç penceresi 390 px testlerinden geçti; SEO içeriği canlıda.
+**Son Tamamlananlar:**
+- Çark etiketleri okunur: sol yarıda dik, kısaltmada "…", karakter ortasından kesmeden (PR #17, `[KURALA] [02]`, 3 Aralık).
+- Çark page object'i ve smoke/regression E2E (PR #16, `[KURALA] [01]`, 3 Aralık).
+- Notion analizi repoya taşındı, canlı özet eklendi (PR #15, 2 Aralık).
+- Elle doğrulama issue'ları kapandı: altı dilde metinler, dil seçici ve Japonca/Çince, SEO yönlendirmeleri, Hazır Şablonlar (`[KURALA] [10]`, `[12]`–`[14]`, 3 Aralık).
 
-### Son Tamamlananlar
-- Ana ekran, seçenek listesi, geçmiş ve sonuç penceresi 390 px testlerinden geçti
-- Klavye odağı ve Esc ile kapanma davranışları otomatik testlerle kontrol edildi
-- Varsayılan dil İngilizce; beş dil desteği ve SEO içeriği canlıda
-
-### Senden Beklenenler
-- Aday değişiklikler ayrı dallarda hazır; ana dala alınması onay bekliyor (Esc onay penceresi düzeltmesi dahil)
-- Japonca ve Çince çevirilerin ana dil kullanıcısı tarafından gözden geçirilmesi
-- Search Console ve ölçüm işleri; bildirim (toast) davranışının elle kontrolü
-- Tarayıcı dilinin otomatik algılanıp algılanmayacağı kararı
-
-**Görev sayımı (14 issue):** Fikir 0 · Sırada 2 · Karar Bekliyor 12 · Engelli 0 · Tamamlandı 0
+**Senden Beklenenler:**
+- Görsel onaylar: erişilebilirlik renkleri (`[KURALA] [04]`), boş durum ve Geri al (`[06]`), seçenek ekleme/içe aktarma (`[07]`), paylaşım alanı (`[08]`), hareket ve reduced-motion (`[09]`).
+- PRD kararları: şablonlar, geçmiş sınırı, font (`[KURALA] [03]`); tasarım testi başarısızlıkları (`[05]`).
+- Bildirim (toast) davranışının elle kontrolü (`[KURALA] [11]`).
+- `main`'e merge Cloudflare'e yayın yapar: PR'ları sen onaylayıp merge edersin.
+- TODO (Turan): Tarayıcı dilinin otomatik algılanıp algılanmayacağı kararı (issue'su yok).
 
 Ayrıntılı iş analizi: [`docs/PRODUCT_ANALYSIS.md`](docs/PRODUCT_ANALYSIS.md)
 
@@ -40,9 +37,7 @@ Eğlenceli ve sarkaztik bir çarkı döndür, kimin "kovulduğunu" öğren!
    npm install
    ```
 
-2. `GEMINI_API_KEY` değerini [.env.local](.env.local) dosyasında ayarla (Gemini API anahtarı)
-
-3. Uygulamayı çalıştır:
+2. Uygulamayı çalıştır:
    ```bash
    npm run dev
    ```

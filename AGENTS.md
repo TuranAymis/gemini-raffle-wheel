@@ -1,0 +1,42 @@
+# Kurala (gemini-raffle-wheel)
+
+Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rastgele bir seçenek seç. Hesapsız ve sunucusuz; veriler yalnız tarayıcıda (`localStorage`) saklanır, paylaşım bağlantısı listeyi URL hash'inde taşır. Altı dil (varsayılan İngilizce; Türkçe, Deutsch, Español, 日本語, 中文), hazır şablonlar ve geçmiş sonuçlar.
+
+## Stack
+- React 19 + TypeScript 5.8, Vite 6, Tailwind CSS 3 (build, CDN yok), self-host fontlar (`@fontsource`)
+- Çark: HTML5 Canvas (`components/Wheel.tsx`); efekt: `canvas-confetti`; Excel içe aktarma: `read-excel-file`
+- Test: Vitest (birim), Playwright (E2E, page object; `@smoke` / `@regression`)
+- Yayın: Cloudflare Workers (yalnız statik varlıklar, `wrangler.jsonc`, Worker adı `kurala`), `.github/workflows/deploy.yml` ile
+- Ölçüm: Umami (`index.html`, `data-exclude-hash="true"`); reklam alanları onaya bağlı (`ads/`)
+- Paket yöneticisi: npm (`package-lock.json`), Node 22
+
+## Komutlar
+- Kurulum: `npm ci`
+- Çalıştır: `npm run dev` (port 3000)
+- Test: `npm test` (Vitest); `npm run test:e2e` (Playwright; production build'i derleyip 4173'te sunar), `npm run test:e2e:smoke`, `npm run test:e2e:regression`
+- Tip kontrolü: `npx tsc --noEmit` (script yok)
+- Build: `npm run build` (Vite + `scripts/build-locale-pages.mjs` ile `/tr/` ve `/en/` sayfaları)
+- Çeviri mesajları: `npm run i18n` (`scripts/build-messages.mjs`)
+- CI (`.github/workflows/ci.yml`): PR'da ve `main`'e push'ta `npm ci`, `tsc`, `test`, `build`; deploy adımı yok.
+
+## Yapı (kök dizinde düz yapı, `src/` yok)
+- `App.tsx`, `index.tsx` — uygulama girişi; `components/` — çark, paneller, diyaloglar, `AdSlot`, `ConsentBanner`
+- `utils/` — seçenekler, CSV/Excel içe aktarma, paylaşım, geçmiş, kontrast, ses
+- `i18n/` — dil mesajları ve dil yolu; metin kaynağı `docs/tasarim/metin-sozlugu.md`
+- `templates/` — hazır şablon verisi (`docs/sablonlar/hazir-sablonlar.json`)
+- `theme/` — tasarım token'ları; `ads/` — reklam ve onay mantığı
+- `e2e/` — `pages/` (page object), `tests/smoke/`, `tests/regression/`, `fixtures.ts`
+- `public/` — favicon, manifest, `og-image.png`, `sitemap.xml`, `ads.txt`
+
+## Konvansiyonlar
+- Sonuç, dönüş sonrası belirlenen dilime denk gelir; bu temel davranış korunur.
+- Paylaşılan çark içeriği analitiğe gönderilmez (korunan karar; `data-exclude-hash="true"` ve E2E testi).
+- Seçilen dil yalnız tarayıcıda saklanır, paylaşım bağlantısına eklenmez.
+- Erişilebilirlik: metin kontrastı 4.5:1, kontrol kenarlığı 3:1, 44px dokunma hedefi, `Esc` ile kapatma.
+- Tasarım kaynakları: `docs/tasarim/tasarim-sistemi.md`, `docs/tasarim/stitch-incelemesi.md`.
+- Uygulama Gemini API kullanmıyor; `GEMINI_API_KEY` tanımı 12.12.2026'da kaldırıldı, yeni bir anahtar ekleme.
+- Repo herkese açık: `.env*`, anahtar ve kimlik bilgisi commit edilmez.
+
+## Dokümantasyon
+- Canlı durum: `README.md` başındaki "Canlı Proje Özeti".
+- İş analizi: `docs/PRODUCT_ANALYSIS.md`; teknik şartnameler: `docs/specs/`; kararlar: `docs/DECISIONS.md`.
