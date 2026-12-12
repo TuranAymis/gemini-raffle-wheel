@@ -37,9 +37,7 @@ Eğlenceli ve sarkaztik bir çarkı döndür, kimin "kovulduğunu" öğren!
    npm install
    ```
 
-2. `GEMINI_API_KEY` değerini [.env.local](.env.local) dosyasında ayarla (Gemini API anahtarı)
-
-3. Uygulamayı çalıştır:
+2. Uygulamayı çalıştır:
    ```bash
    npm run dev
    ```

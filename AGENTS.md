@@ -34,7 +34,7 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 - Seçilen dil yalnız tarayıcıda saklanır, paylaşım bağlantısına eklenmez.
 - Erişilebilirlik: metin kontrastı 4.5:1, kontrol kenarlığı 3:1, 44px dokunma hedefi, `Esc` ile kapatma.
 - Tasarım kaynakları: `docs/tasarim/tasarim-sistemi.md`, `docs/tasarim/stitch-incelemesi.md`.
-- `vite.config.ts` hâlâ `GEMINI_API_KEY` tanımlıyor ama uygulama kodu Gemini kullanmıyor; yeni bir anahtar ekleme.
+- Uygulama Gemini API kullanmıyor; `GEMINI_API_KEY` tanımı 12.12.2026'da kaldırıldı, yeni bir anahtar ekleme.
 - Repo herkese açık: `.env*`, anahtar ve kimlik bilgisi commit edilmez.
 
 ## Dokümantasyon
