@@ -45,7 +45,7 @@ const TemplatesDialog: React.FC<TemplatesDialogProps> = ({ locale, t, hasOptions
               {t('templates.replace')}
             </button>
           </div>
-          <button type="button" onClick={() => setChosen(null)} className="min-h-[44px] px-sm text-ink-secondary hover:text-ink">
+          <button type="button" onClick={() => setChosen(null)} className="min-h-[44px] rounded-control px-sm text-ink-secondary hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
             {t('common.cancel')}
           </button>
         </div>

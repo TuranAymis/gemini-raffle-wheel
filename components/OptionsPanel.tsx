@@ -48,7 +48,7 @@ const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
             type="button"
             onClick={onCloseSheet}
             aria-label={t('common.closeButton')}
-            className="md:hidden min-w-[44px] min-h-[44px] rounded-control bg-surface-muted text-ink-secondary"
+            className="md:hidden min-w-[44px] min-h-[44px] rounded-control bg-surface-muted text-ink-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             ✕
           </button>
@@ -82,7 +82,7 @@ const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
             onChange={(event) => onNewNameChange(event.target.value)}
             placeholder={t('input.placeholder')}
             aria-label={t('action.addOption')}
-            className="min-h-[48px] flex-1 min-w-0 rounded-control border border-line-control bg-surface-muted px-md text-body-md text-ink placeholder:text-ink-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            className="min-h-[48px] flex-1 min-w-0 rounded-control border border-line-control bg-surface px-md text-body-md text-ink placeholder:text-ink-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           />
           <button
             type="submit"
@@ -102,7 +102,7 @@ const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
               onImport(event.target.files?.[0]);
               event.target.value = '';
             }}
-            className="block w-full min-h-[44px] text-body-sm text-ink-secondary file:mr-sm file:min-h-[44px] file:rounded-control file:border-0 file:bg-surface-muted file:px-md file:text-ink file:font-semibold"
+            className="block w-full min-h-[44px] rounded-control text-body-sm text-ink-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus file:mr-sm file:min-h-[44px] file:rounded-control file:border-0 file:bg-surface-muted file:px-md file:text-ink file:font-semibold"
           />
           <p className="text-label-sm text-ink-secondary">{t('import.hint')}</p>
         </div>

@@ -27,7 +27,8 @@ const HouseCard: React.FC<{ ad: HouseAd; t: Translate }> = ({ ad, t }) => (
   >
     <span className="font-display text-headline-sm">{t(`ads.${ad.id}.title` as MessageKey)}</span>
     <span className="text-body-sm text-ink-secondary">{t(`ads.${ad.id}.text` as MessageKey)}</span>
-    <span className="text-label-md text-primary">{t(`ads.${ad.id}.cta` as MessageKey)} →</span>
+    {/* primary-hover, not primary: the link colour must reach 4.5:1 on the muted ad background in the dark theme. */}
+    <span className="text-label-md text-primary-hover">{t(`ads.${ad.id}.cta` as MessageKey)} →</span>
   </a>
 );
 

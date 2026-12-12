@@ -39,7 +39,7 @@ const TopBar: React.FC<TopBarProps> = ({ t, locale, onLocale, theme, onToggleThe
           onChange={(event) => {
             if (isLocale(event.target.value)) onLocale(event.target.value);
           }}
-          className="min-h-[44px] rounded-control border border-line-control bg-surface-muted px-sm text-label-md text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          className="min-h-[44px] rounded-control border border-line-control bg-surface px-sm text-label-md text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
           {LOCALES.map((code) => (
             <option key={code} value={code}>{MESSAGES['lang.name'][code]}</option>
