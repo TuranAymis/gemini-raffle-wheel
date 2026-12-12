@@ -5,7 +5,7 @@ import Wheel, { type WheelHandle } from './components/Wheel';
 import confetti from 'canvas-confetti';
 import { EXAMPLE_OPTIONS, MAX_OPTIONS, addOptions } from './utils/options';
 import { UnsupportedFileError, namesFromFile } from './utils/importFile';
-import { optionsFromHash, shareUrl } from './utils/share';
+import { optionsFromHash, shareBase, shareUrl } from './utils/share';
 import { loadOptions, saveOptions } from './utils/storage';
 import { addToHistory, loadHistory, saveHistory, type HistoryEntry } from './utils/history';
 import { WHEEL_PALETTE, assignSliceColors } from './components/wheelPalette';
@@ -57,6 +57,11 @@ const App: React.FC = () => {
     toParticipants(addOptions([], startingNames()).list)
   );
   const [newName, setNewName] = useState('');
+  const [openedFromLink] = useState(() => optionsFromHash(window.location.hash) !== null);
+  // A new number for every copied link (0: none), so copying again restarts the two seconds.
+  const [linkCopied, setLinkCopied] = useState(0);
+  // The link that could not be copied, shown for copying by hand.
+  const [uncopiedLink, setUncopiedLink] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ text: string; tone: 'ok' | 'error' } | null>(null);
   const [result, setResult] = useState<WheelSegment | null>(null);
   const [isSpinning, setIsSpinning] = useState(false);
@@ -99,6 +104,13 @@ const App: React.FC = () => {
     const timer = window.setTimeout(() => setNotice(null), notice.tone === 'error' ? 6000 : 4000);
     return () => window.clearTimeout(timer);
   }, [notice]);
+
+  // The share button shows a check mark for two seconds after copying.
+  useEffect(() => {
+    if (!linkCopied) return;
+    const timer = window.setTimeout(() => setLinkCopied(0), 2000);
+    return () => window.clearTimeout(timer);
+  }, [linkCopied]);
 
   // The slices, one per option, with their colors. The list dots use the same colors, so they always match the wheel.
   const wheel = useMemo(() => {
@@ -165,6 +177,8 @@ const App: React.FC = () => {
   }, [sheetOpen]);
 
   const names = participants.map((p) => p.name);
+  // Null when the list does not fit in a link.
+  const shareLink = shareUrl(shareBase(window.location), names);
 
   /** Every change to the list goes through here, so the list is always saved in this browser. */
   const commit = (next: Participant[]) => {
@@ -249,16 +263,18 @@ const App: React.FC = () => {
   };
 
   const shareWheel = async () => {
-    const link = shareUrl(window.location.href.split('#')[0]!, names);
-    if (!link) {
+    if (!shareLink) {
       showNotice(t('share.tooLong'), 'error');
       return;
     }
     try {
-      await navigator.clipboard.writeText(link);
+      await navigator.clipboard.writeText(shareLink);
+      setUncopiedLink(null);
+      setLinkCopied((n) => n + 1);
       showNotice(t('share.copied'));
     } catch {
-      window.prompt(t('share.prompt'), link);
+      setUncopiedLink(shareLink);
+      showNotice(t('share.failed'), 'error');
     }
   };
 
@@ -337,6 +353,9 @@ const App: React.FC = () => {
         <section aria-labelledby="wheel-heading" className="md:col-span-7 flex flex-col items-center">
           <h1 id="wheel-heading" className="sr-only">{t('app.name')}</h1>
           <p className="mb-md text-center text-body-md text-ink-secondary">{t('app.tagline')}</p>
+          {openedFromLink && (
+            <p className="mb-md rounded-card bg-tint px-md py-sm text-center text-body-sm text-ink-tint">{t('share.opened')}</p>
+          )}
 
           <Wheel
             ref={wheelRef}
@@ -379,6 +398,10 @@ const App: React.FC = () => {
             sheetOpen={sheetOpen}
             onCloseSheet={() => setSheetOpen(false)}
             shareDisabled={participants.length === 0}
+            shareCopied={linkCopied > 0}
+            shareTooLong={shareLink === null}
+            // A link for an older list is not shown: it would open the wrong options.
+            uncopiedLink={uncopiedLink === shareLink ? uncopiedLink : null}
           />
           <div className="mt-lg">
             <AdSlot key={`side-${consent}`} placement="sidebar" t={t} consent={consent} />

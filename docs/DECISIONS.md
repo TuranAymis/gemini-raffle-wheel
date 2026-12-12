@@ -7,6 +7,7 @@ Yalnız repoda yazılı ya da kodda/git geçmişinde görünen kararlar. Yeni te
 | – | React 19 + TypeScript + Vite; çark HTML5 Canvas | Tarayıcıda, sunucusuz çark | – | `package.json`, `components/Wheel.tsx`, `docs/PRODUCT_ANALYSIS.md` 2.2 |
 | – | Hesap ve sunucu yok; veri `localStorage`, paylaşım listesi URL hash'inde | Hesapsız, gizlilik dostu kullanım | Sunucu/veritabanı (kapsam dışı) | `docs/PRODUCT_ANALYSIS.md` 2.2, 2.7 |
 | 13.11.2026 | Varsayılan dil İngilizce; altı dil; seçilen dil yalnız tarayıcıda, paylaşım bağlantısına eklenmez | Uluslararası kullanım | Tarayıcı dilini otomatik algılama (karar bekliyor) | `docs/PRODUCT_ANALYSIS.md` 2.6 |
+| 12.12.2026 | Paylaşım bağlantısı her zaman kök adresten (`/#list=`) kurulur; kopyalanamazsa bağlantı panelde salt okunur alanda gösterilir ve `share.failed` metni bu alanı işaret eder | `/tr/` yolu dili alıcıya taşıyordu; adres çubuğunda paylaşım bağlantısı yok | `window.location.href` tabanı; bağlantıyı adres çubuğuna yazmak (yenilemede kayıtlı listeyi ezer) | `utils/share.ts`, `components/OptionsPanel.tsx`, issue #8 |
 | – | Başlık fontu Plus Jakarta Sans, gövde Inter (PRD'deki Space Grotesk yerine) | Tasarım sistemi birleştirmesi | Space Grotesk | `docs/PRODUCT_ANALYSIS.md` 2.3, 2.4 (onay bekliyor) |
 | 13.11.2026 | Reklam alanları kullanıcı onayına bağlı | Onaysız reklam/çerez yüklememek | – | commit `81dd9c5`, `ads/consent.ts` |
 | 16.11.2026 | Türkçe ve İngilizce için ayrı sayfalar (`/tr/`, `/en/`) | SEO | Tek sayfa | commit `99752f7`, `scripts/build-locale-pages.mjs` |

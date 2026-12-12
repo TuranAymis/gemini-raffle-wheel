@@ -14,6 +14,7 @@
 - PRD kararları: şablonlar, geçmiş sınırı, font (`[KURALA] [03]`); tasarım testi başarısızlıkları (`[05]`).
 - Bildirim (toast) davranışının elle kontrolü (`[KURALA] [11]`).
 - `main`'e merge Cloudflare'e yayın yapar: PR'ları sen onaylayıp merge edersin.
+- Paylaşım alanı hazır (`[KURALA] [08]`): PR'da görünümü ve yeni "kopyalanamadı" metnini kontrol edip onaylarsan merge et.
 - TODO (Turan): Tarayıcı dilinin otomatik algılanıp algılanmayacağı kararı (issue'su yok).
 
 Ayrıntılı iş analizi: [`docs/PRODUCT_ANALYSIS.md`](docs/PRODUCT_ANALYSIS.md)

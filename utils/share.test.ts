@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_SHARE_LENGTH, decodeOptions, encodeOptions, optionsFromHash, shareUrl } from './share';
+import { MAX_SHARE_LENGTH, decodeOptions, encodeOptions, optionsFromHash, shareBase, shareUrl } from './share';
 
 describe('share links', () => {
   it('round-trip the names, Turkish letters and emoji included', () => {
@@ -11,6 +11,11 @@ describe('share links', () => {
     const url = shareUrl('https://example.test/', ['Messi', 'Ronaldo']);
     expect(url).not.toBeNull();
     expect(optionsFromHash(new URL(url!).hash)).toEqual(['Messi', 'Ronaldo']);
+  });
+
+  it('start at the root, without the language path, the query or an older list', () => {
+    const current = new URL('https://example.test/tr/?ref=mail#list=abc');
+    expect(shareUrl(shareBase(current), ['Messi'])).toBe(`https://example.test/#list=${encodeOptions(['Messi'])}`);
   });
 
   it('refuse a list too long for an address', () => {

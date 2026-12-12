@@ -23,12 +23,17 @@ interface OptionsPanelProps {
   sheetOpen: boolean;
   onCloseSheet: () => void;
   shareDisabled: boolean;
+  /** The link was just copied: the share button shows a check mark. */
+  shareCopied: boolean;
+  shareTooLong: boolean;
+  /** The share link to copy by hand, when the clipboard refused it. */
+  uncopiedLink: string | null;
 }
 
 /** The option list: add, import, actions and the list itself. */
 const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
   (
-    { t, participants, colorById, newName, onNewNameChange, onAdd, onImport, onTemplates, onExamples, onShare, onClear, onRemove, onDismissTip, showTip, sheetOpen, onCloseSheet, shareDisabled },
+    { t, participants, colorById, newName, onNewNameChange, onAdd, onImport, onTemplates, onExamples, onShare, onClear, onRemove, onDismissTip, showTip, sheetOpen, onCloseSheet, shareDisabled, shareCopied, shareTooLong, uncopiedLink },
     inputRef
   ) => {
     const empty = participants.length === 0;
@@ -110,9 +115,45 @@ const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
         <div className="flex flex-wrap gap-xs">
           <ActionButton onClick={onTemplates}>{t('templates.title')}</ActionButton>
           <ActionButton onClick={onExamples}>{t('action.examples')}</ActionButton>
-          <ActionButton onClick={onShare} disabled={shareDisabled}>{t('action.share')}</ActionButton>
+          <ActionButton onClick={onShare} disabled={shareDisabled}>
+            <span className="relative inline-flex items-center justify-center">
+              {/* The label stays in place, unseen, so the button keeps its name and width. */}
+              <span className={shareCopied ? 'opacity-0' : undefined}>{t('action.share')}</span>
+              {shareCopied && (
+                <svg
+                  aria-hidden="true"
+                  data-testid="share-copied-icon"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="absolute h-5 w-5 text-success"
+                >
+                  <path d="m4.5 10.5 3.5 3.5 7.5-8" />
+                </svg>
+              )}
+            </span>
+          </ActionButton>
           {!empty && <ActionButton onClick={onClear} danger>{t('action.clear')}</ActionButton>}
         </div>
+
+        {shareTooLong && <p className="text-body-sm text-warning">{t('share.tooLong')}</p>}
+
+        {uncopiedLink && (
+          <div className="space-y-xs">
+            <label className="block text-label-md text-ink" htmlFor="share-link">{t('share.prompt')}</label>
+            <input
+              id="share-link"
+              type="text"
+              readOnly
+              value={uncopiedLink}
+              onFocus={(event) => event.target.select()}
+              className="min-h-[44px] w-full rounded-control border border-line-control bg-surface px-md text-body-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            />
+          </div>
+        )}
 
         {empty ? (
           <div className="rounded-card border border-dashed border-line-control p-lg text-center">
