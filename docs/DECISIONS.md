@@ -15,5 +15,7 @@ Yalnız repoda yazılı ya da kodda/git geçmişinde görünen kararlar. Yeni te
 | 24.11.2026 | Ölçüm Umami ile; paylaşılan çark içeriği analitiğe gitmez (`data-exclude-hash`) | Gizlilik; korunan karar | – | commit `5235de0`, `7d42c9a`, `index.html`, `docs/PRODUCT_ANALYSIS.md` 2.7 |
 | 03.12.2026 | E2E page object ve `@smoke` / `@regression` ayrımı | Test planı (POM) | – | PR #16, `e2e/` |
 | 12.12.2026 | PR'larda ayrı, yalnız kalite kontrolü yapan CI (`ci.yml`) | `deploy.yml` yalnız `main` push'unda çalışıyor, PR'lar doğrulanmıyordu | – | `.github/workflows/ci.yml` |
+| 12.12.2026 | Geri al yalnız son değişiklik için; silinen seçenek, listeden çıkarılan kazanan ve temizlenen liste aynı bildirimle geri alınır | Tasarım sistemi 6, 7.3, 7.6 ve 9; tek bildirim alanı var | Geri alma yığını ya da üst üste iki bildirim | `utils/undo.ts`, `components/Toast.tsx`, issue #6 |
 
 TODO (Turan): "–" tarihli kararların tarihi repoda yazılı değil. Şablon listesi, geçmiş sınırı (50) ve başlık fontu onayı açık (`[KURALA] [03]`).
+TODO (Turan): temizleme onayı metni "Bu işlem geri alınamaz" diyor (`clear.body`), ardından "Geri al" sunuluyor; tasarım sistemi 7.5 ikisini de istiyor. Metnin değişip değişmeyeceği açık.
