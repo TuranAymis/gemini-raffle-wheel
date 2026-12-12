@@ -36,6 +36,30 @@ test('@regression the undo offer closes after 5 seconds', async ({ page }) => {
   await expect(options.undo).toHaveCount(0);
 });
 
+test('@regression a repeated message gets its full time again', async ({ page }) => {
+  const add = page.getByRole('button', { name: 'Add', exact: true });
+  const message = page.getByText('Please enter a name.');
+  await add.click();
+  await page.clock.runFor(3000);
+  await add.click();
+  await page.mouse.move(0, 0);
+  // The first message would be gone by now (6 seconds for an error); the second one is not.
+  await page.clock.runFor(4000);
+  await expect(message).toBeVisible();
+  await page.clock.runFor(3000);
+  await expect(message).toHaveCount(0);
+});
+
+test('@regression other changes on the page do not restart the undo offer', async ({ page }) => {
+  const options = new OptionsPanelPage(page);
+  await options.clear();
+  await options.leaveMessage();
+  await page.clock.runFor(3000);
+  await page.getByRole('combobox').selectOption('tr');
+  await page.clock.runFor(3000);
+  await expect(page.getByRole('button', { name: 'Geri al' })).toHaveCount(0);
+});
+
 for (const hold of ['hover', 'focus'] as const) {
   test(`@regression the undo offer waits while it has ${hold}`, async ({ page }) => {
     const options = new OptionsPanelPage(page);

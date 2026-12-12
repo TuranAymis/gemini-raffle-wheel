@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 
 export interface ToastProps {
+  /** A new value for every message shown, also when the text repeats: it starts the timer again. */
+  message: object;
   text: string;
   tone: 'ok' | 'error';
   closeLabel: string;
@@ -15,20 +17,19 @@ const DELAY = { ok: 4000, error: 6000, action: 5000 };
  * A short message at the bottom of the screen. It closes by itself, but not while the pointer is over it or the
  * keyboard focus is inside it: someone is still reading it or reaching for its button.
  */
-const Toast: React.FC<ToastProps> = ({ text, tone, closeLabel, onClose, action }) => {
+const Toast: React.FC<ToastProps> = ({ message, text, tone, closeLabel, onClose, action }) => {
   const ref = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const delay = action ? DELAY.action : DELAY[tone];
 
-  // The timer starts again for every new message, also when the same text is shown twice.
   useEffect(() => {
     let timer = window.setTimeout(function close() {
       if (ref.current?.matches(':hover, :focus-within')) timer = window.setTimeout(close, 1000);
       else onCloseRef.current();
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [text, tone, action, delay]);
+  }, [message, delay]);
 
   return (
     <div

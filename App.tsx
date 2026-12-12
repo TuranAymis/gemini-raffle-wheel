@@ -410,6 +410,7 @@ const App: React.FC = () => {
 
       {notice && (
         <Toast
+          message={notice}
           text={notice.text}
           tone={notice.tone}
           closeLabel={t('common.closeButton')}
