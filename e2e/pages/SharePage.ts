@@ -29,6 +29,10 @@ export class SharePage {
     return this.page.getByRole('region', { name: /^Options/ });
   }
 
+  get options() {
+    return this.panel.getByRole('listitem');
+  }
+
   button(name = 'Share') {
     return this.page.getByRole('button', { name, exact: true });
   }
