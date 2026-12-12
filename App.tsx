@@ -57,11 +57,6 @@ const App: React.FC = () => {
     toParticipants(addOptions([], startingNames()).list)
   );
   const [newName, setNewName] = useState('');
-  const [openedFromLink] = useState(() => optionsFromHash(window.location.hash) !== null);
-  // A new number for every copied link (0: none), so copying again restarts the two seconds.
-  const [linkCopied, setLinkCopied] = useState(0);
-  // The link that could not be copied, shown for copying by hand.
-  const [uncopiedLink, setUncopiedLink] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ text: string; tone: 'ok' | 'error' } | null>(null);
   const [result, setResult] = useState<WheelSegment | null>(null);
   const [isSpinning, setIsSpinning] = useState(false);
@@ -72,6 +67,11 @@ const App: React.FC = () => {
   const [showTip, setShowTip] = useState(() => !tipAlreadySeen() && participants.length > 0);
   const [history, setHistory] = useState<HistoryEntry[]>(loadHistory);
   const [historyError, setHistoryError] = useState(false);
+  const [openedFromLink] = useState(() => optionsFromHash(window.location.hash) !== null);
+  // A new number for every copied link (0: none), so copying again restarts the two seconds.
+  const [linkCopied, setLinkCopied] = useState(0);
+  // The link that could not be copied, shown for copying by hand.
+  const [uncopiedLink, setUncopiedLink] = useState<string | null>(null);
 
   const [consent, setConsent] = useState<Consent | null>(readConsent);
   const answerConsent = (answer: Consent) => {
@@ -92,6 +92,13 @@ const App: React.FC = () => {
     saveTheme(theme);
   }, [theme]);
 
+  // The share button shows a check mark for two seconds after copying.
+  useEffect(() => {
+    if (!linkCopied) return;
+    const timer = window.setTimeout(() => setLinkCopied(0), 2000);
+    return () => window.clearTimeout(timer);
+  }, [linkCopied]);
+
   // A shared link's names are kept in this browser too, like any other change to the list.
   useEffect(() => {
     const shared = optionsFromHash(window.location.hash);
@@ -104,13 +111,6 @@ const App: React.FC = () => {
     const timer = window.setTimeout(() => setNotice(null), notice.tone === 'error' ? 6000 : 4000);
     return () => window.clearTimeout(timer);
   }, [notice]);
-
-  // The share button shows a check mark for two seconds after copying.
-  useEffect(() => {
-    if (!linkCopied) return;
-    const timer = window.setTimeout(() => setLinkCopied(0), 2000);
-    return () => window.clearTimeout(timer);
-  }, [linkCopied]);
 
   // The slices, one per option, with their colors. The list dots use the same colors, so they always match the wheel.
   const wheel = useMemo(() => {
