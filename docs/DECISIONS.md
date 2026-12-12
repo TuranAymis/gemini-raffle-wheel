@@ -1,0 +1,19 @@
+# Kararlar
+
+Yalnız repoda yazılı ya da kodda/git geçmişinde görünen kararlar. Yeni teknik kararlar bu tabloya eklenir.
+
+| Tarih | Karar | Neden | Alternatif | Kaynak |
+| --- | --- | --- | --- | --- |
+| – | React 19 + TypeScript + Vite; çark HTML5 Canvas | Tarayıcıda, sunucusuz çark | – | `package.json`, `components/Wheel.tsx`, `docs/PRODUCT_ANALYSIS.md` 2.2 |
+| – | Hesap ve sunucu yok; veri `localStorage`, paylaşım listesi URL hash'inde | Hesapsız, gizlilik dostu kullanım | Sunucu/veritabanı (kapsam dışı) | `docs/PRODUCT_ANALYSIS.md` 2.2, 2.7 |
+| 13.11.2026 | Varsayılan dil İngilizce; altı dil; seçilen dil yalnız tarayıcıda, paylaşım bağlantısına eklenmez | Uluslararası kullanım | Tarayıcı dilini otomatik algılama (karar bekliyor) | `docs/PRODUCT_ANALYSIS.md` 2.6 |
+| – | Başlık fontu Plus Jakarta Sans, gövde Inter (PRD'deki Space Grotesk yerine) | Tasarım sistemi birleştirmesi | Space Grotesk | `docs/PRODUCT_ANALYSIS.md` 2.3, 2.4 (onay bekliyor) |
+| 13.11.2026 | Reklam alanları kullanıcı onayına bağlı | Onaysız reklam/çerez yüklememek | – | commit `81dd9c5`, `ads/consent.ts` |
+| 16.11.2026 | Türkçe ve İngilizce için ayrı sayfalar (`/tr/`, `/en/`) | SEO | Tek sayfa | commit `99752f7`, `scripts/build-locale-pages.mjs` |
+| 18.11.2026 | Tailwind build ve self-host fontlar, CDN yok | Performans ve dış bağımlılığı azaltmak | Tailwind/Google Fonts CDN | commit `7a5cf24` |
+| 18.11.2026 | Cloudflare Workers (yalnız statik varlık) ve GitHub Actions ile `main` push'unda deploy; Wrangler 4 | Wrangler 3 `main`'siz projeyi reddediyor | – | commit `c460969`, `f38c699`, `.github/workflows/deploy.yml`, `wrangler.jsonc` |
+| 24.11.2026 | Ölçüm Umami ile; paylaşılan çark içeriği analitiğe gitmez (`data-exclude-hash`) | Gizlilik; korunan karar | – | commit `5235de0`, `7d42c9a`, `index.html`, `docs/PRODUCT_ANALYSIS.md` 2.7 |
+| 03.12.2026 | E2E page object ve `@smoke` / `@regression` ayrımı | Test planı (POM) | – | PR #16, `e2e/` |
+| 12.12.2026 | PR'larda ayrı, yalnız kalite kontrolü yapan CI (`ci.yml`) | `deploy.yml` yalnız `main` push'unda çalışıyor, PR'lar doğrulanmıyordu | – | `.github/workflows/ci.yml` |
+
+TODO (Turan): "–" tarihli kararların tarihi repoda yazılı değil. Şablon listesi, geçmiş sınırı (50) ve başlık fontu onayı açık (`[KURALA] [03]`).
