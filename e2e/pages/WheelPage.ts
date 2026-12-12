@@ -7,6 +7,11 @@ import { expect, type Page } from '@playwright/test';
 export class WheelPage {
   constructor(private readonly page: Page) {}
 
+  /** Picks the theme before the page loads, the same way a saved choice would. */
+  async useTheme(theme: 'light' | 'dark') {
+    await this.page.addInitScript((value) => localStorage.setItem('kurala-theme', value), theme);
+  }
+
   async open() {
     await this.page.goto('/');
     await expect(this.page.getByRole('heading', { level: 1, name: 'Kurala' })).toBeAttached();
@@ -14,6 +19,26 @@ export class WheelPage {
 
   private get optionInput() {
     return this.page.getByPlaceholder(/^Add an option/);
+  }
+
+  /** Opens a window from the top navigation, e.g. "Past results", and waits for it. */
+  async openFromNav(name: string) {
+    await this.page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
+    await expect(this.page.getByRole('dialog', { name })).toBeVisible();
+  }
+
+  async pickTemplate(title: string) {
+    await this.page.getByRole('dialog').getByRole('button', { name: title }).click();
+  }
+
+  async askToClear() {
+    await this.page.getByRole('button', { name: 'Clear', exact: true }).click();
+    await expect(this.page.getByRole('dialog')).toBeVisible();
+  }
+
+  async closeDialog() {
+    await this.page.keyboard.press('Escape');
+    await expect(this.page.getByRole('dialog')).toHaveCount(0);
   }
 
   async addOption(name: string) {

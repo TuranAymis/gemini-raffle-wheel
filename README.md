@@ -10,7 +10,7 @@
 
 **Senden Beklenenler:**
 - Boş durum ve Geri al bildirimi hazır (`[KURALA] [06]`): PR'da görünümü kontrol edip onaylarsan merge et.
-- Görsel onaylar: erişilebilirlik renkleri (`[KURALA] [04]`), seçenek ekleme/içe aktarma (`[07]`), paylaşım alanı (`[08]`), hareket ve reduced-motion (`[09]`).
+- Görsel onaylar: seçenek ekleme/içe aktarma (`[07]`), paylaşım alanı (`[08]`), hareket ve reduced-motion (`[09]`).
 - PRD kararları: şablonlar, geçmiş sınırı, font (`[KURALA] [03]`); tasarım testi başarısızlıkları (`[05]`).
 - Bildirim (toast) davranışının elle kontrolü (`[KURALA] [11]`).
 - `main`'e merge Cloudflare'e yayın yapar: PR'ları sen onaylayıp merge edersin.
