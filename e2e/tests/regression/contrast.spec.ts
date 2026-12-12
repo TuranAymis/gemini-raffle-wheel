@@ -5,6 +5,8 @@ import { WheelPage } from '../../pages/WheelPage';
 
 /** Every element whose text falls below the WCAG contrast ratio, as "selector: what axe measured". */
 async function lowContrast(page: Page): Promise<string[]> {
+  // Windows fade in: measure the colors they settle on, not a frame on the way there.
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));
   const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
   return violations.flatMap((violation) =>
     violation.nodes.map((node) => `${node.target.join(' ')}: ${node.any[0]?.message ?? violation.help}`),

@@ -12,6 +12,7 @@
 - Erişilebilirlik renk ve odak halkası düzeltmeleri hazır (`[KURALA] [04]`): PR'ı onaylayıp merge et.
 - Görsel onaylar: boş durum ve Geri al (`[06]`), seçenek ekleme/içe aktarma (`[07]`), paylaşım alanı (`[08]`), hareket ve reduced-motion (`[09]`).
 - PRD kararları: şablonlar, geçmiş sınırı, font (`[KURALA] [03]`); tasarım testi başarısızlıkları (`[05]`).
+- Hareket ve reduced-motion hazır (`[KURALA] [09]`): otomatik testle doğrulandı, ayrı görsel onay gerekmez; PR'ı onaylayıp merge et.
 - Bildirim (toast) davranışının elle kontrolü (`[KURALA] [11]`).
 - `main`'e merge Cloudflare'e yayın yapar: PR'ları sen onaylayıp merge edersin.
 - TODO (Turan): Tarayıcı dilinin otomatik algılanıp algılanmayacağı kararı (issue'su yok).

@@ -4,6 +4,16 @@ import { WheelSegment } from '../types';
 import { audioManager } from '../utils/audio';
 import { WHEEL_CHROME, WHEEL_PALETTE, labelColorFor, type WheelTheme } from './wheelPalette';
 import { fitLabel, labelPlacement } from './wheelLabel';
+import {
+  SPIN_EASE,
+  SPIN_EASE_REDUCED,
+  cubicBezier,
+  pointerFlick,
+  prefersReducedMotion,
+  sliceAtPointer,
+  spinDuration,
+  targetRotation,
+} from '../utils/motion';
 
 interface WheelProps {
   segments: WheelSegment[];
@@ -19,11 +29,25 @@ export interface WheelHandle {
   spin: () => void;
 }
 
+/** One spin, decided before the wheel moves. Times are in milliseconds, rotations in radians. */
+interface Spin {
+  startedAt: number;
+  duration: number;
+  from: number;
+  to: number;
+  ease: (x: number) => number;
+  /** The system asked for less motion when the spin started. */
+  reduced: boolean;
+  /** The slice that was under the pointer in the last frame, and when the pointer last crossed a boundary. */
+  slice: number;
+  crossedAt: number | null;
+}
+
 const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinning, setSpinning, labels, theme }, ref) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rotationRef = useRef(0);
-  const velocityRef = useRef(0);
-  const lastTickSegmentRef = useRef(-1);
+  const spinRef = useRef<Spin | null>(null);
+  const flickRef = useRef(0);
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -101,17 +125,11 @@ const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinnin
     ctx.fillStyle = chrome.hub;
     ctx.fill();
 
-    // Pointer at 3 o'clock
-    let vibrateX = 0;
-    let vibrateY = 0;
-    if (spinning && velocityRef.current > 0) {
-      const intensity = Math.min(velocityRef.current * 20, 6);
-      vibrateX = (Math.random() - 0.5) * intensity;
-      vibrateY = (Math.random() - 0.5) * intensity;
-    }
-
+    // Pointer at 3 o'clock. At a slice boundary its tip flicks in the direction of the wheel, around its wide end.
     ctx.save();
-    ctx.translate(centerX + radius + 15 + vibrateX, centerY + vibrateY);
+    ctx.translate(centerX + radius + 30, centerY);
+    ctx.rotate((-flickRef.current * Math.PI) / 180);
+    ctx.translate(-15, 0);
 
     ctx.beginPath();
     ctx.moveTo(-25, 0);
@@ -127,13 +145,25 @@ const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinnin
     ctx.stroke();
 
     ctx.restore();
-  }, [segments, spinning, theme]);
+  }, [segments, theme]);
 
   const spin = useCallback(() => {
     if (spinning || segments.length === 0) return;
 
-    // Optimized for a ~5 second energetic spin
-    velocityRef.current = 0.5 + Math.random() * 0.2;
+    // Where the wheel will stop is chosen now; the result is read from that position when it gets there.
+    const reduced = prefersReducedMotion();
+    const from = rotationRef.current;
+    const [x1, y1, x2, y2] = reduced ? SPIN_EASE_REDUCED : SPIN_EASE;
+    spinRef.current = {
+      startedAt: performance.now(),
+      duration: spinDuration(reduced, Math.random()),
+      from,
+      to: targetRotation(from, reduced, Math.random()),
+      ease: cubicBezier(x1, y1, x2, y2),
+      reduced,
+      slice: sliceAtPointer(from, segments.length),
+      crossedAt: null,
+    };
     setSpinning(true);
   }, [spinning, setSpinning, segments.length]);
 
@@ -143,37 +173,29 @@ const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinnin
     let animationId: number;
 
     const update = () => {
-      if (spinning) {
-        rotationRef.current += velocityRef.current;
+      const run = spinRef.current;
+      if (spinning && run) {
+        const now = performance.now();
+        const progress = Math.min(1, (now - run.startedAt) / run.duration);
+        rotationRef.current = run.from + (run.to - run.from) * run.ease(progress);
 
-        // Deceleration Phases - Tuned for a 5-second total duration with a tense finish
-        if (velocityRef.current > 0.1) {
-          velocityRef.current *= 0.992; // Fast phase
-        } else if (velocityRef.current > 0.03) {
-          velocityRef.current *= 0.985; // Noticeable slow down
-        } else if (velocityRef.current > 0.002) {
-          velocityRef.current *= 0.970; // Final suspenseful crawl
-        } else {
-          velocityRef.current = 0;
-          setSpinning(false);
-
-          const sliceAngle = (2 * Math.PI) / (segments.length || 1);
-          const normalizedRotation = (2 * Math.PI - (rotationRef.current % (2 * Math.PI))) % (2 * Math.PI);
-          const index = Math.floor(normalizedRotation / sliceAngle);
-
-          audioManager.playWin();
-          onResult(segments[index % segments.length]);
+        const slice = sliceAtPointer(rotationRef.current, segments.length);
+        if (slice !== run.slice) {
+          run.slice = slice;
+          run.crossedAt = now;
+          audioManager.playTick();
         }
+        flickRef.current = run.crossedAt === null || progress === 1 ? 0 : pointerFlick(now - run.crossedAt, run.reduced);
+        // On the canvas element too, so the pointer's movement can be checked without reading pixels.
+        if (canvasRef.current) canvasRef.current.dataset.pointerFlick = flickRef.current.toFixed(1);
 
-        const sliceAngle = (2 * Math.PI) / (segments.length || 1);
-        const normalizedRotation = (2 * Math.PI - (rotationRef.current % (2 * Math.PI))) % (2 * Math.PI);
-        const currentSegment = Math.floor(normalizedRotation / sliceAngle);
-
-        if (currentSegment !== lastTickSegmentRef.current) {
-          if (velocityRef.current > 0) {
-            audioManager.playTick();
-          }
-          lastTickSegmentRef.current = currentSegment;
+        if (progress === 1) {
+          spinRef.current = null;
+          setSpinning(false);
+          audioManager.playWin();
+          // The list can be emptied while the wheel turns; then there is no result.
+          const winner = segments[slice];
+          if (winner) onResult(winner);
         }
       }
 
@@ -198,7 +220,7 @@ const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinnin
         type="button"
         onClick={spin}
         disabled={spinning || segments.length === 0}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[16%] aspect-square rounded-full font-display font-bold text-[11px] md:text-sm shadow-2 disabled:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[16%] aspect-square rounded-full font-display font-bold text-[11px] md:text-sm shadow-2 motion-safe:transition-transform motion-safe:duration-100 motion-safe:ease-out motion-safe:active:scale-[0.97] disabled:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         style={{ backgroundColor: WHEEL_CHROME[theme].hub, color: WHEEL_CHROME[theme].hubText }}
       >
         {spinning ? labels.spinning : labels.spin}

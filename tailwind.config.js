@@ -65,6 +65,17 @@ export default {
         2: 'var(--shadow-2)',
         3: 'var(--shadow-3)',
       },
+      // Motion from the design system (section 6). Anything that slides goes behind motion-safe:.
+      keyframes: {
+        'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
+        'modal-in': { from: { opacity: '0', transform: 'translateY(12px)' }, to: { opacity: '1', transform: 'none' } },
+        'row-in': { from: { opacity: '0', transform: 'translateY(-8px)' }, to: { opacity: '1', transform: 'none' } },
+      },
+      animation: {
+        'fade-in': 'fade-in 220ms ease-out both',
+        'modal-in': 'modal-in 220ms ease-out both',
+        'row-in': 'row-in 180ms ease-out both',
+      },
     },
   },
   plugins: [],
