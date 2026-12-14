@@ -4,6 +4,7 @@ import { WheelSegment } from '../types';
 import { audioManager } from '../utils/audio';
 import { WHEEL_CHROME, WHEEL_PALETTE, labelColorFor, type WheelTheme } from './wheelPalette';
 import { fitLabel, labelPlacement } from './wheelLabel';
+import BoxIcon from './BoxIcon';
 
 interface WheelProps {
   segments: WheelSegment[];
@@ -184,6 +185,27 @@ const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinnin
     animationId = requestAnimationFrame(update);
     return () => cancelAnimationFrame(animationId);
   }, [spinning, segments, onResult, draw, setSpinning]);
+
+  // With no options there is no wheel to draw: a dashed circle takes its place and there is nothing to spin.
+  if (segments.length === 0) {
+    return (
+      <div className="w-full max-w-[640px] mx-auto aspect-square p-[6%]">
+        <div
+          data-testid="empty-wheel"
+          className="flex h-full w-full flex-col items-center justify-center gap-md rounded-full border-2 border-dashed border-line-control text-ink-secondary"
+        >
+          <BoxIcon className="h-16 w-16" />
+          <button
+            type="button"
+            disabled
+            className="min-h-[44px] rounded-control bg-surface-muted px-lg font-display font-bold text-label-md"
+          >
+            {labels.spin}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-full max-w-[640px] mx-auto aspect-square">

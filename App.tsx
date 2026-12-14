@@ -22,6 +22,8 @@ import ConfirmDialog from './components/ConfirmDialog';
 import BottomNav from './components/BottomNav';
 import AdSlot from './components/AdSlot';
 import ConsentBanner from './components/ConsentBanner';
+import Toast from './components/Toast';
+import { applyUndo, type Undo } from './utils/undo';
 import { ADSENSE_ENABLED } from './ads/config';
 import { readConsent, writeConsent, type Consent } from './ads/consent';
 
@@ -57,7 +59,7 @@ const App: React.FC = () => {
     toParticipants(addOptions([], startingNames()).list)
   );
   const [newName, setNewName] = useState('');
-  const [notice, setNotice] = useState<{ text: string; tone: 'ok' | 'error' } | null>(null);
+  const [notice, setNotice] = useState<{ text: string; tone: 'ok' | 'error'; undo?: Undo } | null>(null);
   const [result, setResult] = useState<WheelSegment | null>(null);
   const [isSpinning, setIsSpinning] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
@@ -92,13 +94,6 @@ const App: React.FC = () => {
     const shared = optionsFromHash(window.location.hash);
     if (shared) saveOptions(addOptions([], shared).list);
   }, []);
-
-  // A short message at the bottom of the screen. Errors stay a little longer.
-  useEffect(() => {
-    if (!notice) return;
-    const timer = window.setTimeout(() => setNotice(null), notice.tone === 'error' ? 6000 : 4000);
-    return () => window.clearTimeout(timer);
-  }, [notice]);
 
   // The slices, one per option, with their colors. The list dots use the same colors, so they always match the wheel.
   const wheel = useMemo(() => {
@@ -172,7 +167,12 @@ const App: React.FC = () => {
     saveOptions(next.map((p) => p.name));
   };
 
-  const showNotice = (text: string, tone: 'ok' | 'error' = 'ok') => setNotice({ text, tone });
+  const showNotice = (text: string, tone: 'ok' | 'error' = 'ok', undo?: Undo) => setNotice({ text, tone, undo });
+
+  const runUndo = (undo: Undo) => {
+    commit(toParticipants(applyUndo(names, undo)));
+    setNotice(null);
+  };
 
   /** Appends the names that are new to the list and reports what happened to the others. */
   const appendNames = (incoming: string[]) => {
@@ -211,8 +211,12 @@ const App: React.FC = () => {
     }
   };
 
-  const removeParticipant = (id: string) => {
+  /** Takes one option off the list and offers to put it back. */
+  const removeParticipant = (id: string, message: MessageKey = 'toast.deleted') => {
+    const index = participants.findIndex((p) => p.id === id);
+    if (index < 0) return;
     commit(participants.filter((p) => p.id !== id));
+    showNotice(t(message), 'ok', { kind: 'remove', name: participants[index]!.name, index });
   };
 
   const dismissTip = () => {
@@ -227,7 +231,7 @@ const App: React.FC = () => {
   const runConfirm = () => {
     if (confirm === 'clear') {
       commit([]);
-      showNotice(t('toast.cleared'));
+      showNotice(t('toast.cleared'), 'ok', { kind: 'clear', names });
     } else if (confirm === 'examples') {
       commit(toParticipants(EXAMPLE_OPTIONS));
       showNotice(t('toast.examplesLoaded'));
@@ -303,9 +307,8 @@ const App: React.FC = () => {
   };
   const removeWinner = () => {
     const target = participants.find((p) => p.name === winner);
-    if (target) removeParticipant(target.id);
+    if (target) removeParticipant(target.id, 'toast.removed');
     setResult(null);
-    showNotice(t('toast.removed'));
   };
   const copyResult = async () => {
     const text = `${t('result.badge')}: ${winner}`;
@@ -348,10 +351,17 @@ const App: React.FC = () => {
             theme={theme}
           />
 
-          <p className="mt-md text-center text-label-md text-ink-secondary" aria-live="polite">
-            {sliceCount > 0 && `${t('wheel.fairness', { pct: formatNumber(100 / sliceCount, locale) })} · `}{isSpinning ? t('wheel.spinning') : t('wheel.ready')}
-          </p>
-          <p className="text-center text-label-sm text-ink-secondary">{t('wheel.hint')}</p>
+          {sliceCount === 0 ? (
+            // On phones the option list, with its own empty message, is in a closed sheet.
+            <p className="md:hidden mt-md text-center font-display text-headline-sm">{t('empty.title')}</p>
+          ) : (
+            <>
+              <p className="mt-md text-center text-label-md text-ink-secondary" aria-live="polite">
+                {`${t('wheel.fairness', { pct: formatNumber(100 / sliceCount, locale) })} · `}{isSpinning ? t('wheel.spinning') : t('wheel.ready')}
+              </p>
+              <p className="text-center text-label-sm text-ink-secondary">{t('wheel.hint')}</p>
+            </>
+          )}
 
         </section>
 
@@ -374,7 +384,7 @@ const App: React.FC = () => {
             onShare={() => void shareWheel()}
             onClear={() => setConfirm('clear')}
             onRemove={removeParticipant}
-            showTip={showTip}
+            showTip={showTip && participants.length > 0}
             onDismissTip={dismissTip}
             sheetOpen={sheetOpen}
             onCloseSheet={() => setSheetOpen(false)}
@@ -399,24 +409,14 @@ const App: React.FC = () => {
       {ADSENSE_ENABLED && consent === null && <ConsentBanner t={t} onAnswer={answerConsent} />}
 
       {notice && (
-        <div
-          role={notice.tone === 'error' ? 'alert' : 'status'}
-          className={`fixed bottom-24 md:bottom-md right-md left-md md:left-auto md:w-[380px] z-50 rounded-card bg-surface shadow-3 border-l-4 px-md py-sm text-body-sm ${
-            notice.tone === 'error' ? 'border-error' : 'border-success'
-          }`}
-        >
-          <span className="flex items-start justify-between gap-sm">
-            <span>{notice.text}</span>
-            <button
-              type="button"
-              onClick={() => setNotice(null)}
-              aria-label={t('common.closeButton')}
-              className="min-w-[44px] min-h-[44px] -my-sm -mr-sm rounded-control text-ink-secondary hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-            >
-              ✕
-            </button>
-          </span>
-        </div>
+        <Toast
+          message={notice}
+          text={notice.text}
+          tone={notice.tone}
+          closeLabel={t('common.closeButton')}
+          onClose={() => setNotice(null)}
+          action={notice.undo && { label: t('common.undo'), run: () => runUndo(notice.undo!) }}
+        />
       )}
 
       <BottomNav

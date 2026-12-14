@@ -1,6 +1,7 @@
 import React, { forwardRef } from 'react';
 import type { Participant } from '../types';
 import type { MessageKey } from '../i18n/messages';
+import BoxIcon from './BoxIcon';
 
 type Translate = (key: MessageKey, vars?: Record<string, string | number>) => string;
 
@@ -116,9 +117,11 @@ const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
 
         {empty ? (
           <div className="rounded-card border border-dashed border-line-control p-lg text-center">
-            <div aria-hidden="true" className="mx-auto mb-sm h-12 w-12 rounded-full border-2 border-dashed border-line-control" />
+            <div aria-hidden="true" className="mx-auto mb-sm flex h-12 w-12 items-center justify-center rounded-full border-2 border-dashed border-line-control text-ink-secondary">
+              <BoxIcon className="h-6 w-6" />
+            </div>
             <p className="font-display text-headline-sm mb-xs">{t('empty.title')}</p>
-            <p className="text-body-sm text-ink-secondary mb-md">{t('empty.body')}</p>
+            <p className="text-body-lg text-ink-secondary mb-md">{t('empty.body')}</p>
             <div className="flex flex-wrap justify-center gap-sm">
               <button
                 type="button"
