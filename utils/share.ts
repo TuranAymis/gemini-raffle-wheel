@@ -27,6 +27,12 @@ export function decodeOptions(token: string): string[] | null {
   }
 }
 
+/**
+ * The address share links start from: always the root. The path (/tr/, /en/) would carry the sender's
+ * language to the other person, and the query could carry anything.
+ */
+export const shareBase = (location: { origin: string }): string => `${location.origin}/`;
+
 /** The address that opens the wheel with these names, or null when the list is too long to share. */
 export function shareUrl(base: string, names: readonly string[]): string | null {
   const url = `${base}#${PARAM}=${encodeOptions(names)}`;

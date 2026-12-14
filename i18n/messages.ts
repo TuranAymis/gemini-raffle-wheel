@@ -449,12 +449,12 @@ export const MESSAGES = {
     "zh-CN": "链接已复制！快分享给朋友吧。",
   },
   "share.failed": {
-    "en": "Couldn't copy. Copy the link from the address bar.",
-    "tr": "Kopyalanamadı. Bağlantıyı adres çubuğundan kopyalayın.",
-    "de": "Kopieren nicht möglich. Kopiere den Link aus der Adressleiste.",
-    "es": "No se pudo copiar. Copia el enlace desde la barra de direcciones.",
-    "ja": "コピーできませんでした。アドレスバーからリンクをコピーしてください。",
-    "zh-CN": "复制失败，请从地址栏复制链接。",
+    "en": "Couldn't copy. Copy the link from the box under the Share button.",
+    "tr": "Kopyalanamadı. Bağlantıyı Paylaş düğmesinin altındaki alandan kopyalayın.",
+    "de": "Kopieren nicht möglich. Kopiere den Link aus dem Feld unter der Schaltfläche „Teilen“.",
+    "es": "No se pudo copiar. Copia el enlace desde el campo debajo del botón Compartir.",
+    "ja": "コピーできませんでした。「共有」ボタンの下の欄からリンクをコピーしてください。",
+    "zh-CN": "复制失败，请从“分享”按钮下方的框中复制链接。",
   },
   "share.tooLong": {
     "en": "The list is too long for a link. Use fewer options.",

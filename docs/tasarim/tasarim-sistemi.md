@@ -272,7 +272,7 @@ Cam efekti (`backdrop-filter`) yalnızca modal arka planında kullanılır. Pane
 
 - "Paylaş" düğmesi bağlantıyı panoya kopyalar. Başarılıysa düğme 2 sn "Kopyalandı" ikonuna döner.
 - Toast (başarı): "Bağlantı panoya kopyalandı! Arkadaşlarınızla paylaşabilirsiniz."
-- Panoya erişim yoksa (tarayıcı izni): "Kopyalanamadı. Bağlantıyı adres çubuğundan kopyalayın." ve bağlantı bir salt okunur alanda gösterilir.
+- Panoya erişim yoksa (tarayıcı izni): "Kopyalanamadı. Bağlantıyı Paylaş düğmesinin altındaki alandan kopyalayın." ve bağlantı bir salt okunur alanda gösterilir.
 - Liste bağlantıya sığmıyorsa: düğme devre dışı değil, tıklanınca `warning` renkli uyarı: "Liste bağlantıya sığmayacak kadar uzun. Seçenek sayısını azaltın." Uyarı, panel içinde kalıcı bir satır olarak da görünür (yalnızca paylaşım sınırı aşıldığında).
 - Paylaşılan bağlantıyı açan kişi, çarkı aynı seçeneklerle görür; ekranda kısa bir bilgi satırı: "Bu çark bağlantıdan açıldı. Değişiklikleriniz yalnızca bu tarayıcıda saklanır."
 
@@ -439,7 +439,7 @@ Varsayılan dil **İngilizce**dir. Desteklenen diller: English (`en`, varsayıla
 - "Dosya okunamadı. CSV veya XLSX dosyası seçin."
 - "Dosya çok büyük. En fazla 200 seçenek alınabilir."
 - "Liste bağlantıya sığmayacak kadar uzun. Seçenek sayısını azaltın."
-- "Kopyalanamadı. Bağlantıyı adres çubuğundan kopyalayın."
+- "Kopyalanamadı. Bağlantıyı Paylaş düğmesinin altındaki alandan kopyalayın."
 - "En az iki seçenek gerekir."
 
 **Onay (Temizle)**
