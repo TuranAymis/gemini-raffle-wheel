@@ -22,12 +22,12 @@ const Modal: React.FC<ModalProps> = ({ title, onClose, closeLabel, width = 'max-
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-overlay/40 backdrop-blur-sm p-0 md:p-md">
+    <div className="animate-fade-in fixed inset-0 z-50 flex items-end md:items-center justify-center bg-overlay/40 backdrop-blur-sm p-0 md:p-md">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`bg-surface text-ink w-full ${width} max-h-[90vh] overflow-y-auto rounded-t-card md:rounded-modal shadow-3 p-lg`}
+        className={`motion-safe:animate-modal-in bg-surface text-ink w-full ${width} max-h-[90vh] overflow-y-auto rounded-t-card md:rounded-modal shadow-3 p-lg`}
       >
         <div className="flex justify-between items-start gap-md mb-md">
           <h2 id={titleId} className="font-display text-headline-md">{title}</h2>

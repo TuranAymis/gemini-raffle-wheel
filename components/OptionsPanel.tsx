@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useRef } from 'react';
 import type { Participant } from '../types';
 import type { MessageKey } from '../i18n/messages';
 import BoxIcon from './BoxIcon';
@@ -38,6 +38,8 @@ const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
     inputRef
   ) => {
     const empty = participants.length === 0;
+    // Rows that have already been on screen. Only a row added after the page opened slides in.
+    const shownRows = useRef(new Set(participants.map((participant) => participant.id)));
     const sheet = sheetOpen
       ? 'fixed inset-x-0 bottom-0 z-40 max-h-[88vh] overflow-y-auto rounded-t-card shadow-3'
       : 'hidden';
@@ -92,7 +94,7 @@ const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
           />
           <button
             type="submit"
-            className="min-h-[48px] shrink-0 rounded-control bg-primary px-lg font-semibold text-ink-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            className="min-h-[48px] shrink-0 rounded-control bg-primary px-lg font-semibold text-ink-on-primary hover:bg-primary-hover motion-safe:transition-transform motion-safe:duration-100 motion-safe:ease-out motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             {t('input.add')}
           </button>
@@ -183,7 +185,13 @@ const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
         ) : (
           <ul className="space-y-xs max-h-[360px] overflow-y-auto pr-xs">
             {participants.map((participant) => (
-              <li key={participant.id} className="flex items-center justify-between gap-sm rounded-control bg-surface-muted px-md py-sm">
+              <li
+                key={participant.id}
+                onAnimationEnd={() => shownRows.current.add(participant.id)}
+                className={`flex items-center justify-between gap-sm rounded-control bg-surface-muted px-md py-sm ${
+                  shownRows.current.has(participant.id) ? '' : 'motion-safe:animate-row-in'
+                }`}
+              >
                 <span className="flex min-w-0 items-center gap-sm">
                   <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: colorById.get(participant.id) }} />
                   <span className="truncate">{participant.name}</span>
@@ -210,7 +218,7 @@ const ActionButton: React.FC<{ onClick: () => void; disabled?: boolean; danger?:
     type="button"
     onClick={onClick}
     disabled={disabled}
-    className={`min-h-[44px] rounded-control px-md text-label-md disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${
+    className={`min-h-[44px] rounded-control px-md text-label-md motion-safe:transition-transform motion-safe:duration-100 motion-safe:ease-out motion-safe:active:scale-[0.97] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${
       danger ? 'text-error hover:bg-error/10' : 'text-ink hover:bg-primary/10'
     }`}
   >

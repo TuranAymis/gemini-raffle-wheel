@@ -12,6 +12,7 @@ import { WHEEL_PALETTE, assignSliceColors } from './components/wheelPalette';
 import { applyLocale, formatNumber, isLocale, saveLocale, startingLocale, translate, type Locale } from './i18n';
 import { MESSAGES, type MessageKey } from './i18n/messages';
 import { applyTheme, initialTheme, saveTheme, type Theme } from './theme/tokens';
+import { CONFETTI_MS, prefersReducedMotion } from './utils/motion';
 import TemplatesDialog, { type ApplyMode } from './components/TemplatesDialog';
 import { optionsFor, type Template } from './templates/data';
 import TopBar from './components/TopBar';
@@ -33,6 +34,8 @@ const TIP_KEY = 'kurala-tip-done';
 
 let idCounter = 0;
 const newId = () => `${Date.now().toString(36)}-${(idCounter++).toString(36)}`;
+
+const scrollBehavior = (): ScrollBehavior => (prefersReducedMotion() ? 'auto' : 'smooth');
 
 const toParticipants = (names: readonly string[]): Participant[] =>
   names.map((name) => ({ id: newId(), name }));
@@ -121,10 +124,10 @@ const App: React.FC = () => {
     return { segments, colorById };
   }, [participants, locale, theme]);
 
-  // Confetti after a result, unless the result window is closed again.
+  // Confetti after a result, unless the result window is closed again or the system asks for less motion.
   useEffect(() => {
-    if (result && !isSpinning) {
-      const duration = 4 * 1000;
+    if (result && !isSpinning && !prefersReducedMotion()) {
+      const duration = CONFETTI_MS;
       const animationEnd = Date.now() + duration;
       const defaults = { startVelocity: 35, spread: 360, ticks: 100, zIndex: 100 };
 
@@ -133,16 +136,24 @@ const App: React.FC = () => {
       const interval: any = setInterval(function () {
         const timeLeft = animationEnd - Date.now();
 
-        if (timeLeft <= 0) {
-          return clearInterval(interval);
-        }
+        if (timeLeft <= 0) return;
 
         const particleCount = 60 * (timeLeft / duration);
         confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
         confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
       }, 250);
 
-      return () => clearInterval(interval);
+      // Particles outlive the last burst, so the canvas is cleared when the time is up.
+      const stop = () => {
+        clearInterval(interval);
+        confetti.reset();
+      };
+      const timeout = setTimeout(stop, duration);
+
+      return () => {
+        clearTimeout(timeout);
+        stop();
+      };
     }
   }, [result, isSpinning]);
 
@@ -347,7 +358,7 @@ const App: React.FC = () => {
         onLocale={setLocale}
         theme={theme}
         onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
-        onWheel={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onWheel={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
         onTemplates={() => setTemplatesOpen(true)}
         onHistory={() => setHistoryOpen(true)}
       />
@@ -444,7 +455,7 @@ const App: React.FC = () => {
 
       <BottomNav
         t={t}
-        onWheel={() => { setSheetOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+        onWheel={() => { setSheetOpen(false); window.scrollTo({ top: 0, behavior: scrollBehavior() }); }}
         onOptions={() => setSheetOpen(true)}
         onTemplates={() => setTemplatesOpen(true)}
         onHistory={() => setHistoryOpen(true)}
