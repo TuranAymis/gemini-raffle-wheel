@@ -13,7 +13,7 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 ## Komutlar
 - Kurulum: `npm ci`
 - Çalıştır: `npm run dev` (port 3000)
-- Test: `npm test` (Vitest); `npm run test:e2e` (Playwright; production build'i derleyip 4173'te sunar), `npm run test:e2e:smoke`, `npm run test:e2e:regression`
+- Test: `npm test` (Vitest); `npm run test:e2e` (Playwright; production build'i derleyip 4173'te sunar), `npm run test:e2e:smoke`, `npm run test:e2e:regression`; tarayıcılar bir kez `npx playwright install chromium firefox webkit` ile kurulur (bildirim testi üçünde de çalışır)
 - Tip kontrolü: `npx tsc --noEmit` (script yok)
 - Build: `npm run build` (Vite + `scripts/build-locale-pages.mjs` ile `/tr/` ve `/en/` sayfaları)
 - Çeviri mesajları: `npm run i18n` (`scripts/build-messages.mjs`)
