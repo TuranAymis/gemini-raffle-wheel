@@ -15,7 +15,8 @@ const DELAY = { ok: 4000, error: 6000, action: 5000 };
 
 /**
  * A short message at the bottom of the screen. It closes by itself, but not while the pointer is over it or the
- * keyboard focus is inside it: someone is still reading it or reaching for its button.
+ * keyboard focus is inside it: someone is still reading it or reaching for its button. It is above the windows (z-50),
+ * whose backdrop would otherwise blur it and take its clicks.
  */
 const Toast: React.FC<ToastProps> = ({ message, text, tone, closeLabel, onClose, action }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -35,7 +36,7 @@ const Toast: React.FC<ToastProps> = ({ message, text, tone, closeLabel, onClose,
     <div
       ref={ref}
       role={tone === 'error' ? 'alert' : 'status'}
-      className={`fixed bottom-24 md:bottom-md right-md left-md md:left-auto md:w-[380px] z-50 rounded-card bg-surface shadow-3 border-l-4 px-md py-sm text-body-sm ${
+      className={`fixed bottom-24 md:bottom-md right-md left-md md:left-auto md:w-[380px] z-[60] rounded-card bg-surface shadow-3 border-l-4 px-md py-sm text-body-sm ${
         tone === 'error' ? 'border-error' : 'border-success'
       }`}
     >

@@ -12,6 +12,23 @@ export class WheelPage {
     await this.page.addInitScript((value) => localStorage.setItem('kurala-theme', value), theme);
   }
 
+  /** Playwright's WebKit for Windows has no Web Audio, unlike Safari: a silent stand-in lets the wheel spin there. */
+  async useSilentAudioIfMissing() {
+    await this.page.addInitScript(() => {
+      if (window.AudioContext) return;
+      const param = { setValueAtTime() {}, exponentialRampToValueAtTime() {} };
+      const node = { frequency: param, gain: param, connect() {}, start() {}, stop() {} };
+      Object.assign(window, {
+        AudioContext: class {
+          currentTime = 0;
+          destination = node;
+          createOscillator = () => node;
+          createGain = () => node;
+        },
+      });
+    });
+  }
+
   async open() {
     await this.page.goto('/');
     await expect(this.page.getByRole('heading', { level: 1, name: 'Kurala' })).toBeAttached();
@@ -57,6 +74,10 @@ export class WheelPage {
   async expectResult() {
     // The wheel takes about four seconds to settle before the result dialog opens.
     await expect(this.page.getByRole('dialog', { name: 'Decided!' })).toBeVisible({ timeout: 15_000 });
+  }
+
+  async copyResult() {
+    await this.page.getByRole('dialog', { name: 'Decided!' }).getByRole('button', { name: 'Share / copy result', exact: true }).click();
   }
 
   async expectOption(name: string) {
