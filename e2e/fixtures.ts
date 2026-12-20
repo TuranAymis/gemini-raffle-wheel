@@ -1,6 +1,6 @@
 import { test as base, expect } from '@playwright/test';
 
-export const ANALYTICS_HOST = /^https:\/\/cloud\.umami\.is\//;
+export const ANALYTICS_HOST = /^https:\/\/stats\.ventoride\.com\//;
 
 /**
  * Every test runs with the analytics script replaced by an empty one, so the suite never reaches an

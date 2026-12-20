@@ -7,7 +7,7 @@ test('@smoke the wheel screen opens and makes no request to a third party', asyn
     const url = request.url();
     const local = url.startsWith('http://localhost:');
     const data = url.startsWith('data:') || url.startsWith('blob:');
-    if (!local && !data && !/^https:\/\/cloud\.umami\.is\//.test(url)) outside.push(url);
+    if (!local && !data && !/^https:\/\/stats\.ventoride\.com\//.test(url)) outside.push(url);
   });
 
   const wheel = new WheelPage(page);

@@ -58,8 +58,8 @@ test('@smoke the names in a shared link reach no request, analytics included', a
   // The real analytics script is not run here (no outside traffic). What it would report is checked instead:
   // it is told to leave the fragment, where the list is, out; the rest of the address, the title and the
   // referrer hold no names; and the app hands it nothing of its own.
-  expect(sent.some((request) => request.startsWith('https://cloud.umami.is/'))).toBe(true);
-  await expect(page.locator('script[src^="https://cloud.umami.is/"]')).toHaveAttribute('data-exclude-hash', 'true');
+  expect(sent.some((request) => request.startsWith('https://stats.ventoride.com/'))).toBe(true);
+  await expect(page.locator('script[src^="https://stats.ventoride.com/"]')).toHaveAttribute('data-exclude-hash', 'true');
   expect(new URL(page.url()).hash).toBe(`#list=${token}`);
   const reported = await page.evaluate(() =>
     JSON.stringify([
