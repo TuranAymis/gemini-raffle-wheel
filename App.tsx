@@ -172,16 +172,6 @@ const App: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [anyDialogOpen]);
 
-  // Esc closes the sheet on phones.
-  useEffect(() => {
-    if (!sheetOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSheetOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [sheetOpen]);
-
   const names = participants.map((p) => p.name);
   // Null when the list does not fit in a link.
   const shareLink = shareUrl(shareBase(window.location), names);
@@ -504,6 +494,7 @@ const App: React.FC = () => {
           onRemove={isParticipantResult ? removeWinner : undefined}
           onCopy={() => void copyResult()}
           onClose={() => setResult(null)}
+          returnFocus={() => wheelRef.current?.focus()}
         />
       )}
 

@@ -2,6 +2,7 @@ import React, { forwardRef, useRef } from 'react';
 import type { Participant } from '../types';
 import type { MessageKey } from '../i18n/messages';
 import BoxIcon from './BoxIcon';
+import { useFocusLayer } from './useFocusLayer';
 
 type Translate = (key: MessageKey, vars?: Record<string, string | number>) => string;
 
@@ -40,16 +41,21 @@ const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
     const empty = participants.length === 0;
     // Rows that have already been on screen. Only a row added after the page opened slides in.
     const shownRows = useRef(new Set(participants.map((participant) => participant.id)));
+    // As a sheet on phones it behaves like a dialog: the focus starts on its title and goes back to the opener.
+    const panelRef = useRef<HTMLElement>(null);
+    const headingRef = useRef<HTMLHeadingElement>(null);
+    useFocusLayer(panelRef, sheetOpen, onCloseSheet, { initialFocus: () => headingRef.current });
     const sheet = sheetOpen
       ? 'fixed inset-x-0 bottom-0 z-40 max-h-[88vh] overflow-y-auto rounded-t-card shadow-3'
       : 'hidden';
     return (
       <section
+        ref={panelRef}
         aria-labelledby="options-heading"
         className={`${sheet} md:static md:block md:max-h-none md:overflow-visible md:rounded-card md:shadow-1 bg-surface text-ink border border-line-subtle p-lg space-y-lg`}
       >
         <div className="flex items-center justify-between gap-md">
-          <h2 id="options-heading" className="font-display text-headline-md">
+          <h2 id="options-heading" ref={headingRef} tabIndex={-1} className="font-display text-headline-md focus:outline-none">
             {t('list.title')} <span className="rounded-full bg-tint text-ink-tint text-label-sm px-sm py-xs align-middle">{participants.length}</span>
           </h2>
           <button

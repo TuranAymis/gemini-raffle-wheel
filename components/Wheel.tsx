@@ -25,9 +25,10 @@ interface WheelProps {
   theme: WheelTheme;
 }
 
-/** Lets the page start a spin, e.g. from the Space key. */
+/** Lets the page start a spin, e.g. from the Space key, and put the focus back on the Spin button. */
 export interface WheelHandle {
   spin: () => void;
+  focus: () => void;
 }
 
 /** One spin, decided before the wheel moves. Times are in milliseconds, rotations in radians. */
@@ -168,7 +169,8 @@ const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinnin
     setSpinning(true);
   }, [spinning, setSpinning, segments.length]);
 
-  useImperativeHandle(ref, () => ({ spin }), [spin]);
+  const spinButtonRef = useRef<HTMLButtonElement>(null);
+  useImperativeHandle(ref, () => ({ spin, focus: () => spinButtonRef.current?.focus() }), [spin]);
 
   useEffect(() => {
     let animationId: number;
@@ -239,6 +241,7 @@ const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinnin
         onClick={() => !spinning && spin()}
       />
       <button
+        ref={spinButtonRef}
         type="button"
         onClick={spin}
         disabled={spinning || segments.length === 0}
