@@ -16,12 +16,14 @@ interface ResultDialogProps {
   onRemove?: () => void;
   onCopy: () => void;
   onClose: () => void;
+  /** Puts the focus back on the wheel's Spin button when the dialog closes. */
+  returnFocus?: () => void;
 }
 
 const ResultDialog: React.FC<ResultDialogProps> = ({
-  badge, title, winner, detail, body, spinAgain, remove, copy, closeLabel, onSpinAgain, onRemove, onCopy, onClose,
+  badge, title, winner, detail, body, spinAgain, remove, copy, closeLabel, onSpinAgain, onRemove, onCopy, onClose, returnFocus,
 }) => (
-  <Modal title={title} onClose={onClose} closeLabel={closeLabel} width="max-w-md">
+  <Modal title={title} onClose={onClose} closeLabel={closeLabel} width="max-w-md" returnFocus={returnFocus}>
     <p className="inline-block rounded-full bg-tint text-ink-tint text-label-sm px-sm py-xs mb-md">{badge}</p>
     <div className="rounded-card border-2 border-primary bg-surface-muted text-center px-md py-lg mb-md">
       <p className="font-display text-display break-words" aria-live="polite">{winner}</p>
