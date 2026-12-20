@@ -7,7 +7,7 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 - Çark: HTML5 Canvas (`components/Wheel.tsx`); efekt: `canvas-confetti`; Excel içe aktarma: `read-excel-file`
 - Test: Vitest (birim), Playwright (E2E, page object; `@smoke` / `@regression`)
 - Yayın: Cloudflare Workers (yalnız statik varlıklar, `wrangler.jsonc`, Worker adı `kurala`), `.github/workflows/deploy.yml` ile
-- Ölçüm: Umami (`index.html`, `data-exclude-hash="true"`); reklam alanları onaya bağlı (`ads/`)
+- Ölçüm: kendi sunucudaki Umami (`stats.ventoride.com`; `index.html`, `data-exclude-hash="true"`); reklam alanları onaya bağlı (`ads/`)
 - Paket yöneticisi: npm (`package-lock.json`), Node 22
 
 ## Komutlar
