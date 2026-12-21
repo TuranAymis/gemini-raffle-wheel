@@ -4,6 +4,7 @@ import { expect, test } from '../../fixtures';
 import { OptionsPanelPage } from '../../pages/OptionsPanelPage';
 import { WheelPage } from '../../pages/WheelPage';
 import { xlsxOf } from '../../xlsx';
+import { MESSAGES } from '../../../i18n/messages';
 
 /**
  * The option panel against design 7.2 and 7.5: adding one option, CSV / text / Excel import, the example list and
@@ -119,7 +120,7 @@ test.describe('import', () => {
   test('@regression a broken Excel file is refused', async ({ page }) => {
     const options = new OptionsPanelPage(page);
     await options.importFile('broken.xlsx', Buffer.from('not a zip'), 'application/octet-stream');
-    await expect(options.importStatus).toHaveText('Could not read the file. Choose a CSV or XLSX file.');
+    await expect(options.importStatus).toHaveText('Could not read the file. Choose a CSV, TXT or XLSX file.');
     await expect(options.optionNames).toHaveCount(EXAMPLE_COUNT);
   });
 
@@ -227,3 +228,22 @@ for (const theme of ['light', 'dark'] as const) {
     expect.soft(await lowContrast(page), 'after an import').toEqual([]);
   });
 }
+
+test.describe('other languages', () => {
+  for (const locale of ['tr', 'de', 'es', 'ja', 'zh-CN'] as const) {
+    test(`@regression ${locale}: the import control, its messages and the tip's remove button follow the page language`, async ({ page }) => {
+      await new WheelPage(page).open();
+      await page.getByRole('combobox').selectOption(locale);
+      const panel = page.getByTestId('import-area');
+      await expect(panel.locator('label[for="import-file"]')).toHaveText(MESSAGES['import.button'][locale]);
+      await expect(page.getByRole('button', { name: MESSAGES['onboarding.removeExamples'][locale], exact: true })).toBeVisible();
+
+      await page.locator('#import-file').setInputFiles({ name: 'names.csv', mimeType: 'text/csv', buffer: Buffer.from('Ankara\nBursa\n', 'utf8') });
+      const result = MESSAGES['import.result'][locale].replace('{n}', '2').replace('{k}', '0');
+      await expect(panel.getByTestId('import-status')).toHaveText(result);
+
+      await page.locator('#import-file').setInputFiles({ name: 'broken.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('not a zip', 'utf8') });
+      await expect(panel.getByTestId('import-status')).toHaveText(MESSAGES['import.error'][locale]);
+    });
+  }
+});

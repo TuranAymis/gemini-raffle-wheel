@@ -173,7 +173,10 @@ const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
             {t('import.button')}
           </label>
           <p className="text-label-sm text-ink-secondary">{t('import.hint')}</p>
-          {/* Not a live region: the message at the bottom already announces the same words. */}
+          {/* Only "Reading file…" is announced here; the message at the bottom already announces the result. */}
+          <p className="sr-only" role="status" data-testid="import-reading">
+            {importStatus?.tone === 'busy' ? importStatus.text : ''}
+          </p>
           {importStatus && (
             <p
               data-testid="import-status"

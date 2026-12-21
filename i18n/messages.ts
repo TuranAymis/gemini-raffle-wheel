@@ -249,12 +249,12 @@ export const MESSAGES = {
     "zh-CN": "没有可添加的新选项，所有名称都已在列表中。",
   },
   "import.error": {
-    "en": "Could not read the file. Choose a CSV or XLSX file.",
-    "tr": "Dosya okunamadı. CSV veya XLSX dosyası seçin.",
-    "de": "Die Datei konnte nicht gelesen werden. Wähle eine CSV- oder XLSX-Datei.",
-    "es": "No se pudo leer el archivo. Elige un archivo CSV o XLSX.",
-    "ja": "ファイルを読み込めませんでした。CSV か XLSX のファイルを選んでください。",
-    "zh-CN": "无法读取文件，请选择 CSV 或 XLSX 文件。",
+    "en": "Could not read the file. Choose a CSV, TXT or XLSX file.",
+    "tr": "Dosya okunamadı. CSV, TXT veya XLSX dosyası seçin.",
+    "de": "Die Datei konnte nicht gelesen werden. Wähle eine CSV-, TXT- oder XLSX-Datei.",
+    "es": "No se pudo leer el archivo. Elige un archivo CSV, TXT o XLSX.",
+    "ja": "ファイルを読み込めませんでした。CSV、TXT か XLSX のファイルを選んでください。",
+    "zh-CN": "无法读取文件，请选择 CSV、TXT 或 XLSX 文件。",
   },
   "import.tooLarge": {
     "en": "The file is too large. Up to 250 options can be imported.",
