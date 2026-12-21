@@ -61,5 +61,21 @@ for (const [phone, profile] of [
       await dialog.getByRole('button', { name: 'Share Movie Night', exact: true }).click();
       await expect(page.getByRole('alert')).toHaveCount(0);
     });
+
+    test('the wheel screen shows its title, Save and Share without opening the options', async ({ page, baseURL }) => {
+      const share = new SharePage(page);
+      await share.useInstalledApp();
+      await page.goto('/#template=imdb-top-250');
+
+      await expect(page.getByRole('textbox', { name: 'Wheel title' })).toHaveValue('IMDb Top 250 Movies');
+      const button = page.getByRole('button', { name: 'Share the wheel', exact: true });
+      await expect(button).toBeInViewport();
+      await expect(button).toHaveText('Share');
+      expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await expect(page.getByRole('button', { name: 'Save the wheel', exact: true })).toBeInViewport();
+
+      await button.click();
+      expect(await share.sharedLinks()).toEqual([{ title: 'IMDb Top 250 Movies', url: `${baseURL}/#template=imdb-top-250` }]);
+    });
   });
 }

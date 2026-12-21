@@ -2,6 +2,18 @@
 export const MAX_SHARE_LENGTH = 6000;
 const PARAM = 'list';
 const TEMPLATE_PARAM = 'template';
+const TITLE_PARAM = 'title';
+/** Longest wheel title, like an option name. */
+export const MAX_TITLE_LENGTH = 60;
+
+/** A title as the wheel shows it: single spaces, trimmed, at most MAX_TITLE_LENGTH characters. */
+export const cleanTitle = (raw: string): string => raw.replace(/\s+/g, ' ').trim().slice(0, MAX_TITLE_LENGTH);
+
+/** The `&title=` part of a link, or nothing for an empty title. */
+const titlePart = (title?: string): string => {
+  const clean = cleanTitle(title ?? '');
+  return clean ? `&${TITLE_PARAM}=${encodeURIComponent(clean)}` : '';
+};
 
 const toBase64Url = (bytes: Uint8Array): string => {
   let binary = '';
@@ -34,9 +46,9 @@ export function decodeOptions(token: string): string[] | null {
  */
 export const shareBase = (location: { origin: string }): string => `${location.origin}/`;
 
-/** The address that opens the wheel with these names, or null when the list is too long to share. */
-export function shareUrl(base: string, names: readonly string[]): string | null {
-  const url = `${base}#${PARAM}=${encodeOptions(names)}`;
+/** The address that opens the wheel with these names and title, or null when the list is too long to share. */
+export function shareUrl(base: string, names: readonly string[], title?: string): string | null {
+  const url = `${base}#${PARAM}=${encodeOptions(names)}${titlePart(title)}`;
   return url.length <= MAX_SHARE_LENGTH ? url : null;
 }
 
@@ -50,10 +62,22 @@ export function optionsFromHash(hash: string): string[] | null {
  * The address that opens a ready-made list by its id. It stays short however long the list is, and the list
  * opens in the receiver's language.
  */
-export const templateShareUrl = (base: string, id: string): string => `${base}#${TEMPLATE_PARAM}=${encodeURIComponent(id)}`;
+export const templateShareUrl = (base: string, id: string, title?: string): string =>
+  `${base}#${TEMPLATE_PARAM}=${encodeURIComponent(id)}${titlePart(title)}`;
 
 /** The ready-made list id carried by an address fragment, or null when the fragment has none. */
 export function templateIdFromHash(hash: string): string | null {
   const match = new RegExp(`(?:^#|&)${TEMPLATE_PARAM}=([a-z0-9-]+)`).exec(hash);
   return match ? match[1]! : null;
+}
+
+/** The wheel title carried by an address fragment, or null when the fragment has none. */
+export function titleFromHash(hash: string): string | null {
+  const match = new RegExp(`(?:^#|&)${TITLE_PARAM}=([^&]*)`).exec(hash);
+  if (!match) return null;
+  try {
+    return cleanTitle(decodeURIComponent(match[1]!)) || null;
+  } catch {
+    return null;
+  }
 }

@@ -35,6 +35,20 @@ Dil adları her dilde kendi dilinde yazılır (İngilizce kullanıcı da "Deutsc
 | key | en | tr | de | es | ja | zh-CN |
 | --- | --- | --- | --- | --- | --- | --- |
 | wheel.hint | Press Spin or Space to spin | Döndürmek için Döndür'e veya Space tuşuna basın | Drücke „Drehen“ oder die Leertaste | Pulsa Girar o la barra espaciadora | 「回す」を押すか、スペースキーを押してください | 点击“转动”或按空格键 |
+| wheel.title | Wheel title | Çark başlığı | Titel des Rads | Título de la ruleta | ルーレットのタイトル | 转盘标题 |
+| wheel.titlePlaceholder | Add a title | Başlık ekle | Titel hinzufügen | Añade un título | タイトルを追加 | 添加标题 |
+| wheel.share | Share the wheel | Çarkı paylaş | Rad teilen | Compartir la ruleta | ルーレットを共有 | 分享转盘 |
+| wheel.save | Save the wheel | Çarkı kaydet | Rad speichern | Guardar la ruleta | ルーレットを保存 | 保存转盘 |
+| action.save | Save | Kaydet | Speichern | Guardar | 保存 | 保存 |
+| saved.title | My wheels | Çarklarım | Meine Räder | Mis ruletas | マイルーレット | 我的转盘 |
+| saved.saved | {name} saved in My wheels. | {name} Çarklarım'a kaydedildi. | {name} in „Meine Räder“ gespeichert. | {name} guardada en Mis ruletas. | {name} をマイルーレットに保存しました。 | 已将“{name}”保存到我的转盘。 |
+| saved.updated | {name} updated in My wheels. | {name} Çarklarım'da güncellendi. | {name} in „Meine Räder“ aktualisiert. | {name} actualizada en Mis ruletas. | マイルーレットの {name} を更新しました。 | 已更新我的转盘中的“{name}”。 |
+| saved.needsTitle | Give the wheel a name to save it. | Kaydetmek için çarka bir ad ver. | Gib dem Rad einen Namen, um es zu speichern. | Ponle un nombre a la ruleta para guardarla. | 保存するにはルーレットに名前を付けてください。 | 请先给转盘起个名字再保存。 |
+| saved.full | My wheels holds up to {n} wheels. Delete one to save a new one. | Çarklarım en fazla {n} çark tutar. Yenisini kaydetmek için birini silin. | „Meine Räder“ fasst höchstens {n} Räder. Lösche eines, um ein neues zu speichern. | Mis ruletas guarda hasta {n} ruletas. Elimina una para guardar otra. | マイルーレットに保存できるのは{n}件までです。新しく保存するには1件削除してください。 | 我的转盘最多保存 {n} 个转盘。请先删除一个再保存新的。 |
+| saved.storageFailed | Couldn't save in this browser. | Bu tarayıcıda kaydedilemedi. | Konnte in diesem Browser nicht gespeichert werden. | No se pudo guardar en este navegador. | このブラウザに保存できませんでした。 | 无法在此浏览器中保存。 |
+| saved.delete | Delete | Sil | Löschen | Eliminar | 削除 | 删除 |
+| saved.deleteLabel | Delete {name} | {name} çarkını sil | {name} löschen | Eliminar {name} | {name}を削除 | 删除“{name}” |
+| saved.deleted | {name} deleted from My wheels. | {name} Çarklarım'dan silindi. | {name} aus „Meine Räder“ gelöscht. | {name} eliminada de Mis ruletas. | {name} をマイルーレットから削除しました。 | 已从我的转盘中删除“{name}”。 |
 | wheel.spin | Spin | Döndür | Drehen | Girar | 回す | 转动 |
 | wheel.spinning | Spinning… | Dönüyor… | Dreht sich… | Girando… | 回転中… | 转动中… |
 | wheel.shuffle | Shuffle | Karıştır | Mischen | Mezclar | シャッフル | 打乱 |
