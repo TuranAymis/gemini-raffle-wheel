@@ -159,6 +159,28 @@
       ]
     },
     {
+      "id": "kutu-oyunu-gecesi",
+      "title": "Kutu Oyunu Gecesi",
+      "category": "oyun",
+      "description": "Masada bugün oynanacak kutu oyununu seç.",
+      "options": [
+        "Monopoly",
+        "Catan",
+        "Carcassonne",
+        "Ticket to Ride",
+        "Codenames",
+        "Dixit",
+        "Scrabble",
+        "Jenga"
+      ],
+      "featured": false,
+      "requiresCustomization": false,
+      "aliases": [
+        "Kutu Oyunları"
+      ],
+      "notes": "Listeyi evdeki kutu oyunlarına göre düzenle."
+    },
+    {
       "id": "oyun-challenge-secici",
       "title": "Oyun Challenge Seçici",
       "category": "oyun",
@@ -424,6 +446,29 @@
       ],
       "featured": false,
       "requiresCustomization": false
+    },
+    {
+      "id": "takim-eslestirme",
+      "title": "Takım Eşleştirme",
+      "category": "egitim-ve-ekip",
+      "description": "Kazananı otomatik çıkar açıkken çevir; art arda çıkan iki kişi bir takım olur.",
+      "options": [
+        "Katılımcı 1",
+        "Katılımcı 2",
+        "Katılımcı 3",
+        "Katılımcı 4",
+        "Katılımcı 5",
+        "Katılımcı 6",
+        "Katılımcı 7",
+        "Katılımcı 8"
+      ],
+      "featured": false,
+      "requiresCustomization": true,
+      "aliases": [
+        "Takım Kurma",
+        "Eşleştirme"
+      ],
+      "notes": "Katılımcı adlarını kendi grubuna göre değiştir. Tek sayıda kişide son kalan kişi bir takıma eklenir."
     },
     {
       "id": "zor-kariyer-challenge",

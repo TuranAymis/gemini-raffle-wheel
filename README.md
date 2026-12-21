@@ -1,19 +1,17 @@
 ## Canlı Proje Özeti
 
-**Durum (20 Aralık 2026):** Yayında (Cloudflare Workers), testte. Ana ekran, seçenek listesi, geçmiş ve sonuç penceresi otomatik testlerden geçti; SEO içeriği canlıda. Tasarım regresyonu (390 px taşma, iki temada kontrast, klavye/Esc, reduced-motion) otomatik testte; klavye odağı düzeltmesi PR'da onay bekliyor.
+**Durum (21 Aralık 2026):** Yayında (Cloudflare Workers), testte. Ana ekran, seçenek listesi, geçmiş, sonuç penceresi ve Hazır Şablonlar otomatik testlerden geçti; SEO içeriği canlıda. Tasarım regresyonu (390 px taşma, iki temada kontrast, klavye/Esc ve odak, reduced-motion) otomatik testte. PRD kararlarının (`[03]`) son parçası, şablon temaları, PR'da onay bekliyor.
 
 **Son Tamamlananlar:**
+- PRD kararları (`[03]`): 50 kayıtlık geçmiş sınırı ve Plus Jakarta Sans başlık fontu testle doğrulandı (PR #26, 21 Aralık). Şablonlar: yayındaki 45 şablon kalır, "Kutu Oyunu Gecesi" ve "Takım Eşleştirme" altı dilde eklendi (toplam 47; PR'da).
+- Analitik kendi sunucudaki Umami'ye taşındı (PR #25, 20 Aralık).
+- Pencerelerde ve telefon listesinde klavye odağı (`[05]`, PR #24, 20 Aralık).
 - Boş durum ve Geri al (`[06]`), paylaşım alanı (`[08]`), hareket ve reduced-motion (`[09]`), bildirim bulanıklığı (`[11]`) merge edildi (16 Aralık).
-- Çark etiketleri okunur: sol yarıda dik, kısaltmada "…", karakter ortasından kesmeden (PR #17, `[KURALA] [02]`, 3 Aralık).
-- Çark page object'i ve smoke/regression E2E (PR #16, `[KURALA] [01]`, 3 Aralık).
-- Notion analizi repoya taşındı, canlı özet eklendi (PR #15, 2 Aralık).
-- Elle doğrulama issue'ları kapandı: altı dilde metinler, dil seçici ve Japonca/Çince, SEO yönlendirmeleri, Hazır Şablonlar (`[KURALA] [10]`, `[12]`–`[14]`, 3 Aralık).
+- Çark etiketleri okunur (PR #17, `[02]`) ve çark page object'i ile smoke/regression E2E (PR #16, `[01]`), 3 Aralık.
 
 **Senden Beklenenler:**
+- `[KURALA] [03]` şablon PR'ı: testler geçti; `main`'e merge Cloudflare'e yayın yaptığı için merge ve deploy onayın gerekiyor.
 - Görsel onay: seçenek ekleme/içe aktarma (`[07]`).
-- PRD kararları: şablonlar, geçmiş sınırı, font (`[KURALA] [03]`).
-- Tasarım regresyonu (`[KURALA] [05]`): pencere ve telefon listesinde klavye odağı düzeltildi (odak içeri girer, Tab içeride kalır, Esc yalnız üstteki katmanı kapatır, odak açan düğmeye döner); görünüm değişmedi. PR'ı onaylayıp merge et.
-- `main`'e merge Cloudflare'e yayın yapar: PR'ları sen onaylayıp merge edersin.
 - TODO (Turan): Tarayıcı dilinin otomatik algılanıp algılanmayacağı kararı (issue'su yok).
 
 Ayrıntılı iş analizi: [`docs/PRODUCT_ANALYSIS.md`](docs/PRODUCT_ANALYSIS.md)

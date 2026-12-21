@@ -139,6 +139,18 @@ export const TEMPLATES: Template[] = [
     ],
   },
   {
+    id: 'kutu-oyunu-gecesi',
+    category: 'oyun',
+    featured: false,
+    requiresCustomization: false,
+    title: L('Board Game Night', 'Kutu Oyunu Gecesi', 'Brettspielabend', 'Noche de juegos de mesa', 'ボードゲームナイト', '桌游之夜'),
+    description: L("Pick the board game for today's table.", 'Masada bugün oynanacak kutu oyununu seç.', 'Wähle das Brettspiel, das heute auf den Tisch kommt.', 'Elige el juego de mesa para hoy.', '今日みんなで遊ぶボードゲームを選びます。', '选出今天一起玩的桌游。'),
+    options: [
+      P('Monopoly'), P('Catan'), P('Carcassonne'), P('Ticket to Ride'),
+      P('Codenames'), P('Dixit'), P('Scrabble'), P('Jenga'),
+    ],
+  },
+  {
     id: 'oyun-challenge-secici',
     category: 'oyun',
     featured: false,
@@ -438,6 +450,31 @@ export const TEMPLATES: Template[] = [
       L('Water the plants', 'Bitkileri sula', 'Pflanzen gießen', 'Regar las plantas', '植物に水をやる', '给植物浇水'),
       L('Tidy up the shared space', 'Ortak alanı toparla', 'Gemeinschaftsbereich aufräumen', 'Ordenar la zona común', '共有スペースを片付ける', '整理公共区域'),
       L('Update the shopping list', 'Alışveriş listesini güncelle', 'Einkaufsliste aktualisieren', 'Actualizar la lista de la compra', '買い物リストを更新する', '更新购物清单'),
+    ],
+  },
+  {
+    id: 'takim-eslestirme',
+    category: 'egitim-ve-ekip',
+    featured: false,
+    requiresCustomization: true,
+    title: L('Team Pairing', 'Takım Eşleştirme', 'Teams bilden', 'Formar equipos', 'チーム分け', '组队配对'),
+    description: L(
+      'Spin with auto-remove on; every two names in a row form a team.',
+      'Kazananı otomatik çıkar açıkken çevir; art arda çıkan iki kişi bir takım olur.',
+      'Dreh mit automatischem Entfernen; je zwei Namen nacheinander bilden ein Team.',
+      'Gira con quitar al ganador activado; cada dos nombres seguidos forman un equipo.',
+      '当選を自動的に外す設定で回し、続けて出た2人を1チームにします。',
+      '开启自动移除后旋转，连续抽出的两人组成一队。'
+    ),
+    options: [
+      L('Participant 1', 'Katılımcı 1', 'Teilnehmer 1', 'Participante 1', '参加者1', '参与者1'),
+      L('Participant 2', 'Katılımcı 2', 'Teilnehmer 2', 'Participante 2', '参加者2', '参与者2'),
+      L('Participant 3', 'Katılımcı 3', 'Teilnehmer 3', 'Participante 3', '参加者3', '参与者3'),
+      L('Participant 4', 'Katılımcı 4', 'Teilnehmer 4', 'Participante 4', '参加者4', '参与者4'),
+      L('Participant 5', 'Katılımcı 5', 'Teilnehmer 5', 'Participante 5', '参加者5', '参与者5'),
+      L('Participant 6', 'Katılımcı 6', 'Teilnehmer 6', 'Participante 6', '参加者6', '参与者6'),
+      L('Participant 7', 'Katılımcı 7', 'Teilnehmer 7', 'Participante 7', '参加者7', '参与者7'),
+      L('Participant 8', 'Katılımcı 8', 'Teilnehmer 8', 'Participante 8', '参加者8', '参与者8'),
     ],
   },
   // Table games for friends (Codex research, then selected for the current picker model: one list, one pick at a time)

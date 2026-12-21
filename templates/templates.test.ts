@@ -59,6 +59,17 @@ describe('ready-made templates', () => {
     }
   });
 
+  it('cover the four first-version themes and keep the live lists (issue #3)', () => {
+    const ids = new Set(TEMPLATES.map((t) => t.id));
+    expect(TEMPLATES.length).toBe(47);
+    for (const id of ['bugun-ne-yiyelim', 'film-gecesi', 'kutu-oyunu-gecesi', 'takim-eslestirme']) {
+      expect(ids.has(id), id).toBe(true);
+    }
+    const pairing = TEMPLATES.find((t) => t.id === 'takim-eslestirme')!;
+    expect(pairing.category).toBe('egitim-ve-ekip');
+    expect(pairing.options.length % 2, 'pairs need an even count').toBe(0);
+  });
+
   it('belong to a known category', () => {
     const known = new Set(CATEGORIES.map((c) => c.id));
     for (const template of TEMPLATES) expect(known.has(template.category), template.id).toBe(true);
@@ -68,6 +79,7 @@ describe('ready-made templates', () => {
     const protectedNames = [
       'Galatasaray', 'Fenerbahçe', 'Beşiktaş', 'Real Madrid', 'Bayern Münih', 'Valorant', 'Minecraft', 'Jett',
       'Mirage', 'Dust2', 'Inception', 'Breaking Bad', 'Premier League', 'Lahmacun', 'Mantı', 'Döner', 'ADC', 'Overcooked',
+      'Monopoly', 'Catan', 'Ticket to Ride',
     ];
     for (const name of protectedNames) {
       const found = TEMPLATES.flatMap((t) => t.options).find((o) => o.tr === name);
