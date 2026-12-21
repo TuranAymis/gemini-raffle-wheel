@@ -12,7 +12,7 @@ export const EXAMPLE_OPTIONS = [
   'Michel Platini',
 ];
 
-export const MAX_OPTIONS = 200;
+export const MAX_OPTIONS = 250;
 export const MAX_OPTION_LENGTH = 60;
 
 /** Case-insensitive key that treats Turkish letters properly (İ/i, I/ı). */

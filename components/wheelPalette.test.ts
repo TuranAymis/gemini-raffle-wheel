@@ -33,8 +33,8 @@ describe('assignSliceColors', () => {
   const neighborsDiffer = (colors: string[]) =>
     colors.every((color, i) => color !== colors[(i + 1) % colors.length]);
 
-  it('never gives two touching slices the same color, for 2 to 200 participants', () => {
-    for (let n = 2; n <= 200; n++) {
+  it('never gives two touching slices the same color, for 2 to 250 participants', () => {
+    for (let n = 2; n <= 250; n++) {
       const colors = assignSliceColors(Array(n).fill(null), palette);
       expect(neighborsDiffer(colors), `${n} participants`).toBe(true);
     }
