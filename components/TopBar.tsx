@@ -22,7 +22,7 @@ const navClass = 'min-h-[44px] rounded-control px-md text-label-lg text-ink-seco
 const TopBar: React.FC<TopBarProps> = ({ t, locale, onLocale, theme, onToggleTheme, onWheel, onTemplates, onHistory }) => (
   <header className="w-full border-b border-line-subtle bg-surface">
     <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-sm px-md py-xs md:py-sm md:px-lg">
-      <p className="font-display text-headline-md font-extrabold tracking-tight mr-sm">{t('app.name')}</p>
+      <p data-testid="brand-title" className="font-display text-headline-md font-extrabold tracking-tight mr-sm">{t('app.name')}</p>
       <p className="hidden lg:block rounded-full bg-tint text-ink-tint text-label-sm px-md py-xs">{t('privacy.badge')}</p>
 
       <nav aria-label={t('app.name')} className="hidden md:flex ml-auto flex-wrap items-center gap-xs">
