@@ -17,6 +17,7 @@ import {
 } from './utils/share';
 import { loadOptions, loadTitle, saveOptions, saveTitle } from './utils/storage';
 import { shareOrCopy } from './utils/nativeShare';
+import { loadSavedWheels, removeWheel, saveWheel, storeSavedWheels, type SavedWheel } from './utils/savedWheels';
 import { addToHistory, loadHistory, saveHistory, type HistoryEntry } from './utils/history';
 import { WHEEL_PALETTE, assignSliceColors } from './components/wheelPalette';
 import { applyLocale, formatNumber, isLocale, saveLocale, startingLocale, translate, type Locale } from './i18n';
@@ -93,7 +94,14 @@ const App: React.FC = () => {
   );
   const [title, setTitle] = useState(() => startingTitle(locale));
   const [newName, setNewName] = useState('');
-  const [notice, setNotice] = useState<{ text: string; tone: 'ok' | 'error'; undo?: Undo } | null>(null);
+  const [notice, setNotice] = useState<{
+    text: string;
+    tone: 'ok' | 'error';
+    undo?: Undo;
+    /** Another way back than undoing a list change, e.g. putting back a deleted saved wheel. */
+    restore?: () => void;
+  } | null>(null);
+  const [savedWheels, setSavedWheels] = useState<SavedWheel[]>(loadSavedWheels);
   // The panel's own line about the last import (design 7.2): "Reading file…", then what happened.
   const [importStatus, setImportStatus] = useState<ImportStatus | null>(null);
   const [result, setResult] = useState<WheelSegment | null>(null);
@@ -119,6 +127,7 @@ const App: React.FC = () => {
 
   const wheelRef = useRef<WheelHandle>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const titleRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     applyLocale(locale);
@@ -339,6 +348,73 @@ const App: React.FC = () => {
     }
   };
 
+  /** Keeps "My wheels" in this browser; tells the user when the browser refused. */
+  const keepSavedWheels = (next: SavedWheel[]): boolean => {
+    const stored = storeSavedWheels(next);
+    if (stored) setSavedWheels(next);
+    else showNotice(t('saved.storageFailed'), 'error');
+    return stored;
+  };
+
+  /** Saves the wheel on screen in "My wheels" under its title. */
+  const saveCurrentWheel = () => {
+    if (!wheelTitle) {
+      showNotice(t('saved.needsTitle'), 'error');
+      titleRef.current?.focus();
+      return;
+    }
+    const outcome = saveWheel(savedWheels, { title: wheelTitle, options: names }, Date.now(), newId);
+    if (outcome.kind === 'full') {
+      showNotice(t('saved.full', { n: outcome.wheels.length }), 'error');
+      return;
+    }
+    if (keepSavedWheels(outcome.wheels)) {
+      showNotice(t(outcome.kind === 'added' ? 'saved.saved' : 'saved.updated', { name: wheelTitle }));
+    }
+  };
+
+  /** Opens a saved wheel from the lists window: its options, and its title when it replaces the list. */
+  const openSavedWheel = (wheel: SavedWheel, mode: ApplyMode) => {
+    if (mode === 'replace') {
+      commit(toParticipants(addOptions([], wheel.options).list));
+      setTitle(wheel.title);
+      showNotice(t('templates.loaded', { name: wheel.title, n: wheel.options.length }));
+    } else {
+      const { added, duplicates, overflow } = appendNames(wheel.options);
+      const extra = overflow > 0 ? ` ${t('import.overflow', { n: overflow, max: MAX_OPTIONS })}` : '';
+      showNotice(`${t('import.result', { n: added, k: duplicates })}${extra}`, added > 0 ? 'ok' : 'error');
+    }
+    setTemplatesOpen(false);
+  };
+
+  const shareSavedWheel = async (wheel: SavedWheel) => {
+    const template = templateMatching(wheel.options, locale);
+    const link = template
+      ? templateShareUrl(shareBase(window.location), template.id, wheel.title === template.title[locale] ? undefined : wheel.title)
+      : shareUrl(shareBase(window.location), wheel.options, wheel.title);
+    if (!link) {
+      showNotice(t('share.tooLong'), 'error');
+      return;
+    }
+    const outcome = await shareOrCopy(link, wheel.title);
+    if (outcome === 'copied') showNotice(t('share.copied'));
+    else if (outcome === 'failed') showNotice(t('templates.shareFailed', { link }), 'error');
+  };
+
+  /** Deletes a saved wheel; the message can put it back. */
+  const deleteSavedWheel = (wheel: SavedWheel) => {
+    const before = savedWheels;
+    if (!keepSavedWheels(removeWheel(before, wheel.id))) return;
+    setNotice({
+      text: t('saved.deleted', { name: wheel.title }),
+      tone: 'ok',
+      restore: () => {
+        keepSavedWheels(before);
+        setNotice(null);
+      },
+    });
+  };
+
   /** Shares the link that opens a ready-made list, from the ready-made lists window. */
   const shareTemplate = async (template: Template) => {
     const link = templateShareUrl(shareBase(window.location), template.id);
@@ -422,8 +498,9 @@ const App: React.FC = () => {
         <section aria-labelledby="wheel-heading" className="md:col-span-7 flex flex-col items-center">
           <h1 id="wheel-heading" className="sr-only">{t('app.name')}</h1>
           {/* The wheel's title, written over it, and a Share button in sight on phones and in the installed app. */}
-          <div className="mb-md flex w-full max-w-md items-center gap-sm">
+          <div className="mb-md flex w-full max-w-md flex-col items-center gap-sm">
             <input
+              ref={titleRef}
               type="text"
               value={title}
               onChange={(event) => setTitle(event.target.value.slice(0, MAX_TITLE_LENGTH))}
@@ -431,8 +508,21 @@ const App: React.FC = () => {
               maxLength={MAX_TITLE_LENGTH}
               aria-label={t('wheel.title')}
               placeholder={t('wheel.titlePlaceholder')}
-              className="min-h-[44px] min-w-0 flex-1 rounded-control border border-transparent bg-transparent px-sm text-center font-display text-headline-sm text-ink placeholder:text-ink-secondary hover:border-line-control focus-visible:border-line-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              className="min-h-[44px] w-full rounded-control border border-transparent bg-transparent px-sm text-center font-display text-headline-sm text-ink placeholder:text-ink-secondary hover:border-line-control focus-visible:border-line-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             />
+            <div className="flex items-center justify-center gap-sm">
+            <button
+              type="button"
+              onClick={saveCurrentWheel}
+              disabled={participants.length === 0}
+              aria-label={t('wheel.save')}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-xs rounded-control border border-line-control bg-surface px-md text-label-md text-ink hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:opacity-50"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+              </svg>
+              <span aria-hidden="true">{t('action.save')}</span>
+            </button>
             <button
               type="button"
               onClick={() => void shareWheel()}
@@ -448,6 +538,7 @@ const App: React.FC = () => {
               </svg>
               <span aria-hidden="true">{t('action.share')}</span>
             </button>
+            </div>
           </div>
           {openedFromLink && (
             <p className="mb-md rounded-card bg-tint px-md py-sm text-center text-body-sm text-ink-tint">{t('share.opened')}</p>
@@ -533,7 +624,11 @@ const App: React.FC = () => {
           tone={notice.tone}
           closeLabel={t('common.closeButton')}
           onClose={() => setNotice(null)}
-          action={notice.undo && { label: t('common.undo'), run: () => runUndo(notice.undo!) }}
+          action={
+            notice.undo
+              ? { label: t('common.undo'), run: () => runUndo(notice.undo!) }
+              : notice.restore && { label: t('common.undo'), run: notice.restore }
+          }
         />
       )}
 
@@ -553,6 +648,10 @@ const App: React.FC = () => {
           hasOptions={participants.length > 0}
           onApply={applyTemplate}
           onShare={(template) => void shareTemplate(template)}
+          savedWheels={savedWheels}
+          onOpenSaved={openSavedWheel}
+          onShareSaved={(wheel) => void shareSavedWheel(wheel)}
+          onDeleteSaved={deleteSavedWheel}
           onClose={() => setTemplatesOpen(false)}
         />
       )}
