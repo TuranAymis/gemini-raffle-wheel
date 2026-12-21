@@ -50,7 +50,7 @@ Eğlenceli ve sarkaztik bir çarkı döndür, kimin "kovulduğunu" öğren!
 - **Temizle:** bütün seçenekleri siler.
 - **Örnekler:** örnek listeyi geri yükler.
 - **Paylaş:** seçenekleri içeren bir bağlantı kopyalar. Bu bağlantıyı açan herkes aynı seçeneklerle çarkı görür. Liste bağlantıya sığmayacak kadar büyükse uyarı çıkar. Liste hazır bir şablonun değişmemiş hâliyse kısa şablon bağlantısı (`#template=`) kopyalanır.
-- **Hazır şablonu paylaş:** Hazır Şablonlar penceresinde her şablonun yanındaki paylaş düğmesi, o şablonu açan kısa bir bağlantı kopyalar. Bağlantı açanın dilinde açılır; IMDb Top 250 gibi uzun listeler de paylaşılabilir.
+- **Hazır şablonu paylaş:** Hazır Şablonlar penceresinde her şablonun yanındaki paylaş düğmesi, o şablonu açan kısa bir bağlantı kopyalar. Bağlantı açanın dilinde açılır; IMDb Top 250 gibi uzun listeler de paylaşılabilir. Telefonda ve telefona yüklü uygulamada (PWA) iki paylaş düğmesi de cihazın paylaşma sayfasını açar; bu desteklenmiyorsa bağlantı kopyalanır.
 
 En fazla 250 seçenek eklenebilir; her seçenek en fazla 60 karakter olur. Dosyalar ve seçenekler yalnızca tarayıcıda işlenir; hiçbir sunucuya gönderilmez.
 

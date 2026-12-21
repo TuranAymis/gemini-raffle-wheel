@@ -14,7 +14,7 @@ interface TemplatesDialogProps {
   /** Whether the list already has options: decides if the user is asked how to add the template. */
   hasOptions: boolean;
   onApply: (template: Template, mode: ApplyMode) => void;
-  /** Copies the link that opens this list. */
+  /** Shares the link that opens this list. */
   onShare: (template: Template) => void;
   onClose: () => void;
 }
@@ -66,32 +66,38 @@ const TemplatesDialog: React.FC<TemplatesDialogProps> = ({ locale, t, hasOptions
                 </h3>
                 <div className="grid gap-sm sm:grid-cols-2">
                   {templates.map((tpl) => (
-                    // Two buttons side by side: a button cannot hold another one.
-                    <div key={tpl.id} className="relative">
+                    // The card holds two buttons one under the other (a button cannot hold another one): the list
+                    // itself, and a labelled Share button that stays in sight on phones and in the installed app.
+                    <div
+                      key={tpl.id}
+                      className="flex flex-col rounded-card border border-line-subtle bg-surface-muted hover:border-primary"
+                    >
                       <button
                         type="button"
                         data-template={tpl.id}
                         onClick={() => pick(tpl)}
-                        className="h-full min-h-[44px] w-full rounded-card border border-line-subtle bg-surface-muted p-md pr-[56px] text-left hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                        className="min-h-[44px] flex-1 rounded-card p-md pb-xs text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                       >
                         <span className="block font-semibold text-ink">{tpl.title[locale]}</span>
                         <span className="mt-xs block text-body-sm text-ink-secondary">{tpl.description[locale]}</span>
                         <span className="mt-sm block text-label-sm text-ink-secondary">{t('list.count', { n: tpl.options.length })}</span>
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => onShare(tpl)}
-                        aria-label={t('templates.shareLabel', { name: tpl.title[locale] })}
-                        title={t('action.share')}
-                        className="absolute right-xs top-xs inline-flex h-[44px] w-[44px] items-center justify-center rounded-control text-ink-secondary hover:bg-primary/10 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-                      >
-                        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <circle cx="18" cy="5" r="3" />
-                          <circle cx="6" cy="12" r="3" />
-                          <circle cx="18" cy="19" r="3" />
-                          <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
-                        </svg>
-                      </button>
+                      <div className="flex justify-end px-sm pb-sm">
+                        <button
+                          type="button"
+                          onClick={() => onShare(tpl)}
+                          aria-label={t('templates.shareLabel', { name: tpl.title[locale] })}
+                          className="inline-flex min-h-[44px] items-center gap-xs rounded-control border border-line-control bg-surface px-md text-label-md text-ink hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                        >
+                          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <circle cx="18" cy="5" r="3" />
+                            <circle cx="6" cy="12" r="3" />
+                            <circle cx="18" cy="19" r="3" />
+                            <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" />
+                          </svg>
+                          <span aria-hidden="true">{t('action.share')}</span>
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>

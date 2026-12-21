@@ -7,6 +7,7 @@ import { EXAMPLE_OPTIONS, MAX_OPTIONS, addOptions } from './utils/options';
 import { UnsupportedFileError, namesFromFile } from './utils/importFile';
 import { optionsFromHash, shareBase, shareUrl, templateIdFromHash, templateShareUrl } from './utils/share';
 import { loadOptions, saveOptions } from './utils/storage';
+import { shareOrCopy } from './utils/nativeShare';
 import { addToHistory, loadHistory, saveHistory, type HistoryEntry } from './utils/history';
 import { WHEEL_PALETTE, assignSliceColors } from './components/wheelPalette';
 import { applyLocale, formatNumber, isLocale, saveLocale, startingLocale, translate, type Locale } from './i18n';
@@ -284,26 +285,24 @@ const App: React.FC = () => {
       showNotice(t('share.tooLong'), 'error');
       return;
     }
-    try {
-      await navigator.clipboard.writeText(shareLink);
+    // On a phone or in the installed app the link goes to the share sheet; elsewhere it is copied.
+    const outcome = await shareOrCopy(shareLink, sameAsTemplate?.title[locale] ?? t('app.name'));
+    if (outcome === 'copied') {
       setUncopiedLink(null);
       setLinkCopied((n) => n + 1);
       showNotice(t('share.copied'));
-    } catch {
+    } else if (outcome === 'failed') {
       setUncopiedLink(shareLink);
       showNotice(t('share.failed'), 'error');
     }
   };
 
-  /** Copies the link that opens a ready-made list, from the ready-made lists window. */
+  /** Shares the link that opens a ready-made list, from the ready-made lists window. */
   const shareTemplate = async (template: Template) => {
     const link = templateShareUrl(shareBase(window.location), template.id);
-    try {
-      await navigator.clipboard.writeText(link);
-      showNotice(t('share.copied'));
-    } catch {
-      showNotice(t('templates.shareFailed', { link }), 'error');
-    }
+    const outcome = await shareOrCopy(link, template.title[locale]);
+    if (outcome === 'copied') showNotice(t('share.copied'));
+    else if (outcome === 'failed') showNotice(t('templates.shareFailed', { link }), 'error');
   };
 
   const handleResult = (segment: WheelSegment) => {
