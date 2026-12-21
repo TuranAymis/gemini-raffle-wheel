@@ -135,6 +135,8 @@ Dil adları her dilde kendi dilinde yazılır (İngilizce kullanıcı da "Deutsc
 | templates.replace | Replace current list | Mevcut listenin yerine koy | Aktuelle Liste ersetzen | Reemplazar la lista actual | 現在のリストを置き換える | 替换当前列表 |
 | templates.loaded | {name} loaded: {n} options. | {name} şablonu yüklendi: {n} seçenek. | {name} geladen: {n} Optionen. | {name} cargada: {n} opciones. | {name} を読み込みました（{n}件）。 | 已加载“{name}”：{n} 个选项。 |
 | templates.customize | Replace the placeholder names with your own. | Yer tutucu adları kendi adlarınızla değiştirin. | Ersetze die Platzhalter durch eigene Namen. | Sustituye los nombres de ejemplo por los tuyos. | 仮の名前を実際の名前に変えてください。 | 请把占位名称换成你自己的名字。 |
+| templates.shareLabel | Share {name} | {name} şablonunu paylaş | {name} teilen | Compartir {name} | {name}を共有 | 分享“{name}” |
+| templates.shareFailed | Couldn't copy. Copy this link: {link} | Kopyalanamadı. Bu bağlantıyı kopyalayın: {link} | Kopieren nicht möglich. Kopiere diesen Link: {link} | No se pudo copiar. Copia este enlace: {link} | コピーできませんでした。このリンクをコピーしてください：{link} | 复制失败，请复制此链接：{link} |
 
 ## Geçmiş sonuçlar
 

@@ -38,6 +38,17 @@ const L = (en: string, tr: string, de: string, es: string, ja: string, zh: strin
 export const optionsFor = (template: Template, locale: Locale): string[] =>
   template.options.map((option) => option[locale]);
 
+/** The ready-made list with this id, or null. */
+export const templateById = (id: string | null): Template | null =>
+  (id && TEMPLATES.find((template) => template.id === id)) || null;
+
+/** The ready-made list whose options in this language are exactly these names, in this order, or null. */
+export const templateMatching = (names: readonly string[], locale: Locale): Template | null =>
+  TEMPLATES.find(
+    (template) =>
+      template.options.length === names.length && template.options.every((option, i) => option[locale] === names[i])
+  ) ?? null;
+
 export const CATEGORIES: { id: CategoryId; label: Localized }[] = [
   { id: 'oyun', label: L('Games', 'Oyun', 'Spiele', 'Juegos', 'ゲーム', '游戏') },
   { id: 'eglence', label: L('Fun & friends', 'Eğlence ve Arkadaşlar', 'Spaß & Freunde', 'Diversión y amigos', '楽しみと友だち', '娱乐与朋友') },

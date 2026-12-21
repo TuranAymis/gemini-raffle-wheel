@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_SHARE_LENGTH, decodeOptions, encodeOptions, optionsFromHash, shareBase, shareUrl } from './share';
+import {
+  MAX_SHARE_LENGTH,
+  decodeOptions,
+  encodeOptions,
+  optionsFromHash,
+  shareBase,
+  shareUrl,
+  templateIdFromHash,
+  templateShareUrl,
+} from './share';
 
 describe('share links', () => {
   it('round-trip the names, Turkish letters and emoji included', () => {
@@ -34,5 +43,18 @@ describe('share links', () => {
   it('find the list among other fragment parts', () => {
     const token = encodeOptions(['Messi']);
     expect(optionsFromHash(`#theme=dark&list=${token}`)).toEqual(['Messi']);
+  });
+
+  it('open a ready-made list by its id, with a short link', () => {
+    const url = templateShareUrl('https://example.test/', 'imdb-top-250');
+    expect(url).toBe('https://example.test/#template=imdb-top-250');
+    expect(templateIdFromHash(new URL(url).hash)).toBe('imdb-top-250');
+    expect(optionsFromHash(new URL(url).hash)).toBeNull();
+  });
+
+  it('find no ready-made list id in other fragments', () => {
+    expect(templateIdFromHash('')).toBeNull();
+    expect(templateIdFromHash('#list=abc')).toBeNull();
+    expect(templateIdFromHash('#template=<script>')).toBeNull();
   });
 });

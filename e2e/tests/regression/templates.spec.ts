@@ -1,4 +1,5 @@
 import { expect, test } from '../../fixtures';
+import { SharePage } from '../../pages/SharePage';
 import { WheelPage } from '../../pages/WheelPage';
 
 /**
@@ -13,7 +14,7 @@ test.describe('ready-made lists @regression', () => {
 
     const dialog = page.getByRole('dialog', { name: 'Ready-made lists' });
     // 45 live templates plus Board Game Night, Team Pairing and IMDb Top 250.
-    await expect(dialog.locator('section button')).toHaveCount(48);
+    await expect(dialog.locator('section [data-template]')).toHaveCount(48);
 
     for (const title of ['What Should We Eat Today?', 'Movie Night', 'Board Game Night', 'Team Pairing']) {
       await expect(dialog.getByRole('button', { name: new RegExp(`^${title.replace(/[?]/g, '\\?')}`) })).toBeVisible();
@@ -55,5 +56,41 @@ test.describe('ready-made lists @regression', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'Options 250' }).first()).toBeAttached();
     await wheel.expectOption('The Shawshank Redemption');
     await expect(page.getByText('Miracle in Cell No. 7', { exact: true }).first()).toBeAttached();
+  });
+
+  test('a ready-made list is shared with a short link that opens it', async ({ page, baseURL }) => {
+    const share = new SharePage(page);
+    await share.useClipboard('allowed');
+    const wheel = new WheelPage(page);
+    await wheel.open();
+    await wheel.openFromNav('Ready-made lists');
+
+    const dialog = page.getByRole('dialog', { name: 'Ready-made lists' });
+    await dialog.getByRole('button', { name: 'Share IMDb Top 250 Movies', exact: true }).click();
+    await wheel.expectMessage('Link copied! Share it with your friends.');
+    const link = (await share.copiedLinks()).at(-1)!;
+    expect(link).toBe(`${baseURL}/#template=imdb-top-250`);
+
+    // A fresh load, as when someone opens the link; a change of fragment alone does not reload the page.
+    await page.goto('about:blank');
+    await page.goto(link.replace(baseURL!, ''));
+    await expect(share.openedNotice).toBeVisible();
+    await expect(page.getByText('250 options', { exact: true }).first()).toBeVisible();
+    await wheel.expectOption('The Shawshank Redemption');
+  });
+
+  test('the Share button sends an unchanged ready-made list as its short link', async ({ page, baseURL }) => {
+    const share = new SharePage(page);
+    await share.useClipboard('allowed');
+    await page.goto('/#template=imdb-top-250');
+
+    // 250 films do not fit in a list link, but the ready-made list's own link does.
+    await expect(share.tooLongLine).toHaveCount(0);
+    await share.button().click();
+    expect((await share.copiedLinks()).at(-1)).toBe(`${baseURL}/#template=imdb-top-250`);
+
+    // Once the list changes it is the user's own list, carried in the link: 249 films do not fit.
+    await share.options.first().getByRole('button', { name: 'Delete option' }).click();
+    await expect(share.tooLongLine).toBeVisible();
   });
 });

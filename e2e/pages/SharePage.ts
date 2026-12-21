@@ -4,11 +4,15 @@ import type { Page } from '@playwright/test';
 export class SharePage {
   constructor(private readonly page: Page) {}
 
-  /** Stands in for the system clipboard before the page loads; 'refused' is a browser that denies access. */
+  /**
+   * Stands in for the system clipboard before the page loads; 'refused' is a browser that denies access.
+   * The share sheet is taken away, so the link is always copied.
+   */
   async useClipboard(access: 'allowed' | 'refused') {
     await this.page.addInitScript((mode) => {
       const copied: string[] = [];
       Object.assign(window, { copiedLinks: copied });
+      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
       Object.defineProperty(navigator, 'clipboard', {
         configurable: true,
         value: {
@@ -19,6 +23,33 @@ export class SharePage {
         },
       });
     }, access);
+  }
+
+  /**
+   * Runs the page as the app installed on a phone's home screen (display-mode: standalone, no address bar), with a
+   * share sheet that records what it is given. 'closed' is a user who closes the sheet without sharing.
+   */
+  async useInstalledApp(sheet: 'shares' | 'closed' = 'shares') {
+    await this.page.addInitScript((mode) => {
+      const shared: { title?: string; url?: string }[] = [];
+      Object.assign(window, { sharedLinks: shared });
+      const original = window.matchMedia.bind(window);
+      window.matchMedia = (query: string) =>
+        query === '(display-mode: standalone)'
+          ? ({ ...original(query), matches: true, media: query } as MediaQueryList)
+          : original(query);
+      Object.defineProperty(navigator, 'share', {
+        configurable: true,
+        value: async (data: { title?: string; url?: string }) => {
+          if (mode === 'closed') throw new DOMException('closed', 'AbortError');
+          shared.push(data);
+        },
+      });
+    }, sheet);
+  }
+
+  sharedLinks(): Promise<{ title?: string; url?: string }[]> {
+    return this.page.evaluate(() => (window as unknown as { sharedLinks: { title?: string; url?: string }[] }).sharedLinks);
   }
 
   copiedLinks(): Promise<string[]> {

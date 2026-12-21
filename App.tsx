@@ -5,8 +5,9 @@ import Wheel, { type WheelHandle } from './components/Wheel';
 import confetti from 'canvas-confetti';
 import { EXAMPLE_OPTIONS, MAX_OPTIONS, addOptions } from './utils/options';
 import { UnsupportedFileError, namesFromFile } from './utils/importFile';
-import { optionsFromHash, shareBase, shareUrl } from './utils/share';
+import { optionsFromHash, shareBase, shareUrl, templateIdFromHash, templateShareUrl } from './utils/share';
 import { loadOptions, saveOptions } from './utils/storage';
+import { shareOrCopy } from './utils/nativeShare';
 import { addToHistory, loadHistory, saveHistory, type HistoryEntry } from './utils/history';
 import { WHEEL_PALETTE, assignSliceColors } from './components/wheelPalette';
 import { applyLocale, formatNumber, isLocale, saveLocale, startingLocale, translate, type Locale } from './i18n';
@@ -14,7 +15,7 @@ import { MESSAGES, type MessageKey } from './i18n/messages';
 import { applyTheme, initialTheme, saveTheme, type Theme } from './theme/tokens';
 import { CONFETTI_MS, prefersReducedMotion } from './utils/motion';
 import TemplatesDialog, { type ApplyMode } from './components/TemplatesDialog';
-import { optionsFor, type Template } from './templates/data';
+import { optionsFor, templateById, templateMatching, type Template } from './templates/data';
 import TopBar from './components/TopBar';
 import OptionsPanel, { type ImportStatus } from './components/OptionsPanel';
 import ResultDialog from './components/ResultDialog';
@@ -40,8 +41,16 @@ const scrollBehavior = (): ScrollBehavior => (prefersReducedMotion() ? 'auto' : 
 const toParticipants = (names: readonly string[]): Participant[] =>
   names.map((name) => ({ id: newId(), name }));
 
+/** The names a shared link carries: its own list, or a ready-made list by id in this language. Null without one. */
+const linkedNames = (locale: Locale): string[] | null => {
+  const listed = optionsFromHash(window.location.hash);
+  if (listed) return listed;
+  const template = templateById(templateIdFromHash(window.location.hash));
+  return template ? optionsFor(template, locale) : null;
+};
+
 /** Where the list starts: the names in a shared link, else the list saved in this browser, else the examples. */
-const startingNames = (): string[] => optionsFromHash(window.location.hash) ?? loadOptions() ?? EXAMPLE_OPTIONS;
+const startingNames = (locale: Locale): string[] => linkedNames(locale) ?? loadOptions() ?? EXAMPLE_OPTIONS;
 
 const tipAlreadySeen = (): boolean => {
   try {
@@ -59,7 +68,7 @@ const App: React.FC = () => {
   const t: Translate = (key, vars) => translate(locale, key, vars);
 
   const [participants, setParticipants] = useState<Participant[]>(() =>
-    toParticipants(addOptions([], startingNames()).list)
+    toParticipants(addOptions([], startingNames(locale)).list)
   );
   const [newName, setNewName] = useState('');
   const [notice, setNotice] = useState<{ text: string; tone: 'ok' | 'error'; undo?: Undo } | null>(null);
@@ -74,7 +83,7 @@ const App: React.FC = () => {
   const [showTip, setShowTip] = useState(() => !tipAlreadySeen() && participants.length > 0);
   const [history, setHistory] = useState<HistoryEntry[]>(loadHistory);
   const [historyError, setHistoryError] = useState(false);
-  const [openedFromLink] = useState(() => optionsFromHash(window.location.hash) !== null);
+  const [openedFromLink] = useState(() => linkedNames(locale) !== null);
   // A new number for every copied link (0: none), so copying again restarts the two seconds.
   const [linkCopied, setLinkCopied] = useState(0);
   // The link that could not be copied, shown for copying by hand.
@@ -108,7 +117,7 @@ const App: React.FC = () => {
 
   // A shared link's names are kept in this browser too, like any other change to the list.
   useEffect(() => {
-    const shared = optionsFromHash(window.location.hash);
+    const shared = linkedNames(locale);
     if (shared) saveOptions(addOptions([], shared).list);
   }, []);
 
@@ -175,8 +184,12 @@ const App: React.FC = () => {
   }, [anyDialogOpen]);
 
   const names = participants.map((p) => p.name);
-  // Null when the list does not fit in a link.
-  const shareLink = shareUrl(shareBase(window.location), names);
+  // A ready-made list, unchanged, shares by its id: the link stays short and opens in the receiver's language.
+  // Any other list travels in the link itself. Null when it does not fit.
+  const sameAsTemplate = templateMatching(names, locale);
+  const shareLink = sameAsTemplate
+    ? templateShareUrl(shareBase(window.location), sameAsTemplate.id)
+    : shareUrl(shareBase(window.location), names);
 
   /** Every change to the list goes through here, so the list is always saved in this browser. */
   const commit = (next: Participant[]) => {
@@ -282,15 +295,24 @@ const App: React.FC = () => {
       showNotice(t('share.tooLong'), 'error');
       return;
     }
-    try {
-      await navigator.clipboard.writeText(shareLink);
+    // On a phone or in the installed app the link goes to the share sheet; elsewhere it is copied.
+    const outcome = await shareOrCopy(shareLink, sameAsTemplate?.title[locale] ?? t('app.name'));
+    if (outcome === 'copied') {
       setUncopiedLink(null);
       setLinkCopied((n) => n + 1);
       showNotice(t('share.copied'));
-    } catch {
+    } else if (outcome === 'failed') {
       setUncopiedLink(shareLink);
       showNotice(t('share.failed'), 'error');
     }
+  };
+
+  /** Shares the link that opens a ready-made list, from the ready-made lists window. */
+  const shareTemplate = async (template: Template) => {
+    const link = templateShareUrl(shareBase(window.location), template.id);
+    const outcome = await shareOrCopy(link, template.title[locale]);
+    if (outcome === 'copied') showNotice(t('share.copied'));
+    else if (outcome === 'failed') showNotice(t('templates.shareFailed', { link }), 'error');
   };
 
   const handleResult = (segment: WheelSegment) => {
@@ -470,6 +492,7 @@ const App: React.FC = () => {
           t={t}
           hasOptions={participants.length > 0}
           onApply={applyTemplate}
+          onShare={(template) => void shareTemplate(template)}
           onClose={() => setTemplatesOpen(false)}
         />
       )}
