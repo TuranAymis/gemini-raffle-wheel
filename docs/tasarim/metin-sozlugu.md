@@ -68,7 +68,7 @@ Dil adları her dilde kendi dilinde yazılır (İngilizce kullanıcı da "Deutsc
 | import.result | {n} new options added, {k} duplicates skipped. | {n} yeni seçenek eklendi, {k} mükerrer kayıt atlandı. | {n} neue Optionen hinzugefügt, {k} Duplikate übersprungen. | {n} opciones nuevas añadidas, {k} duplicados omitidos. | {n}件を追加、{k}件の重複をスキップしました。 | 已添加 {n} 个新选项，跳过 {k} 个重复项。 |
 | import.noNew | No new options to add. All names are already in the list. | Eklenecek yeni seçenek yok. Tüm adlar listede zaten var. | Keine neuen Optionen. Alle Namen sind schon in der Liste. | No hay opciones nuevas. Todos los nombres ya están en la lista. | 追加できる新しい選択肢はありません。すべての名前がすでにリストにあります。 | 没有可添加的新选项，所有名称都已在列表中。 |
 | import.error | Could not read the file. Choose a CSV or XLSX file. | Dosya okunamadı. CSV veya XLSX dosyası seçin. | Die Datei konnte nicht gelesen werden. Wähle eine CSV- oder XLSX-Datei. | No se pudo leer el archivo. Elige un archivo CSV o XLSX. | ファイルを読み込めませんでした。CSV か XLSX のファイルを選んでください。 | 无法读取文件，请选择 CSV 或 XLSX 文件。 |
-| import.tooLarge | The file is too large. Up to 200 options can be imported. | Dosya çok büyük. En fazla 200 seçenek alınabilir. | Die Datei ist zu groß. Es können höchstens 200 Optionen importiert werden. | El archivo es demasiado grande. Se pueden importar hasta 200 opciones. | ファイルが大きすぎます。取り込めるのは最大200件です。 | 文件太大，最多可导入 200 个选项。 |
+| import.tooLarge | The file is too large. Up to 250 options can be imported. | Dosya çok büyük. En fazla 250 seçenek alınabilir. | Die Datei ist zu groß. Es können höchstens 250 Optionen importiert werden. | El archivo es demasiado grande. Se pueden importar hasta 250 opciones. | ファイルが大きすぎます。取り込めるのは最大250件です。 | 文件太大，最多可导入 250 个选项。 |
 
 ## Eylemler ve ortak metinler
 

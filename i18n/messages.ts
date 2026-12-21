@@ -257,12 +257,12 @@ export const MESSAGES = {
     "zh-CN": "无法读取文件，请选择 CSV 或 XLSX 文件。",
   },
   "import.tooLarge": {
-    "en": "The file is too large. Up to 200 options can be imported.",
-    "tr": "Dosya çok büyük. En fazla 200 seçenek alınabilir.",
-    "de": "Die Datei ist zu groß. Es können höchstens 200 Optionen importiert werden.",
-    "es": "El archivo es demasiado grande. Se pueden importar hasta 200 opciones.",
-    "ja": "ファイルが大きすぎます。取り込めるのは最大200件です。",
-    "zh-CN": "文件太大，最多可导入 200 个选项。",
+    "en": "The file is too large. Up to 250 options can be imported.",
+    "tr": "Dosya çok büyük. En fazla 250 seçenek alınabilir.",
+    "de": "Die Datei ist zu groß. Es können höchstens 250 Optionen importiert werden.",
+    "es": "El archivo es demasiado grande. Se pueden importar hasta 250 opciones.",
+    "ja": "ファイルが大きすぎます。取り込めるのは最大250件です。",
+    "zh-CN": "文件太大，最多可导入 250 个选项。",
   },
   "action.clear": {
     "en": "Clear",

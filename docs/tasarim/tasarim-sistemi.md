@@ -314,7 +314,7 @@ Cam efekti (`backdrop-filter`) yalnızca modal arka planında kullanılır. Pane
 - **Üst çubuk (masaüstü):** marka · gizlilik rozeti · "Karar Çarkı" · "Hazır Şablonlar" · "Geçmiş Sonuçlar" · dil seçici · tema · yardım.
 - **Pencere:** masaüstünde modal, en fazla 720 px genişlik, 24px köşe. Başlık "Hazır Şablonlar" (`headline-md`), altında kısa metin: "Bir şablon seçin; seçenekleri listenize ekleyelim."
 - **Kartlar:** masaüstünde 2 sütun, mobilde tek sütun (mobilde pencere alt sayfa olur). Her kart: lucide ikon (24px, `primary`), şablon adı (`headline-sm`), bir satır açıklama (`body-sm`, `text-secondary`), "12 seçenek" rozeti (`bg-tint`), altta "Bu şablonu kullan" düğmesi (ikincil). Kart, tamamı tıklanabilir alan (44px üstü), hover'da kenarlık `primary`.
-- **Şablonlar (ilk sürüm, PRD Faz 3 listesinden):** Yemek (`UtensilsCrossed`), Film (`Film`), Kutu Oyunları (`Dices`), Takım Eşleştirme (`Users`). İçerikler ürün sahibi onayı bekler.
+- **Şablonlar (ilk sürüm, PRD Faz 3 listesinden):** Yemek (`UtensilsCrossed`), Film (`Film`), Kutu Oyunları (`Dices`), Takım Eşleştirme (`Users`). Turan onayladı (21.12.2026, issue #3): bu dört tema yayındaki şablonların içinde kapsanır, şablon listesi kısaltılmaz (`docs/DECISIONS.md`).
 - **Yükleme davranışı:**
   - Liste boşsa: şablon doğrudan yüklenir; toast: "{şablon} şablonu yüklendi: {n} seçenek."
   - Liste doluysa: küçük onay dialogu. Başlık: "Şablon nasıl eklensin?" Düğmeler: **Listeye ekle** (primer, mükerrerler atlanır, toast: "{n} yeni seçenek eklendi, {k} mükerrer kayıt atlandı."), **Mevcut listenin yerine koy** (ikincil, tehlikeli metin rengi), **Vazgeç** (metin düğmesi, varsayılan odak).
