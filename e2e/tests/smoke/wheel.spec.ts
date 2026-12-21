@@ -1,5 +1,6 @@
 import { expect, test } from '../../fixtures';
 import { WheelPage } from '../../pages/WheelPage';
+import { OptionsPanelPage } from '../../pages/OptionsPanelPage';
 
 test('@smoke the wheel screen opens and makes no request to a third party', async ({ page }) => {
   const outside: string[] = [];
@@ -26,4 +27,12 @@ test('@smoke an added option is listed and a spin reaches a result', async ({ pa
 
   await wheel.spin();
   await wheel.expectResult();
+});
+
+test('@smoke a CSV file adds its names to the list', async ({ page }) => {
+  const options = new OptionsPanelPage(page);
+  await new WheelPage(page).open();
+  await options.importFile('names.csv', 'Pizza\nSushi\n');
+  await expect(options.importStatus).toHaveText('2 new options added, 0 duplicates skipped.');
+  await expect(options.option('Sushi')).toBeVisible();
 });

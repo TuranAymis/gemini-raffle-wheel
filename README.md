@@ -11,7 +11,7 @@
 
 **Senden Beklenenler:**
 - `[KURALA] [03]` şablon PR'ı: testler geçti; `main`'e merge Cloudflare'e yayın yaptığı için merge ve deploy onayın gerekiyor.
-- Görsel onay: seçenek ekleme/içe aktarma (`[07]`).
+- Seçenek paneli (`[07]`): tasarıma göre düzeltildi, E2E ve 12 ekran görüntüsü (`docs/tasarim/ekran-goruntuleri/issue-7/`) PR'da; merge ve deploy onayın gerekiyor.
 - TODO (Turan): Tarayıcı dilinin otomatik algılanıp algılanmayacağı kararı (issue'su yok).
 
 Ayrıntılı iş analizi: [`docs/PRODUCT_ANALYSIS.md`](docs/PRODUCT_ANALYSIS.md)

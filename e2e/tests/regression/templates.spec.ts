@@ -52,7 +52,7 @@ test.describe('ready-made lists @regression', () => {
 
     await expect(loaded).toBeVisible();
     // The list holds every film: none is cut by the option limit.
-    await expect(page.getByText('250 options', { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Options 250' }).first()).toBeAttached();
     await wheel.expectOption('The Shawshank Redemption');
     await expect(page.getByText('Miracle in Cell No. 7', { exact: true }).first()).toBeAttached();
   });
