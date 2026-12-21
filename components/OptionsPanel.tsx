@@ -1,10 +1,21 @@
-import React, { forwardRef, useRef } from 'react';
+import React, { forwardRef, useRef, useState } from 'react';
 import type { Participant } from '../types';
 import type { MessageKey } from '../i18n/messages';
+import { IMPORT_ACCEPT } from '../utils/importFile';
+import { MAX_OPTION_LENGTH } from '../utils/options';
 import BoxIcon from './BoxIcon';
 import { useFocusLayer } from './useFocusLayer';
 
 type Translate = (key: MessageKey, vars?: Record<string, string | number>) => string;
+
+/** The panel's line about the last import: reading, done, or failed. */
+export interface ImportStatus {
+  text: string;
+  tone: 'busy' | 'ok' | 'error';
+}
+
+/** The length counter shows from this many characters on (design 7.2: "42/60" only at 40+). */
+const COUNTER_FROM = 40;
 
 interface OptionsPanelProps {
   t: Translate;
@@ -14,12 +25,15 @@ interface OptionsPanelProps {
   onNewNameChange: (value: string) => void;
   onAdd: () => void;
   onImport: (file: File | undefined) => void;
+  importStatus: ImportStatus | null;
   onTemplates: () => void;
   onExamples: () => void;
   onShare: () => void;
   onClear: () => void;
   onRemove: (id: string) => void;
   onDismissTip: () => void;
+  /** The tip's "Remove examples": asks the same question as Clear. */
+  onRemoveExamples: () => void;
   showTip: boolean;
   /** On phones the panel is a sheet that opens from the wheel screen. */
   sheetOpen: boolean;
@@ -35,10 +49,12 @@ interface OptionsPanelProps {
 /** The option list: add, import, actions and the list itself. */
 const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
   (
-    { t, participants, colorById, newName, onNewNameChange, onAdd, onImport, onTemplates, onExamples, onShare, onClear, onRemove, onDismissTip, showTip, sheetOpen, onCloseSheet, shareDisabled, shareCopied, shareTooLong, uncopiedLink },
+    { t, participants, colorById, newName, onNewNameChange, onAdd, onImport, importStatus, onTemplates, onExamples, onShare, onClear, onRemove, onDismissTip, onRemoveExamples, showTip, sheetOpen, onCloseSheet, shareDisabled, shareCopied, shareTooLong, uncopiedLink },
     inputRef
   ) => {
     const empty = participants.length === 0;
+    // A file dragged over the import area (desktop): the area is outlined while it is there.
+    const [dragging, setDragging] = useState(false);
     // Rows that have already been on screen. Only a row added after the page opened slides in.
     const shownRows = useRef(new Set(participants.map((participant) => participant.id)));
     // As a sheet on phones it behaves like a dialog: the focus starts on its title and goes back to the opener.
@@ -72,53 +88,100 @@ const OptionsPanel = forwardRef<HTMLInputElement, OptionsPanelProps>(
           <div className="rounded-card bg-tint text-ink-tint p-md">
             <p className="font-semibold mb-xs">{t('onboarding.title')}</p>
             <p className="text-body-sm mb-sm">{t('onboarding.body')}</p>
-            <button
-              type="button"
-              onClick={onDismissTip}
-              className="min-h-[44px] rounded-control bg-surface px-md font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-            >
-              {t('onboarding.gotIt')}
-            </button>
+            <div className="flex flex-wrap gap-sm">
+              <button
+                type="button"
+                onClick={onDismissTip}
+                className="min-h-[44px] rounded-control bg-surface px-md font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              >
+                {t('onboarding.gotIt')}
+              </button>
+              <button
+                type="button"
+                onClick={onRemoveExamples}
+                className="min-h-[44px] rounded-control px-md font-semibold text-ink-tint underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              >
+                {t('onboarding.removeExamples')}
+              </button>
+            </div>
           </div>
         )}
 
         <form
-          className="flex gap-sm"
+          className="space-y-xs"
           onSubmit={(event) => {
             event.preventDefault();
             onAdd();
           }}
         >
-          <input
-            ref={inputRef}
-            type="text"
-            value={newName}
-            onChange={(event) => onNewNameChange(event.target.value)}
-            placeholder={t('input.placeholder')}
-            aria-label={t('action.addOption')}
-            className="min-h-[48px] flex-1 min-w-0 rounded-control border border-line-control bg-surface px-md text-body-md text-ink placeholder:text-ink-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-          />
-          <button
-            type="submit"
-            className="min-h-[48px] shrink-0 rounded-control bg-primary px-lg font-semibold text-ink-on-primary hover:bg-primary-hover motion-safe:transition-transform motion-safe:duration-100 motion-safe:ease-out motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-          >
-            {t('input.add')}
-          </button>
+          <div className="flex gap-sm">
+            <input
+              ref={inputRef}
+              type="text"
+              maxLength={MAX_OPTION_LENGTH}
+              value={newName}
+              onChange={(event) => onNewNameChange(event.target.value)}
+              placeholder={t('input.placeholder')}
+              aria-label={t('action.addOption')}
+              className="min-h-[48px] flex-1 min-w-0 rounded-control border border-line-control bg-surface px-md text-body-md text-ink placeholder:text-ink-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            />
+            <button
+              type="submit"
+              className="min-h-[48px] shrink-0 rounded-control bg-primary px-lg font-semibold text-ink-on-primary hover:bg-primary-hover motion-safe:transition-transform motion-safe:duration-100 motion-safe:ease-out motion-safe:active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            >
+              {t('input.add')}
+            </button>
+          </div>
+          {newName.length >= COUNTER_FROM && (
+            <p data-testid="name-counter" className="text-right text-label-sm text-ink-secondary">
+              {t('input.counter', { n: newName.length, max: MAX_OPTION_LENGTH })}
+            </p>
+          )}
         </form>
 
-        <div className="space-y-xs">
-          <label className="block text-label-md text-ink" htmlFor="import-file">{t('import.button')}</label>
+        <div
+          data-testid="import-area"
+          className={`space-y-xs rounded-control border border-dashed p-sm ${dragging ? 'border-primary bg-primary/10' : 'border-line-control'}`}
+          onDragOver={(event) => {
+            if (!event.dataTransfer.types.includes('Files')) return;
+            event.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(event) => {
+            event.preventDefault();
+            setDragging(false);
+            onImport(event.dataTransfer.files[0]);
+          }}
+        >
+          {/* The browser's own file button speaks the browser's language, not the page's: it stays hidden and the
+              label below is the button people see and click. */}
           <input
             id="import-file"
             type="file"
-            accept=".csv,.xlsx"
+            accept={IMPORT_ACCEPT}
             onChange={(event) => {
               onImport(event.target.files?.[0]);
               event.target.value = '';
             }}
-            className="block w-full min-h-[44px] rounded-control text-body-sm text-ink-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus file:mr-sm file:min-h-[44px] file:rounded-control file:border-0 file:bg-surface-muted file:px-md file:text-ink file:font-semibold"
+            className="peer sr-only"
           />
+          <label
+            htmlFor="import-file"
+            className="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-control border-[1.5px] border-line-control bg-surface px-md text-center text-label-md font-semibold text-ink hover:bg-primary/10 peer-focus-visible:ring-2 peer-focus-visible:ring-focus"
+          >
+            {t('import.button')}
+          </label>
           <p className="text-label-sm text-ink-secondary">{t('import.hint')}</p>
+          {/* Not a live region: the message at the bottom already announces the same words. */}
+          {importStatus && (
+            <p
+              data-testid="import-status"
+              className={`text-body-sm ${importStatus.tone === 'error' ? 'text-warning' : 'text-ink-secondary'}`}
+            >
+              {importStatus.text}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-wrap gap-xs">

@@ -34,8 +34,12 @@ describe('controls and their surfaces', () => {
     const panel = readFileSync(join(ROOT, 'components', 'OptionsPanel.tsx'), 'utf8');
     const closeButton = panel.match(/aria-label=\{t\('common\.closeButton'\)\}\s+className="([^"]*)"/);
     expect(closeButton?.[1] ?? '').toContain('focus-visible:ring-2 focus-visible:ring-focus');
+    // The native file input is hidden (its button speaks the browser's language); its label is the visible
+    // button and shows the ring while the input has the keyboard focus.
     const picker = panel.match(/id="import-file"[\s\S]*?className="([^"]*)"/);
-    expect(picker?.[1] ?? '').toContain('focus-visible:ring-2 focus-visible:ring-focus');
+    expect(picker?.[1] ?? '').toContain('peer sr-only');
+    const pickerLabel = panel.match(/htmlFor="import-file"\s+className="([^"]*)"/);
+    expect(pickerLabel?.[1] ?? '').toContain('peer-focus-visible:ring-2 peer-focus-visible:ring-focus');
   });
 
   it('the house-ad call to action uses the hover colour, which passes on the muted ad background', () => {

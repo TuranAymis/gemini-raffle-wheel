@@ -99,6 +99,8 @@ Dil adları her dilde kendi dilinde yazılır (İngilizce kullanıcı da "Deutsc
 | onboarding.title | Build your own list | Kendi listenizi oluşturun | Erstelle deine eigene Liste | Crea tu propia lista | 自分のリストを作ろう | 创建你自己的列表 |
 | onboarding.body | The example list is ready. Add options one by one, or import a CSV or Excel file. Your changes stay in this browser. | Örnek liste hazır. Seçenekleri yukarıdan tek tek ekleyebilir ya da CSV / Excel dosyasından içe aktarabilirsiniz. Değişiklikleriniz bu tarayıcıda saklanır. | Die Beispielliste ist fertig. Füge Optionen einzeln hinzu oder importiere eine CSV- oder Excel-Datei. Deine Änderungen bleiben in diesem Browser. | La lista de ejemplo está lista. Añade opciones una a una o importa un archivo CSV o Excel. Tus cambios se quedan en este navegador. | サンプルリストの準備ができました。選択肢を1つずつ追加するか、CSV・Excel ファイルから読み込めます。変更はこのブラウザにのみ保存されます。 | 示例列表已准备好。您可以逐个添加选项，也可以导入 CSV 或 Excel 文件。更改仅保存在此浏览器中。 |
 | onboarding.gotIt | Got it | Anladım | Verstanden | Entendido | わかりました | 知道了 |
+| onboarding.removeExamples | Remove examples | Örnekleri kaldır | Beispiele entfernen | Quitar ejemplos | サンプルを削除 | 移除示例 |
+| input.counter | {n}/{max} | {n}/{max} | {n}/{max} | {n}/{max} | {n}/{max} | {n}/{max} |
 
 ## Sonuç penceresi
 
@@ -165,7 +167,7 @@ Dil adları her dilde kendi dilinde yazılır (İngilizce kullanıcı da "Deutsc
 | option.added | Option added. | Seçenek eklendi. | Option hinzugefügt. | Opción añadida. | 選択肢を追加しました。 | 已添加选项。 |
 | import.hint | Names in the first column are used. A header row is skipped. | İlk sütundaki adlar alınır. Üst satır başlıksa atlanır. | Die Namen in der ersten Spalte werden übernommen. Eine Kopfzeile wird übersprungen. | Se usan los nombres de la primera columna. Si la primera fila es un encabezado, se omite. | 最初の列の名前を使います。先頭行が見出しの場合は飛ばします。 | 使用第一列中的名称。如果首行是标题，则会被跳过。 |
 | import.overflow | {n} did not fit (limit {max}). | {n} sığmadı (en fazla {max}). | {n} passten nicht (Maximum {max}). | {n} no cupieron (máximo {max}). | {n}件は入りませんでした（上限{max}件）。 | {n} 个无法容纳（上限 {max} 个）。 |
-| import.unsupported | Supported files: .csv and .xlsx. | Desteklenen dosyalar: .csv ve .xlsx. | Unterstützte Dateien: .csv und .xlsx. | Archivos compatibles: .csv y .xlsx. | 対応ファイル：.csv と .xlsx | 支持的文件：.csv 和 .xlsx。 |
+| import.unsupported | Supported files: .csv, .txt and .xlsx. | Desteklenen dosyalar: .csv, .txt ve .xlsx. | Unterstützte Dateien: .csv, .txt und .xlsx. | Archivos compatibles: .csv, .txt y .xlsx. | 対応ファイル：.csv、.txt、.xlsx | 支持的文件：.csv、.txt 和 .xlsx。 |
 | examples.confirm | Replace the current options with the examples? | Mevcut seçenekler örneklerle değiştirilsin mi? | Aktuelle Optionen durch die Beispiele ersetzen? | ¿Reemplazar las opciones actuales por los ejemplos? | 現在の選択肢をサンプルで置き換えますか？ | 要用示例替换当前选项吗？ |
 | share.prompt | Copy the link: | Bağlantıyı kopyalayın: | Link kopieren: | Copia el enlace: | リンクをコピーしてください： | 请复制链接： |
 | common.closeButton | Close | Kapat | Schließen | Cerrar | 閉じる | 关闭 |

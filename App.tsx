@@ -16,7 +16,7 @@ import { CONFETTI_MS, prefersReducedMotion } from './utils/motion';
 import TemplatesDialog, { type ApplyMode } from './components/TemplatesDialog';
 import { optionsFor, type Template } from './templates/data';
 import TopBar from './components/TopBar';
-import OptionsPanel from './components/OptionsPanel';
+import OptionsPanel, { type ImportStatus } from './components/OptionsPanel';
 import ResultDialog from './components/ResultDialog';
 import HistoryDialog from './components/HistoryDialog';
 import ConfirmDialog from './components/ConfirmDialog';
@@ -63,6 +63,8 @@ const App: React.FC = () => {
   );
   const [newName, setNewName] = useState('');
   const [notice, setNotice] = useState<{ text: string; tone: 'ok' | 'error'; undo?: Undo } | null>(null);
+  // The panel's own line about the last import (design 7.2): "Reading file…", then what happened.
+  const [importStatus, setImportStatus] = useState<ImportStatus | null>(null);
   const [result, setResult] = useState<WheelSegment | null>(null);
   const [isSpinning, setIsSpinning] = useState(false);
   const [templatesOpen, setTemplatesOpen] = useState(false);
@@ -179,6 +181,8 @@ const App: React.FC = () => {
   /** Every change to the list goes through here, so the list is always saved in this browser. */
   const commit = (next: Participant[]) => {
     setParticipants(next);
+    // A line about an earlier import would describe a list that has changed since.
+    setImportStatus(null);
     saveOptions(next.map((p) => p.name));
   };
 
@@ -213,16 +217,22 @@ const App: React.FC = () => {
 
   const importFile = async (file: File | undefined) => {
     if (!file) return;
+    /** The same words go in the message and in the panel's status line. */
+    const report = (text: string, tone: 'ok' | 'error') => {
+      showNotice(text, tone);
+      setImportStatus({ text, tone });
+    };
+    setImportStatus({ text: t('import.reading'), tone: 'busy' });
     try {
       const { added, duplicates, overflow } = appendNames(await namesFromFile(file));
       if (added === 0) {
-        showNotice(t('import.noNew'), 'error');
+        report(t('import.noNew'), 'error');
         return;
       }
       const extra = overflow > 0 ? ` ${t('import.overflow', { n: overflow, max: MAX_OPTIONS })}` : '';
-      showNotice(`${t('import.result', { n: added, k: duplicates })}${extra}`);
+      report(`${t('import.result', { n: added, k: duplicates })}${extra}`, 'ok');
     } catch (error) {
-      showNotice(t(error instanceof UnsupportedFileError ? 'import.unsupported' : 'import.error'), 'error');
+      report(t(error instanceof UnsupportedFileError ? 'import.unsupported' : 'import.error'), 'error');
     }
   };
 
@@ -399,6 +409,7 @@ const App: React.FC = () => {
             onNewNameChange={setNewName}
             onAdd={addOne}
             onImport={(file) => void importFile(file)}
+            importStatus={importStatus}
             onTemplates={() => setTemplatesOpen(true)}
             onExamples={loadExamples}
             onShare={() => void shareWheel()}
@@ -406,6 +417,7 @@ const App: React.FC = () => {
             onRemove={removeParticipant}
             showTip={showTip && participants.length > 0}
             onDismissTip={dismissTip}
+            onRemoveExamples={() => setConfirm('clear')}
             sheetOpen={sheetOpen}
             onCloseSheet={() => setSheetOpen(false)}
             shareDisabled={participants.length === 0}
