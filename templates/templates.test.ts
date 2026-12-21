@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, TEMPLATES } from './data';
 import { LOCALES } from '../i18n';
+import { MAX_OPTIONS } from '../utils/options';
 
 const source = JSON.parse(
   readFileSync(new URL('../docs/sablonlar/hazir-sablonlar.json', import.meta.url), 'utf8')
@@ -38,7 +39,7 @@ describe('ready-made templates', () => {
   it('keep every option within the app limits in every language', () => {
     for (const template of TEMPLATES) {
       expect(template.options.length, template.id).toBeGreaterThanOrEqual(2);
-      expect(template.options.length, template.id).toBeLessThanOrEqual(200);
+      expect(template.options.length, template.id).toBeLessThanOrEqual(MAX_OPTIONS);
       for (const locale of LOCALES) {
         const names = template.options.map((o) => o[locale]);
         for (const name of names) {
@@ -61,7 +62,7 @@ describe('ready-made templates', () => {
 
   it('cover the four first-version themes and keep the live lists (issue #3)', () => {
     const ids = new Set(TEMPLATES.map((t) => t.id));
-    expect(TEMPLATES.length).toBe(47);
+    expect(TEMPLATES.length).toBe(48);
     for (const id of ['bugun-ne-yiyelim', 'film-gecesi', 'kutu-oyunu-gecesi', 'takim-eslestirme']) {
       expect(ids.has(id), id).toBe(true);
     }
@@ -86,5 +87,29 @@ describe('ready-made templates', () => {
       if (!found) continue;
       for (const locale of LOCALES) expect(found[locale], `${name} in ${locale}`).toBe(name);
     }
+  });
+
+  it('hold the full IMDb Top 250, with no film missing or repeated', () => {
+    const imdb = TEMPLATES.find((t) => t.id === 'imdb-top-250')!;
+    expect(imdb, 'imdb-top-250').toBeDefined();
+    expect(imdb.category).toBe('eglence');
+    const names = imdb.options.map((o) => o.en);
+    expect(names).toHaveLength(250);
+    expect(new Set(names.map((n) => n.toLowerCase())).size, 'duplicates').toBe(250);
+    // Film titles are proper names: the same in every language.
+    for (const option of imdb.options) {
+      for (const locale of LOCALES) expect(option[locale], `${option.en} in ${locale}`).toBe(option.en);
+    }
+    // Spot checks against the chart order (imdb.com/chart/top, 21 December 2026).
+    expect(names[0]).toBe('The Shawshank Redemption');
+    expect(names[1]).toBe('The Godfather');
+    expect(names[99]).toBe('Eternal Sunshine of the Spotless Mind');
+    expect(names[249]).toBe('Miracle in Cell No. 7');
+    // The chart title is 68 characters, over the 60-character option limit.
+    expect(names[85]).toBe('Dr. Strangelove');
+  });
+
+  it('fit the whole IMDb list on one wheel', () => {
+    expect(MAX_OPTIONS).toBeGreaterThanOrEqual(250);
   });
 });
