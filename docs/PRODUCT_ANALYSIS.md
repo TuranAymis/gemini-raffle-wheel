@@ -44,9 +44,13 @@ Tamamlanan tasarım referans olarak korunacak. Çark renkleri, kontrast, hareket
 
 ### 2.4 Açık kararlar
 
-- Şablon listesi (Yemek, Film, Kutu Oyunları, Takım Eşleştirme) ve geçmiş kayıt sınırı (50) onaylanacak.
-- Başlık fontu (Plus Jakarta Sans, PRD'deki Space Grotesk yerine) onaylanacak.
-- Yol haritası güncellenmeli: şablonlar PRD'de Faz 3 olarak geçiyor.
+- Şablon listesi: Turan ilk sürüm listesini (Yemek, Film, Kutu Oyunları, Takım Eşleştirme) onayladı (21.12.2026, issue #3). Kodda yayında 45 şablon (3 kategori: Oyun, Eğlence ve Arkadaşlar, Eğitim ve Ekipler) var; dört şablona inilmesi mi, dört temanın mevcut listede kapsanması mı (Takım Eşleştirme şablonu henüz yok) kararı issue #3'te bekliyor.
+
+Kapanan kararlar (21.12.2026, issue #3, `docs/DECISIONS.md`):
+
+- Geçmiş Sonuçlar en fazla 50 kayıt tutar; 51. sonuçta en eskisi düşer (`utils/history.ts`).
+- Başlık fontu Plus Jakarta Sans (PRD'deki Space Grotesk yerine); gövde Inter.
+- Yol haritası: Hazır Şablonlar ve Geçmiş Sonuçlar PRD'de Faz 3 iken MVP'ye alındı ve yayında (13.11.2026); Faz 3 kaydı geçersizdir.
 
 ### 2.5 Notlar
 
