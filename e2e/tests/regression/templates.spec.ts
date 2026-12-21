@@ -27,10 +27,13 @@ test.describe('ready-made lists @regression', () => {
 
     const dialog = page.getByRole('dialog', { name: 'Ready-made lists' });
     await dialog.getByRole('button', { name: /^Team Pairing/ }).click();
+    // With options already in the list the window asks how to add it; with an empty list it loads at once.
     const replace = dialog.getByRole('button', { name: 'Replace current list', exact: true });
+    const loaded = page.getByText('Team Pairing loaded: 8 options. Replace the placeholder names with your own.', { exact: true });
+    await expect(replace.or(loaded)).toBeVisible();
     if (await replace.isVisible()) await replace.click();
 
-    await wheel.expectMessage('Team Pairing loaded: 8 options. Replace the placeholder names with your own.');
+    await expect(loaded).toBeVisible();
     await wheel.expectOption('Participant 1');
     await wheel.expectOption('Participant 8');
   });
