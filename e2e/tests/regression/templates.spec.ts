@@ -93,4 +93,29 @@ test.describe('ready-made lists @regression', () => {
     await share.options.first().getByRole('button', { name: 'Delete option' }).click();
     await expect(share.tooLongLine).toBeVisible();
   });
+
+  test('the wheel shows the ready-made list name as its title, and the link keeps a title the user writes', async ({ page, baseURL }) => {
+    const share = new SharePage(page);
+    await share.useClipboard('allowed');
+    const wheel = new WheelPage(page);
+    await wheel.open();
+    await wheel.openFromNav('Ready-made lists');
+    const dialog = page.getByRole('dialog', { name: 'Ready-made lists' });
+    await dialog.getByRole('button', { name: /^IMDb Top 250 Movies/ }).click();
+    const replace = dialog.getByRole('button', { name: 'Replace current list', exact: true });
+    if (await replace.isVisible()) await replace.click();
+
+    const title = page.getByRole('textbox', { name: 'Wheel title' });
+    await expect(title).toHaveValue('IMDb Top 250 Movies');
+
+    await title.fill('Friday movie night');
+    await page.getByRole('button', { name: 'Share the wheel', exact: true }).click();
+    const link = (await share.copiedLinks()).at(-1)!;
+    expect(link).toBe(`${baseURL}/#template=imdb-top-250&title=Friday%20movie%20night`);
+
+    await page.goto('about:blank');
+    await page.goto(link.replace(baseURL!, ''));
+    await expect(page.getByRole('textbox', { name: 'Wheel title' })).toHaveValue('Friday movie night');
+    await expect(page.getByText('250 options', { exact: true }).first()).toBeVisible();
+  });
 });

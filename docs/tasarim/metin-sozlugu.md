@@ -35,6 +35,9 @@ Dil adları her dilde kendi dilinde yazılır (İngilizce kullanıcı da "Deutsc
 | key | en | tr | de | es | ja | zh-CN |
 | --- | --- | --- | --- | --- | --- | --- |
 | wheel.hint | Press Spin or Space to spin | Döndürmek için Döndür'e veya Space tuşuna basın | Drücke „Drehen“ oder die Leertaste | Pulsa Girar o la barra espaciadora | 「回す」を押すか、スペースキーを押してください | 点击“转动”或按空格键 |
+| wheel.title | Wheel title | Çark başlığı | Titel des Rads | Título de la ruleta | ルーレットのタイトル | 转盘标题 |
+| wheel.titlePlaceholder | Add a title | Başlık ekle | Titel hinzufügen | Añade un título | タイトルを追加 | 添加标题 |
+| wheel.share | Share the wheel | Çarkı paylaş | Rad teilen | Compartir la ruleta | ルーレットを共有 | 分享转盘 |
 | wheel.spin | Spin | Döndür | Drehen | Girar | 回す | 转动 |
 | wheel.spinning | Spinning… | Dönüyor… | Dreht sich… | Girando… | 回転中… | 转动中… |
 | wheel.shuffle | Shuffle | Karıştır | Mischen | Mezclar | シャッフル | 打乱 |

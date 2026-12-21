@@ -8,6 +8,7 @@ import {
   shareUrl,
   templateIdFromHash,
   templateShareUrl,
+  titleFromHash,
 } from './share';
 
 describe('share links', () => {
@@ -56,5 +57,23 @@ describe('share links', () => {
     expect(templateIdFromHash('')).toBeNull();
     expect(templateIdFromHash('#list=abc')).toBeNull();
     expect(templateIdFromHash('#template=<script>')).toBeNull();
+  });
+
+  it('carry the wheel title next to the list or the ready-made list', () => {
+    const listed = new URL(shareUrl('https://example.test/', ['Messi', 'Ronaldo'], '  Kim   kazanır? ')!);
+    expect(optionsFromHash(listed.hash)).toEqual(['Messi', 'Ronaldo']);
+    expect(titleFromHash(listed.hash)).toBe('Kim kazanır?');
+
+    const template = new URL(templateShareUrl('https://example.test/', 'imdb-top-250', 'Cuma film gecesi & mısır'));
+    expect(templateIdFromHash(template.hash)).toBe('imdb-top-250');
+    expect(titleFromHash(template.hash)).toBe('Cuma film gecesi & mısır');
+  });
+
+  it('leave the title out when there is none, and clean a title read from a link', () => {
+    expect(shareUrl('https://example.test/', ['Messi'], '   ')).toBe(`https://example.test/#list=${encodeOptions(['Messi'])}`);
+    expect(templateShareUrl('https://example.test/', 'coco')).toBe('https://example.test/#template=coco');
+    expect(titleFromHash('#list=abc')).toBeNull();
+    expect(titleFromHash('#list=abc&title=%E0%A4%A')).toBeNull();
+    expect(titleFromHash(`#template=coco&title=${'x'.repeat(80)}`)).toHaveLength(60);
   });
 });
