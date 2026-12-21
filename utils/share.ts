@@ -1,6 +1,7 @@
 /** Longest address this app will create. Common browsers take far more; this keeps links easy to paste. */
 export const MAX_SHARE_LENGTH = 6000;
 const PARAM = 'list';
+const TEMPLATE_PARAM = 'template';
 
 const toBase64Url = (bytes: Uint8Array): string => {
   let binary = '';
@@ -43,4 +44,16 @@ export function shareUrl(base: string, names: readonly string[]): string | null 
 export function optionsFromHash(hash: string): string[] | null {
   const match = new RegExp(`(?:^#|&)${PARAM}=([A-Za-z0-9_-]+)`).exec(hash);
   return match ? decodeOptions(match[1]!) : null;
+}
+
+/**
+ * The address that opens a ready-made list by its id. It stays short however long the list is, and the list
+ * opens in the receiver's language.
+ */
+export const templateShareUrl = (base: string, id: string): string => `${base}#${TEMPLATE_PARAM}=${encodeURIComponent(id)}`;
+
+/** The ready-made list id carried by an address fragment, or null when the fragment has none. */
+export function templateIdFromHash(hash: string): string | null {
+  const match = new RegExp(`(?:^#|&)${TEMPLATE_PARAM}=([a-z0-9-]+)`).exec(hash);
+  return match ? match[1]! : null;
 }

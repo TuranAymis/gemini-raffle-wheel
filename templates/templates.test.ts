@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, TEMPLATES } from './data';
+import { CATEGORIES, TEMPLATES, optionsFor, templateById, templateMatching } from './data';
 import { LOCALES } from '../i18n';
 import { MAX_OPTIONS } from '../utils/options';
 
@@ -111,5 +111,19 @@ describe('ready-made templates', () => {
 
   it('fit the whole IMDb list on one wheel', () => {
     expect(MAX_OPTIONS).toBeGreaterThanOrEqual(250);
+  });
+
+  it('are found by id, and by an unchanged list in the same language', () => {
+    const imdb = templateById('imdb-top-250')!;
+    expect(imdb.id).toBe('imdb-top-250');
+    expect(templateById('no-such-list')).toBeNull();
+    expect(templateById(null)).toBeNull();
+
+    const pairing = templateById('takim-eslestirme')!;
+    expect(templateMatching(optionsFor(pairing, 'tr'), 'tr')?.id).toBe('takim-eslestirme');
+    // English names in a Turkish wheel, a changed list or a reordered one are not the ready-made list any more.
+    expect(templateMatching(optionsFor(pairing, 'en'), 'tr')).toBeNull();
+    expect(templateMatching(optionsFor(imdb, 'en').slice(1), 'en')).toBeNull();
+    expect(templateMatching([...optionsFor(pairing, 'en')].reverse(), 'en')).toBeNull();
   });
 });

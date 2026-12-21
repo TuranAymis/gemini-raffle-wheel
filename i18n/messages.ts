@@ -536,6 +536,22 @@ export const MESSAGES = {
     "ja": "仮の名前を実際の名前に変えてください。",
     "zh-CN": "请把占位名称换成你自己的名字。",
   },
+  "templates.shareLabel": {
+    "en": "Share {name}",
+    "tr": "{name} şablonunu paylaş",
+    "de": "{name} teilen",
+    "es": "Compartir {name}",
+    "ja": "{name}を共有",
+    "zh-CN": "分享“{name}”",
+  },
+  "templates.shareFailed": {
+    "en": "Couldn't copy. Copy this link: {link}",
+    "tr": "Kopyalanamadı. Bu bağlantıyı kopyalayın: {link}",
+    "de": "Kopieren nicht möglich. Kopiere diesen Link: {link}",
+    "es": "No se pudo copiar. Copia este enlace: {link}",
+    "ja": "コピーできませんでした。このリンクをコピーしてください：{link}",
+    "zh-CN": "复制失败，请复制此链接：{link}",
+  },
   "history.title": {
     "en": "Past results",
     "tr": "Geçmiş Sonuçlar",
