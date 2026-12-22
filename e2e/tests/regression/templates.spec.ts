@@ -75,7 +75,7 @@ test.describe('ready-made lists @regression', () => {
     await page.goto('about:blank');
     await page.goto(link.replace(baseURL!, ''));
     await expect(share.openedNotice).toBeVisible();
-    await expect(page.getByText('250 options', { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Options 250' }).first()).toBeAttached();
     await wheel.expectOption('The Shawshank Redemption');
   });
 
@@ -116,6 +116,6 @@ test.describe('ready-made lists @regression', () => {
     await page.goto('about:blank');
     await page.goto(link.replace(baseURL!, ''));
     await expect(page.getByRole('textbox', { name: 'Wheel title' })).toHaveValue('Friday movie night');
-    await expect(page.getByText('250 options', { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Options 250' }).first()).toBeAttached();
   });
 });

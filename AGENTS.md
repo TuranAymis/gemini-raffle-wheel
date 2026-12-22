@@ -15,18 +15,18 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 - Çalıştır: `npm run dev` (port 3000)
 - Test: `npm test` (Vitest); `npm run test:e2e` (Playwright; production build'i derleyip 4173'te sunar), `npm run test:e2e:smoke`, `npm run test:e2e:regression`; tarayıcılar bir kez `npx playwright install chromium firefox webkit` ile kurulur (bildirim testi üçünde de çalışır)
 - Tip kontrolü: `npx tsc --noEmit` (script yok)
-- Build: `npm run build` (Vite + `scripts/build-locale-pages.mjs` ile adresi olan sayfalar: çark ve kura çekme, Türkçe ve İngilizce)
+- Build: `npm run build` (Vite + `scripts/build-locale-pages.mjs` ile adresi olan sayfalar (çark ve araçlar, Türkçe ve İngilizce) ve `sitemap.xml`)
 - Çeviri mesajları: `npm run i18n` (`scripts/build-messages.mjs`)
 - CI (`.github/workflows/ci.yml`): PR'da ve `main`'e push'ta `npm ci`, `tsc`, `test`, `build`; deploy adımı yok.
 
 ## Yapı (kök dizinde düz yapı, `src/` yok)
-- `index.tsx` — giriş; `App.tsx` — çark, `DrawApp.tsx` — kura çekme (`/tr/kura-cekme/`, `/en/name-draw/`; yalnız orada yüklenir); `components/` — çark, paneller, diyaloglar, `AdSlot`, `ConsentBanner`
+- `index.tsx` — giriş; `App.tsx` — çark, `ToolPage.tsx` — kendi adresi olan araçların ortak sayfası (yalnız o adreslerde yüklenir); `tools/` — araçların kendisi (kura çekme, yazı tura, ne pişirsem, rastgele sayı, zar, evet hayır); `i18n/pages.json` — araçların adresleri (uygulama da derleme de bunu okur); `components/` — çark, paneller, diyaloglar, `AdSlot`, `ConsentBanner`
 - `utils/` — seçenekler, CSV/Excel içe aktarma, paylaşım, geçmiş, kontrast, ses
 - `i18n/` — dil mesajları ve dil yolu; metin kaynağı `docs/tasarim/metin-sozlugu.md`
 - `templates/` — hazır şablon verisi (`docs/sablonlar/hazir-sablonlar.json`)
 - `theme/` — tasarım token'ları; `ads/` — reklam ve onay mantığı
 - `e2e/` — `pages/` (page object), `tests/smoke/`, `tests/regression/`, `fixtures.ts`
-- `public/` — favicon, manifest, `og-image.png`, `sitemap.xml`, `robots.txt`, `ads.txt`
+- `public/` — favicon, manifest, `og-image.png`, `robots.txt`, `ads.txt`
 
 ## Konvansiyonlar
 - Sonuç, dönüş sonrası belirlenen dilime denk gelir; bu temel davranış korunur.

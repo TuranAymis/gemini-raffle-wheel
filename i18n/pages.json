@@ -1,0 +1,8 @@
+{
+  "draw": { "tr": "/tr/kura-cekme/", "en": "/en/name-draw/" },
+  "coin": { "tr": "/tr/yazi-tura/", "en": "/en/flip-a-coin/" },
+  "cook": { "tr": "/tr/bugun-ne-pisirsem/", "en": "/en/what-to-cook/" },
+  "number": { "tr": "/tr/rastgele-sayi/", "en": "/en/random-number/" },
+  "dice": { "tr": "/tr/zar-at/", "en": "/en/roll-dice/" },
+  "yesno": { "tr": "/tr/evet-hayir-carki/", "en": "/en/yes-or-no-wheel/" }
+}

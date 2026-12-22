@@ -14,7 +14,8 @@ Kaynak: [Cloudflare, Block AI bots](https://developers.cloudflare.com/bots/addit
 
 ## Koddaki kurallar
 
-- Asıl adresler çark için `/en/` ve `/tr/`, kura çekme için `/en/name-draw/` ve `/tr/kura-cekme/`'dir. Kök adres İngilizce metni gösterir ve asıl sayfa olarak `/en/`'yi bildirir.
+- Asıl adresler çark için `/en/` ve `/tr/`, araçlar için `i18n/pages.json` dosyasındakilerdir. Kök adres İngilizce metni gösterir ve asıl sayfa olarak `/en/`'yi bildirir.
 - `hreflang` adreslerinin hepsi asıl adreslerdir; `x-default` da `/en/`'yi gösterir.
 - `public/robots.txt` site haritasının yerini bildirir. Cloudflare kendi bölümünü bu dosyanın başına ekleyebilir.
-- Yeni bir sayfa eklenince: `scripts/build-locale-pages.mjs`, `public/sitemap.xml` ve sayfa altındaki bağlantılar birlikte güncellenir (`i18n/search-files.test.ts` denetler).
+- Yeni bir araç eklenince: adresi `i18n/pages.json`'a, metinleri (`<araç>.title`, `.intro`, `.q1`, `.a1` …) metin sözlüğüne, arama başlığı ve açıklaması `scripts/build-locale-pages.mjs`'e, bileşeni `ToolPage.tsx`'e yazılır. Site haritası ve sayfa altındaki bağlantılar bu listeden kendiliğinden çıkar.
+- Site haritası derlemede yazılır (`dist/sitemap.xml`); repoda ayrı bir kopyası yoktur.

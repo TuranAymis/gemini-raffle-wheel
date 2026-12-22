@@ -64,6 +64,20 @@ En fazla 250 seçenek eklenebilir; her seçenek en fazla 60 karakter olur. Dosya
 - Tekrar edenler silinir. Bunu kapatırsanız her satır bir şans sayılır ama aynı kişi yalnız bir kez kazanır.
 - Sonuç kartı bir resimdir ve tarayıcıda hazırlanır. Adlar hiçbir sunucuya gönderilmez.
 
+## 🧰 Diğer araçlar
+
+Her biri kendi adresinde, Türkçe ve İngilizce:
+
+| Araç | Türkçe | İngilizce |
+| --- | --- | --- |
+| Yazı tura | `/tr/yazi-tura/` | `/en/flip-a-coin/` |
+| Bugün ne pişirsem | `/tr/bugun-ne-pisirsem/` | `/en/what-to-cook/` |
+| Rastgele sayı | `/tr/rastgele-sayi/` | `/en/random-number/` |
+| Zar at | `/tr/zar-at/` | `/en/roll-dice/` |
+| Evet hayır çarkı | `/tr/evet-hayir-carki/` | `/en/yes-or-no-wheel/` |
+
+Öteki dört dil İngilizce adreste açılır. Yazılan soru ve seçilen sayılar sayfada kalır, kaydedilmez ve gönderilmez.
+
 ## 🎨 Özellikler
 
 - ✨ Dinamik çark (katılımcı sayısına göre uyarlanır)

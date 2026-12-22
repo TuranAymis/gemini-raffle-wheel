@@ -2,7 +2,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import { isDrawPath } from './i18n';
+import { pageAt } from './i18n';
 import { applyTheme, initialTheme } from './theme/tokens';
 import './styles.css';
 import '@fontsource/inter/400.css';
@@ -21,13 +21,10 @@ if (!rootElement) {
   throw new Error("Could not find root element to mount to");
 }
 
-const show = (Page: React.ComponentType) =>
-  ReactDOM.createRoot(rootElement).render(
-    <React.StrictMode>
-      <Page />
-    </React.StrictMode>
-  );
+const show = (content: React.ReactNode) =>
+  ReactDOM.createRoot(rootElement).render(<React.StrictMode>{content}</React.StrictMode>);
 
-// The name draw has its own address and is loaded only there.
-if (isDrawPath(window.location.pathname)) void import('./DrawApp').then((page) => show(page.default));
-else show(App);
+// The tools have their own addresses and are loaded only there.
+const page = pageAt(window.location.pathname);
+if (page) void import('./ToolPage').then(({ default: ToolPage }) => show(<ToolPage page={page} />));
+else show(<App />);

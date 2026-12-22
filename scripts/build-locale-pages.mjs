@@ -1,11 +1,15 @@
-// Writes the pages that have an address of their own (the wheel and the name draw, in Turkish and English) from the
-// built index.html, after `vite build`. Each page gets its own language, title, description, canonical address, hreflang
+// Writes the pages that have an address of their own (the wheel and the tools, in Turkish and English) and the site map
+// from the built index.html, after `vite build`. Each page gets its own language, title, description, canonical address, hreflang
 // links and starting text, so a crawler that does not run JavaScript still sees the right page. The app itself then
 // runs as before.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { messages } from './read-messages.mjs';
+import { sitemap } from './sitemap.mjs';
+
+/** The addresses of the tools, the same file the app reads. */
+const ADDRESSES = JSON.parse(readFileSync(new URL('../i18n/pages.json', import.meta.url), 'utf8'));
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const SITE = 'https://kurala.fun';
@@ -22,17 +26,119 @@ const DEFAULT = 'en';
 const text = (key, locale) => messages[key][locale];
 const paragraph = (value) => ({ tag: 'p', value });
 
-/** The name draw's own text, the same as on the screen. */
-const drawBody = (locale) => [
-  paragraph(text('draw.intro', locale)),
-  { tag: 'h2', value: text('draw.howTitle', locale) },
-  ...['draw.how1', 'draw.how2', 'draw.how3'].map((key) => paragraph(text(key, locale))),
-  { tag: 'h2', value: text('draw.faqTitle', locale) },
-  ...[1, 2, 3, 4].flatMap((n) => [
-    { tag: 'h3', value: text(`draw.q${n}`, locale) },
-    paragraph(text(`draw.a${n}`, locale)),
-  ]),
-];
+/** The texts `<prefix>1`, `<prefix>2` and so on, as many as the dictionary has. */
+function numbered(prefix) {
+  const keys = [];
+  while (`${prefix}${keys.length + 1}` in messages) keys.push(`${prefix}${keys.length + 1}`);
+  return keys;
+}
+
+/** A tool's own text, the same as on the screen. */
+function toolBody(id, locale) {
+  const steps = numbered(`${id}.how`);
+  return [
+    paragraph(text(`${id}.intro`, locale)),
+    ...(steps.length > 0 ? [{ tag: 'h2', value: text('draw.howTitle', locale) }] : []),
+    ...steps.map((key) => paragraph(text(key, locale))),
+    { tag: 'h2', value: text('draw.faqTitle', locale) },
+    ...numbered(`${id}.q`).flatMap((key) => [
+      { tag: 'h3', value: text(key, locale) },
+      paragraph(text(key.replace('.q', '.a'), locale)),
+    ]),
+  ];
+}
+
+/** What a search result shows for each tool. The title has to say what people search for. */
+const TOOLS = {
+  draw: {
+    en: {
+      title: 'Name Draw: Pick Random Winners and Reserves | Kurala',
+      description:
+        'Free online name draw. Paste a list or import Excel, remove repeated names, pick winners and reserves, and share the result card. The names stay in your browser.',
+      short: 'Paste the names, pick winners and reserves, share the result card.',
+    },
+    tr: {
+      title: 'Kura Çekme ve Çekiliş Yapma: Asıl ve Yedek Kazanan | Kurala',
+      description:
+        'Ücretsiz online kura çekin, çekiliş yapın. Listeyi yapıştırın ya da Excel’den alın, tekrar edenleri silin, asıl ve yedek kazananları belirleyin. Adlar tarayıcınızda kalır.',
+      short: 'Adları yapıştırın, asıl ve yedek kazananları çekin, sonuç kartını paylaşın.',
+    },
+  },
+  coin: {
+    en: {
+      title: 'Flip a Coin: Heads or Tails Online | Kurala',
+      description: 'Flip a coin online for free. Heads or tails with an even chance, a running count of your flips, no sign-up.',
+      short: 'Heads or tails with an even chance, and a count of your flips.',
+    },
+    tr: {
+      title: 'Yazı Tura At: Online Yazı Tura | Kurala',
+      description: 'Online yazı tura atın. Parayı atın, yazı mı tura mı hemen görün. İki yüzün şansı eşittir, atışlarınız sayılır. Ücretsiz, üyelik yok.',
+      short: 'Parayı atın, yazı mı tura mı hemen görün. İki yüzün şansı eşittir.',
+    },
+  },
+  cook: {
+    en: {
+      title: 'What Should I Cook Today? Dinner Idea Wheel | Kurala',
+      description: 'Can’t decide what to cook? Spin the wheel for a dinner idea: soups, meat, vegetables, beans, pasta and rice. Edit the list to match your kitchen.',
+      short: 'Spin the wheel for a dinner idea, or edit the list to match your kitchen.',
+    },
+    tr: {
+      title: 'Bugün Ne Pişirsem? Yemek Çarkı ile Karar Verin | Kurala',
+      description: 'Bugün ne pişirsem diye düşünmeyin: çarkı çevirin, akşam yemeği fikrini alın. Çorba, et, sebze, bakliyat, makarna ve pilav. Listeyi kendi mutfağınıza göre düzenleyin.',
+      short: 'Çarkı çevirin, akşam yemeği fikrini alın. Listeyi kendi mutfağınıza göre düzenleyin.',
+    },
+  },
+  number: {
+    en: {
+      title: 'Random Number Generator: Pick From Any Range | Kurala',
+      description: 'Free random number generator. Choose the smallest and largest number and how many you need, with or without repeats. Every number has the same chance.',
+      short: 'Choose a range and how many numbers you need, with or without repeats.',
+    },
+    tr: {
+      title: 'Rastgele Sayı Üretici: İstediğiniz Aralıkta Sayı Seçin | Kurala',
+      description: 'Ücretsiz rastgele sayı üretin. En küçük ve en büyük sayıyı, kaç sayı istediğinizi seçin; tekrar etsin ya da etmesin. Her sayının şansı eşittir.',
+      short: 'Aralığı ve kaç sayı istediğinizi seçin, rastgele sayıyı alın.',
+    },
+  },
+  dice: {
+    en: {
+      title: 'Roll Dice Online: One to Six Dice | Kurala',
+      description: 'Roll dice online for free. Throw one to six dice at once and see the total. Made for board games when the dice are missing.',
+      short: 'Throw one to six dice at once and see the total.',
+    },
+    tr: {
+      title: 'Zar At: Online Zar Atma, Tek ve Çift Zar | Kurala',
+      description: 'Online zar atın. Birden altıya kadar zarı birlikte atın, toplamı görün. Tavla ve kutu oyunlarında zar yoksa işinizi görür. Ücretsiz.',
+      short: 'Birden altıya kadar zarı birlikte atın, toplamı görün.',
+    },
+  },
+  yesno: {
+    en: {
+      title: 'Yes or No Wheel: Ask a Question and Spin | Kurala',
+      description: 'Ask a question and spin the yes or no wheel. Yes and no have the same chance, and you can add “Maybe”. Your question stays on the page.',
+      short: 'Ask a question and spin. Yes and no have the same chance.',
+    },
+    tr: {
+      title: 'Evet Hayır Çarkı: Sorunuzu Sorun, Çevirin | Kurala',
+      description: 'Karar veremediğinizde evet hayır çarkını çevirin. Evet ile hayırın şansı eşittir, isterseniz “Belki” de ekleyin. Sorunuz sayfada kalır.',
+      short: 'Sorunuzu sorun, çarkı çevirin. Evet ile hayırın şansı eşittir.',
+    },
+  },
+};
+
+const toolPage = (id, locale) => {
+  const { title, description, short } = TOOLS[id][locale];
+  return {
+    path: ADDRESSES[id][locale],
+    link: text(`${id}.title`, locale),
+    title,
+    description,
+    ogDescription: short,
+    twitterDescription: short,
+    heading: text(`${id}.title`, locale),
+    body: toolBody(id, locale),
+  };
+};
 
 /** The pages, each with the same page in every language. */
 const PAGES = [
@@ -66,30 +172,7 @@ const PAGES = [
       ],
     },
   },
-  {
-    en: {
-      path: '/en/name-draw/',
-      link: text('draw.title', 'en'),
-      title: 'Name Draw: Pick Random Winners and Reserves | Kurala',
-      description:
-        'Free online name draw. Paste a list or import Excel, remove repeated names, pick winners and reserves, and share the result card. The names stay in your browser.',
-      ogDescription: 'Paste the names, pick winners and reserves, share the result card. The names stay in your browser.',
-      twitterDescription: 'Paste the names, pick winners and reserves, share the result card.',
-      heading: text('draw.title', 'en'),
-      body: drawBody('en'),
-    },
-    tr: {
-      path: '/tr/kura-cekme/',
-      link: text('draw.title', 'tr'),
-      title: 'Kura Çekme ve Çekiliş Yapma: Asıl ve Yedek Kazanan | Kurala',
-      description:
-        'Ücretsiz online kura çekin, çekiliş yapın. Listeyi yapıştırın ya da Excel’den alın, tekrar edenleri silin, asıl ve yedek kazananları belirleyin. Adlar tarayıcınızda kalır.',
-      ogDescription: 'Adları yapıştırın, asıl ve yedek kazananları çekin, sonuç kartını paylaşın. Adlar tarayıcınızda kalır.',
-      twitterDescription: 'Adları yapıştırın, asıl ve yedek kazananları çekin, sonuç kartını paylaşın.',
-      heading: text('draw.title', 'tr'),
-      body: drawBody('tr'),
-    },
-  },
+  ...Object.keys(ADDRESSES).map((id) => ({ en: toolPage(id, 'en'), tr: toolPage(id, 'tr') })),
 ];
 
 const template = readFileSync(join(root, 'index.html'), 'utf8');
@@ -157,4 +240,9 @@ for (const versions of PAGES) {
     written.push(`dist${versions[locale].path}index.html`);
   }
 }
+writeFileSync(
+  join(root, 'sitemap.xml'),
+  sitemap(SITE, PAGES.map(({ tr, en }) => ({ tr: tr.path, en: en.path })), DEFAULT),
+);
+written.push('dist/sitemap.xml');
 console.log(`Wrote ${written.join(', ')}`);
