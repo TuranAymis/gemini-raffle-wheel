@@ -22,8 +22,8 @@ Son güncelleme: 22 Aralık 2026 · Site: kurala.fun
 
 ## 3. Reklam hazırlığı
 
-- [x] Gizlilik, hakkında ve iletişim sayfaları (PR #38)
-- [x] Sayfalara özgü metinler ve çarktan uzak reklam yerleri (PR #39)
+- [x] Gizlilik, hakkında ve iletişim sayfaları (PR #38, 22 Aralık)
+- [x] Sayfalara özgü metinler ve çarktan uzak reklam yerleri (PR #39, 22 Aralık)
 - [ ] Yeni sayfalara ve reklam yerlerine gerçek telefonda bak
 - [ ] AdSense hesabındaki Siteler sayfasında yazan nedeni oku **(Turan)**
 - [ ] O nedene göre kalan eksikleri tamamla
