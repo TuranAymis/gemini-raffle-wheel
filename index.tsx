@@ -2,6 +2,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { isDrawPath } from './i18n';
 import { applyTheme, initialTheme } from './theme/tokens';
 import './styles.css';
 import '@fontsource/inter/400.css';
@@ -20,9 +21,13 @@ if (!rootElement) {
   throw new Error("Could not find root element to mount to");
 }
 
-const root = ReactDOM.createRoot(rootElement);
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const show = (Page: React.ComponentType) =>
+  ReactDOM.createRoot(rootElement).render(
+    <React.StrictMode>
+      <Page />
+    </React.StrictMode>
+  );
+
+// The name draw has its own address and is loaded only there.
+if (isDrawPath(window.location.pathname)) void import('./DrawApp').then((page) => show(page.default));
+else show(App);

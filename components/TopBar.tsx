@@ -11,24 +11,21 @@ interface TopBarProps {
   onLocale: (locale: Locale) => void;
   theme: Theme;
   onToggleTheme: () => void;
-  onWheel: () => void;
-  onTemplates: () => void;
-  onHistory: () => void;
+  /** The navigation of the page: buttons and links with `navClass`. Hidden on phones. */
+  children: React.ReactNode;
 }
 
-const navClass = 'min-h-[44px] rounded-control px-md text-label-lg text-ink-secondary hover:text-ink hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus';
+export const navClass = 'inline-flex items-center min-h-[44px] rounded-control px-md text-label-lg text-ink-secondary hover:text-ink hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus';
 
 /** Brand, privacy note, navigation, language and theme. */
-const TopBar: React.FC<TopBarProps> = ({ t, locale, onLocale, theme, onToggleTheme, onWheel, onTemplates, onHistory }) => (
+const TopBar: React.FC<TopBarProps> = ({ t, locale, onLocale, theme, onToggleTheme, children }) => (
   <header className="w-full border-b border-line-subtle bg-surface">
     <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-sm px-md py-xs md:py-sm md:px-lg">
       <p data-testid="brand-title" className="font-display text-headline-md font-extrabold tracking-tight mr-sm">{t('app.name')}</p>
       <p className="hidden lg:block rounded-full bg-tint text-ink-tint text-label-sm px-md py-xs">{t('privacy.badge')}</p>
 
       <nav aria-label={t('app.name')} className="hidden md:flex ml-auto flex-wrap items-center gap-xs">
-        <button type="button" onClick={onWheel} aria-current="page" className={navClass}>{t('nav.wheel')}</button>
-        <button type="button" onClick={onTemplates} className={navClass}>{t('templates.title')}</button>
-        <button type="button" onClick={onHistory} className={navClass}>{t('history.title')}</button>
+        {children}
       </nav>
 
       <div className="flex items-center gap-xs">

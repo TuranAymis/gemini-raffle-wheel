@@ -56,6 +56,14 @@ Eğlenceli ve sarkaztik bir çarkı döndür, kimin "kovulduğunu" öğren!
 
 En fazla 250 seçenek eklenebilir; her seçenek en fazla 60 karakter olur. Dosyalar ve seçenekler yalnızca tarayıcıda işlenir; hiçbir sunucuya gönderilmez.
 
+## 🎟️ Kura Çekme
+
+`/tr/kura-cekme/` (İngilizcesi `/en/name-draw/`) uzun bir listeden asıl ve yedek kazananları seçer.
+
+- Adları yapıştırın, dosyadan alın ya da Çarklarım'daki bir listeyi kullanın (en fazla 10.000 satır).
+- Tekrar edenler silinir. Bunu kapatırsanız her satır bir şans sayılır ama aynı kişi yalnız bir kez kazanır.
+- Sonuç kartı bir resimdir ve tarayıcıda hazırlanır. Adlar hiçbir sunucuya gönderilmez.
+
 ## 🎨 Özellikler
 
 - ✨ Dinamik çark (katılımcı sayısına göre uyarlanır)

@@ -43,6 +43,28 @@ export function startingLocale(pathname: string): Locale {
   return localeFromPath(pathname) ?? savedLocale();
 }
 
+/** The name draw page has its own address in each of the languages that have one. */
+export const DRAW_PATHS = { tr: '/tr/kura-cekme/', en: '/en/name-draw/' } as const;
+
+export const isDrawPath = (pathname: string): boolean =>
+  (Object.values(DRAW_PATHS) as string[]).includes(pathname.endsWith('/') ? pathname : `${pathname}/`);
+
+/** The address of the wheel in a language. The languages without one use the root, which opens in the saved language. */
+export const wheelHref = (locale: Locale): string => (PATH_LOCALES.includes(locale) ? `/${locale}/` : '/');
+
+/**
+ * The address of the name draw in a language. The languages without one open the English address and carry the choice in
+ * the fragment, so moving between the pages does not change the language.
+ */
+export const drawHref = (locale: Locale): string =>
+  locale === 'tr' || locale === 'en' ? DRAW_PATHS[locale] : `${DRAW_PATHS.en}#lang=${locale}`;
+
+/** The language the name draw starts in: the one carried by the fragment, else the one of the address. */
+export function startingDrawLocale(pathname: string, hash: string): Locale {
+  const carried = /^#lang=([A-Za-z-]+)$/.exec(hash)?.[1];
+  return isLocale(carried) ? carried : startingLocale(pathname);
+}
+
 export function saveLocale(locale: Locale): void {
   try {
     localStorage.setItem(STORAGE_KEY, locale);

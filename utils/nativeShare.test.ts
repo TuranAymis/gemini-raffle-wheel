@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { prefersNativeShare, shareOrCopy } from './nativeShare';
+import { canShareFile, prefersNativeShare, shareOrCopy, shareOrDownload } from './nativeShare';
 
 const URL_ = 'https://example.test/#template=imdb-top-250';
 
 /** A stand-in window: which media queries match, whether it can share, and what its clipboard does. */
-const fakeWindow = (opts: { standalone?: boolean; coarse?: boolean; share?: () => Promise<void>; copy?: () => Promise<void> }) => {
+const fakeWindow = (opts: { standalone?: boolean; coarse?: boolean; share?: () => Promise<void>; copy?: () => Promise<void>; files?: boolean }) => {
   const writeText = vi.fn(opts.copy ?? (async () => undefined));
   const share = opts.share ? vi.fn(opts.share) : undefined;
   const win = {
@@ -13,7 +13,7 @@ const fakeWindow = (opts: { standalone?: boolean; coarse?: boolean; share?: () =
         matches:
           (query === '(display-mode: standalone)' && !!opts.standalone) || (query === '(pointer: coarse)' && !!opts.coarse),
       }) as MediaQueryList,
-    navigator: { clipboard: { writeText } as unknown as Clipboard, share },
+    navigator: { clipboard: { writeText } as unknown as Clipboard, share, canShare: () => opts.files ?? false },
   };
   return { win, writeText, share };
 };
@@ -65,5 +65,42 @@ describe('sharing a link', () => {
       },
     });
     expect(await shareOrCopy(URL_, 'Kurala', win)).toBe('failed');
+  });
+});
+
+describe('sharing a file', () => {
+  const file = new File(['x'], 'kura.png', { type: 'image/png' });
+
+  it('uses the share sheet on phones that take files', async () => {
+    const { win, share } = fakeWindow({ coarse: true, files: true, share: async () => undefined });
+    const download = vi.fn();
+    expect(canShareFile(file, win)).toBe(true);
+    expect(await shareOrDownload(file, 'Kura', download, win)).toBe('shared');
+    expect(share).toHaveBeenCalledWith({ files: [file], title: 'Kura' });
+    expect(download).not.toHaveBeenCalled();
+  });
+
+  it('downloads the file on a computer, and where the share sheet does not take files or fails', async () => {
+    const failing = async () => {
+      throw new DOMException('denied', 'NotAllowedError');
+    };
+    for (const options of [
+      { files: true, share: async () => undefined },
+      { coarse: true, files: false, share: async () => undefined },
+      { coarse: true, files: true, share: failing },
+    ]) {
+      const download = vi.fn();
+      expect(await shareOrDownload(file, 'Kura', download, fakeWindow(options).win)).toBe('downloaded');
+      expect(download).toHaveBeenCalledWith(file);
+    }
+  });
+
+  it('does nothing more when the user closes the share sheet', async () => {
+    const closed = async () => {
+      throw new DOMException('closed', 'AbortError');
+    };
+    const download = vi.fn();
+    expect(await shareOrDownload(file, 'Kura', download, fakeWindow({ coarse: true, files: true, share: closed }).win)).toBe('cancelled');
+    expect(download).not.toHaveBeenCalled();
   });
 });
