@@ -66,3 +66,15 @@ describe('robots.txt', () => {
     expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`);
   });
 });
+
+describe('the AdSense account', () => {
+  it('is the same in the head of every page and in ads.txt, and names it without loading a Google script', () => {
+    const html = read('index.html');
+    const head = html.slice(0, html.indexOf('</head>'));
+    const [account, ...more] = all(head, /<meta name="google-adsense-account" content="ca-(pub-\d{16})" \/>/g);
+    expect(account).toBeDefined();
+    expect(more).toEqual([]);
+    expect(read('public/ads.txt')).toContain(`google.com, ${account}, DIRECT, f08c47fec0942fa0`);
+    expect(html).not.toMatch(/googlesyndication|doubleclick/);
+  });
+});
