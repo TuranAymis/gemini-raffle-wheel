@@ -378,3 +378,58 @@ Dil adları her dilde kendi dilinde yazılır (İngilizce kullanıcı da "Deutsc
 | rather.intro | Spin for a choice between two things, pick one and say why. | Çarkı çevirin, çıkan iki şeyden birini seçin ve nedenini anlatın. | Dreh für eine Wahl zwischen zwei Dingen, entscheide dich und sag, warum. | Gira para elegir entre dos cosas, quédate con una y di por qué. | ルーレットを回し、出た二つのうち一つを選んで理由を話しましょう。 | 转动转盘，从两件事中选一件，并说说理由。 |
 | never.title | Never have I ever | Hiç Yapmadım | Ich habe noch nie | Yo nunca | 「一度もない」ゲーム | 我从来没有 |
 | never.intro | Each option finishes the sentence “Never have I ever…”. If you have done it, put a finger down. | Her seçenek “Hiç yapmadım” cümlesini tamamlar. Yaptıysanız bir parmağınızı indirin. | Jede Option vervollständigt den Satz „Ich habe noch nie …“. Wer es getan hat, klappt einen Finger ein. | Cada opción completa la frase «Yo nunca…». Si lo has hecho, baja un dedo. | それぞれの項目が「一度も…ない」の文を完成させます。したことがある人は指を1本折ります。 | 每个选项都补全“我从来没有……”这句话。做过的人放下一根手指。 |
+
+## Soru, oyun ve sayaç sayfaları
+
+| key | en | tr | de | es | ja | zh-CN |
+| --- | --- | --- | --- | --- | --- | --- |
+| love.title | Questions for couples | Sevgiliye Sorulacak Sorular | Fragen für Paare | Preguntas para parejas | 恋人への質問 | 情侣问题 |
+| love.intro | Draw a question, answer it both, then draw the next. All 48 questions are also listed below. | Bir soru çekin, ikiniz de cevaplayın, sonra yenisine geçin. 48 sorunun hepsi aşağıda da yazıyor. | Zieht eine Frage, beantwortet sie beide und zieht die nächste. Alle 48 Fragen stehen auch unten. | Sacad una pregunta, respondedla los dos y pasad a la siguiente. Las 48 preguntas también están abajo. | 質問を引いて二人で答え、次の質問へ進みましょう。48問すべてを下でも読めます。 | 抽一个问题，两人都回答，再抽下一个。全部 48 个问题也列在下方。 |
+| love.kind | Topic | Konu | Thema | Tema | テーマ | 主题 |
+| love.all | All | Hepsi | Alle | Todas | すべて | 全部 |
+| love.know | Getting to know each other | Birbirini tanıma | Kennenlernen | Conocerse | お互いを知る | 互相了解 |
+| love.daily | Everyday life | Günlük hayat | Alltag | Día a día | 毎日のこと | 日常生活 |
+| love.memories | Memories | Anılar | Erinnerungen | Recuerdos | 思い出 | 回忆 |
+| love.dreams | Dreams and plans | Hayaller ve planlar | Träume und Pläne | Sueños y planes | 夢と計画 | 梦想与计划 |
+| love.next | Draw a question | Soru çek | Frage ziehen | Sacar una pregunta | 質問を引く | 抽一个问题 |
+| love.count | {n} of {total} | {n} / {total} | {n} von {total} | {n} de {total} | {n} / {total} | {n} / {total} |
+| love.list | All questions | Bütün sorular | Alle Fragen | Todas las preguntas | すべての質問 | 所有问题 |
+| love.q1 | Does a question come up twice? | Aynı soru iki kez çıkar mı? | Kommt eine Frage zweimal? | ¿Se repite alguna pregunta? | 同じ質問は2回出ますか？ | 同一个问题会出现两次吗？ |
+| love.a1 | Not until you have seen all of them. After that they are mixed again. | Hepsini görene kadar çıkmaz. Sonra sorular yeniden karışır. | Erst wenn ihr alle gesehen habt. Dann werden sie neu gemischt. | No hasta que las hayáis visto todas. Después se mezclan de nuevo. | すべて見終わるまで出ません。そのあと、もう一度混ぜます。 | 看完全部之前不会。之后会重新打乱。 |
+| love.q2 | Are our answers saved? | Cevaplarımız kaydediliyor mu? | Werden unsere Antworten gespeichert? | ¿Se guardan nuestras respuestas? | 答えは保存されますか？ | 我们的回答会被保存吗？ |
+| love.a2 | No. There is nowhere to type an answer: you tell each other. | Hayır. Sayfada cevap yazılan bir yer yok, birbirinize söylüyorsunuz. | Nein. Es gibt kein Feld für Antworten: Ihr erzählt sie euch. | No. No hay dónde escribir respuestas: os las decís. | いいえ。答えを書く場所はなく、お互いに話すだけです。 | 不会。页面上没有填写回答的地方，你们直接告诉对方。 |
+| rps.title | Rock paper scissors | Taş Kağıt Makas | Schere, Stein, Papier | Piedra, papel o tijera | じゃんけん | 石头剪刀布 |
+| rps.intro | Play against the computer. Pick one and see who wins the round. | Bilgisayara karşı oynayın. Birini seçin, turu kimin kazandığını görün. | Spiele gegen den Computer. Wähle eins und sieh, wer die Runde gewinnt. | Juega contra el ordenador. Elige una y mira quién gana la ronda. | コンピューターと対戦します。一つ選んで、勝負の結果を見ましょう。 | 与电脑对战。选一个，看看这一局谁赢。 |
+| rps.choose | Your move | Seçiminiz | Deine Wahl | Tu jugada | あなたの手 | 你的选择 |
+| rps.rock | Rock | Taş | Stein | Piedra | グー | 石头 |
+| rps.paper | Paper | Kağıt | Papier | Papel | パー | 布 |
+| rps.scissors | Scissors | Makas | Schere | Tijera | チョキ | 剪刀 |
+| rps.you | You | Siz | Du | Tú | あなた | 你 |
+| rps.computer | Computer | Bilgisayar | Computer | Ordenador | コンピューター | 电脑 |
+| rps.win | You win | Kazandınız | Du gewinnst | Ganas | あなたの勝ち | 你赢了 |
+| rps.lose | The computer wins | Bilgisayar kazandı | Der Computer gewinnt | Gana el ordenador | コンピューターの勝ち | 电脑赢了 |
+| rps.draw | It's a draw | Berabere | Unentschieden | Empate | あいこ | 平局 |
+| rps.score | You: {w} · Computer: {l} · Draws: {d} | Siz: {w} · Bilgisayar: {l} · Berabere: {d} | Du: {w} · Computer: {l} · Unentschieden: {d} | Tú: {w} · Ordenador: {l} · Empates: {d} | あなた: {w} · コンピューター: {l} · あいこ: {d} | 你：{w} · 电脑：{l} · 平局：{d} |
+| rps.reset | Reset the score | Skoru sıfırla | Punktestand zurücksetzen | Reiniciar el marcador | スコアをリセット | 重置比分 |
+| rps.q1 | What beats what? | Hangisi hangisini yener? | Was schlägt was? | ¿Qué gana a qué? | どの手が何に勝ちますか？ | 谁能赢谁？ |
+| rps.a1 | Rock beats scissors, scissors beat paper, and paper beats rock. The same choice on both sides is a draw. | Taş makası, makas kağıdı, kağıt taşı yener. İki taraf aynısını seçerse berabere olur. | Stein schlägt Schere, Schere schlägt Papier, Papier schlägt Stein. Bei gleicher Wahl steht es unentschieden. | La piedra gana a la tijera, la tijera al papel y el papel a la piedra. Si ambos eligen lo mismo, hay empate. | グーはチョキに、チョキはパーに、パーはグーに勝ちます。同じ手ならあいこです。 | 石头赢剪刀，剪刀赢布，布赢石头。双方相同则为平局。 |
+| rps.q2 | Does the computer look at my move? | Bilgisayar seçimime bakıyor mu? | Schaut der Computer auf meine Wahl? | ¿El ordenador mira mi jugada? | コンピューターは私の手を見ていますか？ | 电脑会看我的选择吗？ |
+| rps.a2 | No. It picks at random and does not use your move. All three have the same chance every round. | Hayır. Rastgele seçer, sizin seçiminizi kullanmaz. Her turda üçünün de şansı eşittir. | Nein. Er wählt zufällig und nutzt deine Wahl nicht. In jeder Runde haben alle drei dieselbe Chance. | No. Elige al azar y no usa tu jugada. En cada ronda las tres tienen la misma probabilidad. | いいえ。あなたの手を使わず、無作為に選びます。毎回、三つとも同じ確率です。 | 不会。它随机选择，不使用你的选择。每一局三种的机会都相同。 |
+| countdown.title | Countdown timer | Geri Sayım | Countdown | Cuenta atrás | カウントダウンタイマー | 倒计时 |
+| countdown.intro | Set the time and start. When it runs out, the page tells you and plays a sound. | Süreyi ayarlayın ve başlatın. Süre dolunca sayfa haber verir ve ses çalar. | Stelle die Zeit ein und starte. Wenn sie abgelaufen ist, meldet es die Seite mit einem Ton. | Pon el tiempo y empieza. Cuando se acabe, la página avisa y suena un sonido. | 時間を設定してスタート。終わると画面と音でお知らせします。 | 设好时间并开始。时间到时，页面会提示并播放声音。 |
+| countdown.quick | Quick choices | Hızlı seçim | Schnellauswahl | Opciones rápidas | すぐに選ぶ | 快速选择 |
+| countdown.preset | {n} min | {n} dk | {n} Min. | {n} min | {n}分 | {n} 分钟 |
+| countdown.hours | Hours | Saat | Stunden | Horas | 時間 | 小时 |
+| countdown.minutes | Minutes | Dakika | Minuten | Minutos | 分 | 分钟 |
+| countdown.seconds | Seconds | Saniye | Sekunden | Segundos | 秒 | 秒 |
+| countdown.left | Time left | Kalan süre | Verbleibende Zeit | Tiempo restante | 残り時間 | 剩余时间 |
+| countdown.start | Start | Başlat | Starten | Empezar | スタート | 开始 |
+| countdown.pause | Pause | Duraklat | Pause | Pausar | 一時停止 | 暂停 |
+| countdown.resume | Continue | Devam et | Weiter | Continuar | 再開 | 继续 |
+| countdown.reset | Reset | Sıfırla | Zurücksetzen | Reiniciar | リセット | 重置 |
+| countdown.done | Time's up! | Süre doldu! | Die Zeit ist um! | ¡Se acabó el tiempo! | 時間です！ | 时间到！ |
+| countdown.zero | Set a time first. | Önce bir süre ayarlayın. | Stelle zuerst eine Zeit ein. | Primero pon un tiempo. | 先に時間を設定してください。 | 请先设置时间。 |
+| countdown.q1 | Does it keep counting in another tab? | Başka sekmeye geçince saymaya devam eder mi? | Läuft er in einem anderen Tab weiter? | ¿Sigue contando en otra pestaña? | 別のタブに移っても数え続けますか？ | 切换到其他标签页后还会继续吗？ |
+| countdown.a1 | Yes, and the time left is shown in the tab's title. The browser may play the sound a little late while the page is in the background. | Evet, kalan süre sekmenin başlığında da görünür. Sayfa arkadayken tarayıcı sesi biraz geç çalabilir. | Ja, die verbleibende Zeit steht auch im Titel des Tabs. Im Hintergrund kann der Browser den Ton etwas später abspielen. | Sí, y el tiempo restante se ve en el título de la pestaña. En segundo plano, el sonido puede llegar un poco tarde. | はい。残り時間はタブのタイトルにも出ます。背面にある間は、音が少し遅れることがあります。 | 会，剩余时间也显示在标签页标题中。页面在后台时，声音可能会稍晚播放。 |
+| countdown.q2 | Does it work when my phone is locked? | Telefon kilitliyken çalışır mı? | Funktioniert er bei gesperrtem Handy? | ¿Funciona con el móvil bloqueado? | スマホをロックしていても動きますか？ | 手机锁屏时能用吗？ |
+| countdown.a2 | Don't count on the sound then: phones stop web pages when the screen is off. Keep the page open, or use the phone's own timer. | O zaman sese güvenmeyin: ekran kapanınca telefon web sayfalarını durdurur. Sayfayı açık tutun ya da telefonun kendi sayacını kullanın. | Verlass dich dann nicht auf den Ton: Bei ausgeschaltetem Bildschirm halten Handys Webseiten an. Lass die Seite offen oder nimm den Timer des Handys. | No te fíes del sonido entonces: con la pantalla apagada, el móvil detiene las páginas. Deja la página abierta o usa el temporizador del móvil. | 音には頼らないでください。画面が消えるとウェブページは止まります。ページを開いたままにするか、スマホのタイマーを使ってください。 | 那时请不要依赖声音：屏幕关闭后，手机会暂停网页。请保持页面打开，或使用手机自带的计时器。 |

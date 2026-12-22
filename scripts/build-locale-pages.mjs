@@ -16,9 +16,13 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 const { tools, lists } = JSON.parse(read('i18n/pages.json'));
 const ADDRESSES = { ...tools, ...lists };
 
-/** The ready-made lists, from the app's own file. It imports only types, so it runs once those are taken out. */
-const { code } = await transformWithEsbuild(read('templates/data.ts'), 'data.ts');
-const { TEMPLATES } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
+/** One of the app's own files of texts. It has to import only types: those are taken out, and what is left runs alone. */
+async function load(path) {
+  const { code } = await transformWithEsbuild(read(path), path);
+  return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
+}
+const { TEMPLATES } = await load('templates/data.ts');
+const { QUESTIONS, QUESTION_KINDS } = await load('tools/questions.ts');
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const SITE = 'https://kurala.fun';
@@ -50,17 +54,29 @@ const listOptions = (id, locale) =>
     return template.options.map((option) => option[locale]);
   });
 
+/** What a page lists besides its texts, under headings: the options of a ready-made list, or the questions for couples. */
+function pageLists(id, locale) {
+  if (id in lists) return [{ tag: 'h2', value: text('list.options', locale) }, { tag: 'ol', items: listOptions(id, locale) }];
+  if (id !== 'love') return [];
+  return [
+    { tag: 'h2', value: text('love.list', locale) },
+    ...QUESTION_KINDS.flatMap((kind) => [
+      { tag: 'h3', value: text(`love.${kind}`, locale) },
+      { tag: 'ol', items: QUESTIONS.filter((question) => question.kind === kind).map((question) => question.text[locale]) },
+    ]),
+  ];
+}
+
 /** A page's own text, the same as on the screen. */
 function pageBody(id, locale) {
   const steps = numbered(`${id}.how`);
-  const isList = id in lists;
   return [
     paragraph(text(`${id}.intro`, locale)),
     ...(steps.length > 0 ? [{ tag: 'h2', value: text('draw.howTitle', locale) }] : []),
     ...steps.map((key) => paragraph(text(key, locale))),
-    ...(isList ? [{ tag: 'h2', value: text('list.options', locale) }, { tag: 'ol', items: listOptions(id, locale) }] : []),
+    ...pageLists(id, locale),
     { tag: 'h2', value: text('draw.faqTitle', locale) },
-    ...numbered(`${isList ? 'list' : id}.q`).flatMap((key) => [
+    ...numbered(`${id in lists ? 'list' : id}.q`).flatMap((key) => [
       { tag: 'h3', value: text(key, locale) },
       paragraph(text(key.replace('.q', '.a'), locale)),
     ]),

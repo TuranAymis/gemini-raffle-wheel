@@ -74,6 +74,42 @@ export const SEARCH_TEXTS = {
       short: 'Sorunuzu sorun, çarkı çevirin. Evet ile hayırın şansı eşittir.',
     },
   },
+  love: {
+    en: {
+      title: 'Questions for Couples: 48 Questions to Ask | Kurala',
+      description: '48 questions to ask your partner: getting to know each other, everyday life, memories, dreams and plans. Draw one at random or read the whole list.',
+      short: '48 questions to ask your partner. Draw one at random or read them all.',
+    },
+    tr: {
+      title: 'Sevgiliye Sorulacak Sorular: 48 Soru | Kurala',
+      description: 'Sevgiliye sorulacak 48 soru: birbirini tanıma, günlük hayat, anılar, hayaller ve planlar. Rastgele bir soru çekin ya da listenin tamamını okuyun.',
+      short: 'Sevgiliye sorulacak 48 soru. Rastgele çekin ya da hepsini okuyun.',
+    },
+  },
+  rps: {
+    en: {
+      title: 'Rock Paper Scissors: Play Online | Kurala',
+      description: 'Play rock paper scissors against the computer. It picks at random without looking at your move, and the page keeps the score. Free, no sign-up.',
+      short: 'Play against the computer. It picks at random, and the page keeps the score.',
+    },
+    tr: {
+      title: 'Taş Kağıt Makas: Online Oyna | Kurala',
+      description: 'Bilgisayara karşı taş kağıt makas oynayın. Bilgisayar seçiminize bakmadan rastgele seçer, skoru sayfa tutar. Ücretsiz, üyelik yok.',
+      short: 'Bilgisayara karşı oynayın. Rastgele seçer, skoru sayfa tutar.',
+    },
+  },
+  countdown: {
+    en: {
+      title: 'Countdown Timer With Sound | Kurala',
+      description: 'Free online countdown timer. Set hours, minutes and seconds or pick 1, 3, 5, 10, 15 or 30 minutes. It plays a sound when the time is up.',
+      short: 'Set the time and start. It plays a sound when the time is up.',
+    },
+    tr: {
+      title: 'Geri Sayım Sayacı: Sesli, Online | Kurala',
+      description: 'Ücretsiz online geri sayım sayacı. Saat, dakika ve saniyeyi ayarlayın ya da 1, 3, 5, 10, 15, 30 dakikadan birini seçin. Süre dolunca ses çalar.',
+      short: 'Süreyi ayarlayın ve başlatın. Süre dolunca ses çalar.',
+    },
+  },
   movies: {
     en: {
       title: 'Movie Picker: Spin for What to Watch Tonight | Kurala',

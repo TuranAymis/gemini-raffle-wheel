@@ -25,7 +25,7 @@ export interface ToolProps {
 }
 
 export const fieldClass =
-  'w-full rounded-control border border-line-control bg-surface px-md text-body-md text-ink placeholder:text-ink-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus';
+  'w-full rounded-control border border-line-control bg-surface px-md text-body-md text-ink placeholder:text-ink-secondary disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus';
 export const labelClass = 'mb-xs block text-label-md text-ink';
 export const quietButtonClass =
   'min-h-[44px] rounded-control border border-line-control bg-surface px-md text-label-md text-ink hover:bg-primary/10 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus';
@@ -68,3 +68,36 @@ export const NumberField: React.FC<NumberFieldProps> = ({ id, label, value, min,
     </div>
   );
 };
+
+interface ChoiceChipsProps<T extends string> {
+  name: string;
+  label: string;
+  options: readonly { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+}
+
+/** One choice out of a few, as a row of buttons that wraps on a phone. */
+export const ChoiceChips = <T extends string>({ name, label, options, value, onChange }: ChoiceChipsProps<T>) => (
+  <>
+    <legend className="sr-only">{label}</legend>
+    <p aria-hidden="true" className={labelClass}>{label}</p>
+    <div className="flex flex-wrap gap-xs">
+      {options.map((option) => (
+        <label key={option.value} className="relative">
+          <input
+            type="radio"
+            name={name}
+            value={option.value}
+            checked={value === option.value}
+            onChange={() => onChange(option.value)}
+            className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          />
+          <span className="flex min-h-[44px] items-center rounded-control border border-line-control bg-surface px-md text-label-md peer-checked:border-primary peer-checked:bg-primary peer-checked:text-ink-on-primary peer-disabled:opacity-60 peer-focus-visible:ring-2 peer-focus-visible:ring-focus peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface">
+            {option.label}
+          </span>
+        </label>
+      ))}
+    </div>
+  </>
+);
