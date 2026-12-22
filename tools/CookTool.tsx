@@ -6,7 +6,7 @@ import ToolWheel, { ResultLine } from './ToolWheel';
 import { ChoiceChips, cardClass, linkClass, type ToolProps } from './shared';
 
 /** A dinner idea from a ready list of dishes, all of them or one kind. */
-const CookTool: React.FC<ToolProps> = ({ t, locale, theme, ad }: ToolProps) => {
+const CookTool: React.FC<ToolProps> = ({ t, locale, theme }: ToolProps) => {
   const [kind, setKind] = useState<DishKind | 'all'>('all');
   const [spinning, setSpinning] = useState(false);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -51,7 +51,6 @@ const CookTool: React.FC<ToolProps> = ({ t, locale, theme, ad }: ToolProps) => {
             {t('cook.edit')} →
           </a>
         </fieldset>
-        {ad}
       </div>
     </>
   );

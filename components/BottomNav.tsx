@@ -28,7 +28,7 @@ const itemClass = (on: boolean) =>
 const BottomNav: React.FC<BottomNavProps> = ({ t, onWheel, onOptions, onTemplates, onHistory, active }) => (
   <nav
     aria-label={t('app.name')}
-    className="md:hidden fixed inset-x-0 bottom-0 z-30 border-t border-line-subtle bg-surface pb-[env(safe-area-inset-bottom)]"
+    className="md:hidden sticky bottom-0 z-30 -mx-md mt-auto border-t border-line-subtle bg-surface pb-[env(safe-area-inset-bottom)]"
   >
     <ul className="grid grid-cols-4">
       <li>

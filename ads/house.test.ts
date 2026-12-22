@@ -11,17 +11,17 @@ describe('house ads', () => {
     expect(availableHouseAds([devtoolbox, noVento]).map((ad) => ad.id)).toEqual(['devtoolbox']);
   });
 
-  it('give the sidebar the first app and the footer the second one', () => {
-    expect(houseAdFor('sidebar', [devtoolbox, vento])?.id).toBe('devtoolbox');
+  it('give the content slot the first app and the footer the second one', () => {
+    expect(houseAdFor('content', [devtoolbox, vento])?.id).toBe('devtoolbox');
     expect(houseAdFor('footer', [devtoolbox, vento])?.id).toBe('vento');
   });
 
   it('leave the footer empty when only one app is available, so the same app is not shown twice', () => {
     expect(houseAdFor('footer', [devtoolbox, noVento])).toBeNull();
-    expect(houseAdFor('sidebar', [devtoolbox, noVento])?.id).toBe('devtoolbox');
+    expect(houseAdFor('content', [devtoolbox, noVento])?.id).toBe('devtoolbox');
   });
 
   it('show nothing when no app has an address', () => {
-    expect(houseAdFor('sidebar', [noVento])).toBeNull();
+    expect(houseAdFor('content', [noVento])).toBeNull();
   });
 });

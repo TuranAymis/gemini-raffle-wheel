@@ -11,7 +11,7 @@ const COLOR = { yes: 2, no: 4, maybe: 3 } as const;
 type Answer = keyof typeof COLOR;
 
 /** A wheel that answers a question. The question stays on the page. */
-const YesNoTool: React.FC<ToolProps> = ({ t, theme, ad }: ToolProps) => {
+const YesNoTool: React.FC<ToolProps> = ({ t, theme }: ToolProps) => {
   const [question, setQuestion] = useState('');
   const [withMaybe, setWithMaybe] = useState(false);
   const [spinning, setSpinning] = useState(false);
@@ -72,7 +72,6 @@ const YesNoTool: React.FC<ToolProps> = ({ t, theme, ad }: ToolProps) => {
             {t('yesno.addMaybe')}
           </label>
         </div>
-        {ad}
       </div>
     </>
   );

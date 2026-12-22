@@ -20,7 +20,7 @@ const Shape: React.FC<{ move: Move; className: string }> = ({ move, className }:
 const NO_SCORE: Record<Round, number> = { win: 0, lose: 0, draw: 0 };
 
 /** Rock, paper, scissors against the computer. */
-const RpsTool: React.FC<ToolProps> = ({ t, locale, ad }: ToolProps) => {
+const RpsTool: React.FC<ToolProps> = ({ t, locale, aside }: ToolProps) => {
   const [round, setRound] = useState<{ mine: Move; other: Move; result: Round; id: number } | null>(null);
   const [score, setScore] = useState(NO_SCORE);
 
@@ -87,7 +87,7 @@ const RpsTool: React.FC<ToolProps> = ({ t, locale, ad }: ToolProps) => {
           )}
         </div>
       </div>
-      <div className="md:col-span-5 mt-lg md:mt-0">{ad}</div>
+      <div className="md:col-span-5 mt-xl md:mt-0">{aside}</div>
     </>
   );
 };

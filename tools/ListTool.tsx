@@ -7,7 +7,7 @@ import ToolWheel, { ResultLine } from './ToolWheel';
 import { cardClass, linkClass, type ToolProps } from './shared';
 
 /** A ready-made list on its own page: the wheel, and every option to read. */
-const ListTool: React.FC<ToolProps & { page: ListId }> = ({ page, t, locale, theme, ad }: ToolProps & { page: ListId }) => {
+const ListTool: React.FC<ToolProps & { page: ListId }> = ({ page, t, locale, theme }: ToolProps & { page: ListId }) => {
   const [spinning, setSpinning] = useState(false);
   const [chosen, setChosen] = useState<number | null>(null);
 
@@ -58,7 +58,6 @@ const ListTool: React.FC<ToolProps & { page: ListId }> = ({ page, t, locale, the
           </ol>
           <a href={wheelLink} className={`mt-sm ${linkClass}`}>{t('cook.edit')} →</a>
         </section>
-        {ad}
       </div>
     </>
   );

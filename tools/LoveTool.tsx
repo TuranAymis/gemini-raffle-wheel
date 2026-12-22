@@ -8,7 +8,7 @@ type Kind = QuestionKind | 'all';
 const ofKind = (kind: Kind): readonly Question[] => (kind === 'all' ? QUESTIONS : QUESTIONS.filter((one) => one.kind === kind));
 
 /** Questions for two, one at a time. None comes back before all of them were shown. */
-const LoveTool: React.FC<ToolProps> = ({ t, locale, ad }: ToolProps) => {
+const LoveTool: React.FC<ToolProps> = ({ t, locale, aside }: ToolProps) => {
   const [kind, setKind] = useState<Kind>('all');
   const [deck, setDeck] = useState<{ cards: Question[]; at: number } | null>(null);
 
@@ -50,7 +50,7 @@ const LoveTool: React.FC<ToolProps> = ({ t, locale, ad }: ToolProps) => {
         </div>
         <button type="button" onClick={next} className={primaryButtonClass}>{t('love.next')}</button>
       </div>
-      <div className="md:col-span-5 mt-lg md:mt-0">{ad}</div>
+      <div className="md:col-span-5 mt-xl md:mt-0">{aside}</div>
 
       <section aria-labelledby="love-list" className="md:col-span-12 mt-xl md:mt-lg">
         <h2 id="love-list" className="font-display text-headline-md mb-sm">{t('love.list')}</h2>

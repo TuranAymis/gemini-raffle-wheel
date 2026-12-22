@@ -13,7 +13,7 @@ const LOCALES = ['en', 'tr', 'de', 'es', 'ja', 'zh-CN'] as const;
 const LONG_NAME = 'Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen';
 
 /** The bottom navigation on phones, by position: wheel, options, ready-made lists, past results. */
-const tab = (page: Page, index: number) => page.getByRole('navigation').last().getByRole('button').nth(index);
+const tab = (page: Page, index: number) => page.getByRole('navigation').filter({ has: page.getByRole('button') }).last().getByRole('button').nth(index);
 
 async function settle(page: Page) {
   await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));

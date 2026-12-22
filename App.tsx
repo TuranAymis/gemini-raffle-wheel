@@ -33,6 +33,9 @@ import HistoryDialog from './components/HistoryDialog';
 import ConfirmDialog from './components/ConfirmDialog';
 import BottomNav from './components/BottomNav';
 import AdSlot from './components/AdSlot';
+import { AD_GAP } from './ads/distance';
+import { Faq, GuideSections } from './components/PageGuide';
+import { guideIn, loadGuide, type Guide } from './guides';
 import ConsentBanner from './components/ConsentBanner';
 import SiteLinks from './components/SiteLinks';
 import ToolLinks from './components/ToolLinks';
@@ -126,6 +129,13 @@ const App: React.FC = () => {
     writeConsent(answer);
     setConsent(answer);
   };
+
+  // The page's own text, under the wheel. It is loaded after the wheel, which does not wait for it.
+  const [guide, setGuide] = useState<Guide | null>(null);
+  useEffect(() => {
+    void loadGuide('wheel').then(setGuide);
+  }, []);
+  const text = guideIn(guide, locale);
 
   const wheelRef = useRef<WheelHandle>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -498,7 +508,9 @@ const App: React.FC = () => {
         <button type="button" onClick={() => setHistoryOpen(true)} className={navClass}>{t('history.title')}</button>
       </TopBar>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-md py-lg pb-24 md:px-lg md:py-xl md:pb-xl md:grid md:grid-cols-12 md:gap-lg">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-md py-lg md:px-lg md:py-xl md:grid md:grid-cols-12 md:gap-lg">
+        {/* 77px: the top bar and the space under it. The bar of the wheel stays at the foot of the screen only as long as the wheel is in view, not over the texts and ads below. */}
+        <div className="flex min-h-[calc(100dvh-77px)] flex-col md:contents">
         <section aria-labelledby="wheel-heading" className="md:col-span-7 flex flex-col items-center">
           <h1 id="wheel-heading" className="sr-only">{t('app.name')}</h1>
           {/* The wheel's title, written over it, and a Share button in sight on phones and in the installed app. */}
@@ -608,22 +620,38 @@ const App: React.FC = () => {
             // A link for an older list is not shown: it would open the wrong options.
             uncopiedLink={uncopiedLink === shareLink ? uncopiedLink : null}
           />
-          <div className="mt-lg">
-            <AdSlot key={`side-${consent}`} placement="sidebar" t={t} consent={consent} />
-          </div>
         </div>
 
-        <div className="md:col-span-12 mt-xl">
+        <BottomNav
+          t={t}
+          onWheel={() => { setSheetOpen(false); window.scrollTo({ top: 0, behavior: scrollBehavior() }); }}
+          onOptions={() => setSheetOpen(true)}
+          onTemplates={() => setTemplatesOpen(true)}
+          onHistory={() => setHistoryOpen(true)}
+          active={sheetOpen ? 'options' : 'wheel'}
+        />
+        </div>
+
+        {text && (
+          <>
+            <GuideSections sections={text.sections} />
+            <div className="md:col-span-12 mt-xl md:mt-lg">
+              <AdSlot key={`content-${consent}`} placement="content" t={t} consent={consent} />
+            </div>
+            <Faq title={t('draw.faqTitle')} items={text.faq} className="md:col-span-12 mt-xl md:mt-lg" />
+          </>
+        )}
+        <div className={`md:col-span-12 ${text ? 'mt-xl md:mt-lg' : AD_GAP}`}>
           <AdSlot key={`foot-${consent}`} placement="footer" t={t} consent={consent} />
         </div>
-
-        <ToolLinks t={t} locale={locale} />
 
         <section aria-labelledby="privacy-heading" className="md:col-span-12 mt-xl rounded-card bg-surface-muted p-lg">
           <h2 id="privacy-heading" className="font-display text-headline-sm mb-xs">{t('privacy.badge')}</h2>
           <p className="text-body-sm text-ink-secondary">{t('privacy.card')}</p>
           {historyError && <p className="mt-sm text-body-sm text-warning">{t('history.storageError')}</p>}
         </section>
+
+        <ToolLinks t={t} locale={locale} />
 
         <SiteLinks t={t} locale={locale} />
       </main>
@@ -644,15 +672,6 @@ const App: React.FC = () => {
           }
         />
       )}
-
-      <BottomNav
-        t={t}
-        onWheel={() => { setSheetOpen(false); window.scrollTo({ top: 0, behavior: scrollBehavior() }); }}
-        onOptions={() => setSheetOpen(true)}
-        onTemplates={() => setTemplatesOpen(true)}
-        onHistory={() => setHistoryOpen(true)}
-        active={sheetOpen ? 'options' : 'wheel'}
-      />
 
       {templatesOpen && (
         <TemplatesDialog

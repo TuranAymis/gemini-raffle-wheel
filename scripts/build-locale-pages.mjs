@@ -25,6 +25,13 @@ const { TEMPLATES } = await load('templates/data.ts');
 const { QUESTIONS, QUESTION_KINDS } = await load('tools/questions.ts');
 const { INFO, CONTACT_EMAIL } = await load('i18n/info.ts');
 
+/** Each page's own text, by page. */
+const GUIDES = Object.fromEntries(
+  await Promise.all(
+    ['wheel', ...Object.keys(tools), ...Object.keys(lists)].map(async (id) => [id, (await load(`guides/${id}.ts`)).default]),
+  ),
+);
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const SITE = 'https://kurala.fun';
 
@@ -78,23 +85,33 @@ const INFO_ELEMENTS = {
   email: () => ({ tag: 'p', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }),
 };
 
+/** What a page says about its tool or list. */
+const guideSections = (id, locale) =>
+  GUIDES[id][locale].sections.flatMap(({ title, body }) => [
+    { tag: 'h2', value: title },
+    ...body.map((block) =>
+      typeof block === 'string' ? paragraph(block) : block.steps ? { tag: 'ol', items: block.steps } : { tag: 'ul', items: block.list },
+    ),
+  ]);
+
+const faq = (questions, locale) => [
+  { tag: 'h2', value: text('draw.faqTitle', locale) },
+  ...questions.flatMap(({ q, a }) => [{ tag: 'h3', value: q }, paragraph(a)]),
+];
+
 /** A page's own text, the same as on the screen. */
 function pageBody(id, locale) {
   if (id in info) {
     const { intro, blocks } = INFO[id][locale];
     return [paragraph(intro), ...blocks.map((block) => INFO_ELEMENTS[block.kind](block, locale))];
   }
-  const steps = numbered(`${id}.how`);
+  // A ready-made list has its own questions; a tool also has the ones of the dictionary.
+  const questions = id in lists ? [] : numbered(`${id}.q`).map((key) => ({ q: text(key, locale), a: text(key.replace('.q', '.a'), locale) }));
   return [
     paragraph(text(`${id}.intro`, locale)),
-    ...(steps.length > 0 ? [{ tag: 'h2', value: text('draw.howTitle', locale) }] : []),
-    ...steps.map((key) => paragraph(text(key, locale))),
+    ...guideSections(id, locale),
     ...pageLists(id, locale),
-    { tag: 'h2', value: text('draw.faqTitle', locale) },
-    ...numbered(`${id in lists ? 'list' : id}.q`).flatMap((key) => [
-      { tag: 'h3', value: text(key, locale) },
-      paragraph(text(key.replace('.q', '.a'), locale)),
-    ]),
+    ...faq([...questions, ...GUIDES[id][locale].faq], locale),
   ];
 }
 
@@ -127,6 +144,8 @@ const PAGES = [
       body: [
         paragraph('Kurala is a free wheel for raffles, team draws and random picks. Add names or options, spin the wheel and pick a winner.'),
         paragraph('It runs entirely in your browser. Nothing you type is sent to a server.'),
+        ...guideSections('wheel', 'en'),
+        ...faq(GUIDES.wheel.en.faq, 'en'),
       ],
     },
     tr: {
@@ -141,6 +160,8 @@ const PAGES = [
       body: [
         paragraph('Kurala; kura, takım çekimi ve rastgele seçimler için ücretsiz bir çarktır. İsimleri veya seçenekleri ekleyin, çarkı çevirin ve kazananı belirleyin.'),
         paragraph('Her şey tarayıcınızda çalışır. Yazdıklarınız bir sunucuya gönderilmez.'),
+        ...guideSections('wheel', 'tr'),
+        ...faq(GUIDES.wheel.tr.faq, 'tr'),
       ],
     },
   },
@@ -168,9 +189,11 @@ const linksFor = (versions, locale) =>
     .map(([code, page]) => `<a href="${page.path}" hreflang="${code}" lang="${code}">${escape(page.link)}</a>`)
     .join(' · ');
 
+/** Text with **bold** parts. */
+const rich = (value) => escape(value).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const content = ({ value, items, href }) => {
-  if (items) return items.map((item) => `<li>${escape(item)}</li>`).join('');
-  return href ? `<a href="${escape(href)}">${escape(value)}</a>` : escape(value);
+  if (items) return items.map((item) => `<li>${rich(item)}</li>`).join('');
+  return href ? `<a href="${escape(href)}">${escape(value)}</a>` : rich(value);
 };
 const element = (piece) => `        <${piece.tag} style="${STYLES[piece.tag]}">${content(piece)}</${piece.tag}>`;
 

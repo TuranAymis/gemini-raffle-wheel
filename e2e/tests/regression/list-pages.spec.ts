@@ -36,7 +36,9 @@ test('@regression every list page is served with its own heading, address and th
       expect(html).toContain(`<html lang="${locale}"`);
       expect(html).toContain(`<link rel="canonical" href="https://kurala.fun${path}" />`);
       expect(html).toContain(`>${MESSAGES[`${id}.title`][locale]}</h1>`);
-      expect(html.match(/<li>/g)).toHaveLength(optionsOf(id, locale).length);
+      // The list is the ordered list right under its own heading; the page's text has lists of its own.
+      const list = html.split(`>${MESSAGES['list.options'][locale]}</h2>`)[1]!.split('</ol>')[0]!;
+      expect(list.match(/<li>/g)).toHaveLength(optionsOf(id, locale).length);
       expect(map).toContain(`<loc>https://kurala.fun${path}</loc>`);
     }
   }
