@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ELLIPSIS, fitLabel, labelPlacement } from './wheelLabel';
+import { ELLIPSIS, fitLabel, labelFontSize, labelInnerRadius, labelPlacement } from './wheelLabel';
 
 // A fake measure: every character is 10 units wide.
 const measure = (text: string) => text.length * 10;
@@ -68,5 +68,21 @@ describe('labelPlacement', () => {
     expect(flipped.align).toBe('left');
     expect(flipped.anchor).toBe(-100);
     expect(flipped.rotation).toBeCloseTo(2 * Math.PI, 10);
+  });
+});
+
+describe('labels on narrow slices', () => {
+  it('get smaller with more slices, but never below 12', () => {
+    expect([1, 20, 21, 30, 31, 250].map(labelFontSize)).toEqual([16, 16, 14, 14, 12, 12]);
+  });
+
+  it('stop where the slice is as wide as the letters, so they stay on their own slice', () => {
+    for (let slices = 2; slices <= 60; slices++) {
+      const angle = (2 * Math.PI) / slices;
+      const size = labelFontSize(slices);
+      const inner = labelInnerRadius(40, size, angle);
+      expect(inner).toBeGreaterThanOrEqual(40);
+      expect(inner * angle, `${slices} slices`).toBeGreaterThanOrEqual(size * 0.8 - 1e-9);
+    }
   });
 });

@@ -108,9 +108,9 @@ Dilim renkleri sırayla döner. Her dilimin etiket rengi, zemin üzerinde ≥ 4.
 ### 3.3 Dilim yazısı
 - Yazı tipi: Plus Jakarta Sans 600, büyük harf **kullanılmaz** (Stitch'teki `uppercase` dilim etiketleri okumayı zorlaştırır; isimler olduğu gibi yazılır).
 - Yönlendirme: dilimin orta açısına göre radyal, merkezden dışa doğru, okunabilir yönde (dilim yarısındaki yazı ters dönmez; gerekirse 180° çevrilir).
-- Boyut ölçeği: dilim sayısı ve çark çapına göre 16px → 12px arasında küçülür. 12px altına inilmez.
+- Boyut ölçeği: dilim sayısı ve çark çapına göre 16px → 12px arasında küçülür (20 dilime kadar 16, 30 dilime kadar 14, sonrası 12). 12px altına inilmez.
 - Sığmayan isimler: sonu `…` ile kısaltılır. Tam ad, dilimin üzerine gelince ya da odaklanınca sonuç ekranında ve listede görünür.
-- Metin yalnızca dilimin kendi rengi üzerinde çizilir; dilim sınırına taşan metin kesilir (taşma yok).
+- Metin yalnızca dilimin kendi rengi üzerinde çizilir; dilim sınırına taşan metin kesilir (taşma yok). Dar dilimde yazı, dilimin harf boyundan ince olduğu yere kadar uzanmaz.
 
 ### 3.4 Merkez, işaretçi ve dış halka
 
