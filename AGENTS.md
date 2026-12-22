@@ -26,7 +26,7 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 - `templates/` — hazır şablon verisi (`docs/sablonlar/hazir-sablonlar.json`)
 - `theme/` — tasarım token'ları; `ads/` — reklam ve onay mantığı
 - `e2e/` — `pages/` (page object), `tests/smoke/`, `tests/regression/`, `fixtures.ts`
-- `public/` — favicon, manifest, `og-image.png`, `sitemap.xml`, `ads.txt`
+- `public/` — favicon, manifest, `og-image.png`, `sitemap.xml`, `robots.txt`, `ads.txt`
 
 ## Konvansiyonlar
 - Sonuç, dönüş sonrası belirlenen dilime denk gelir; bu temel davranış korunur.
@@ -39,4 +39,4 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 
 ## Dokümantasyon
 - Canlı durum: `README.md` başındaki "Canlı Proje Özeti".
-- İş analizi: `docs/PRODUCT_ANALYSIS.md`; teknik şartnameler: `docs/specs/`; kararlar: `docs/DECISIONS.md`.
+- İş analizi: `docs/PRODUCT_ANALYSIS.md`; teknik şartnameler: `docs/specs/`; kararlar: `docs/DECISIONS.md`; arama motorları ve Cloudflare ayarı: `docs/SEO.md`.

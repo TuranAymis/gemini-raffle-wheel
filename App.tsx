@@ -34,6 +34,7 @@ import ConfirmDialog from './components/ConfirmDialog';
 import BottomNav from './components/BottomNav';
 import AdSlot from './components/AdSlot';
 import ConsentBanner from './components/ConsentBanner';
+import SiteLinks from './components/SiteLinks';
 import Toast from './components/Toast';
 import { applyUndo, type Undo } from './utils/undo';
 import { ADSENSE_ENABLED } from './ads/config';
@@ -613,6 +614,8 @@ const App: React.FC = () => {
           <p className="text-body-sm text-ink-secondary">{t('privacy.card')}</p>
           {historyError && <p className="mt-sm text-body-sm text-warning">{t('history.storageError')}</p>}
         </section>
+
+        <SiteLinks t={t} locale={locale} />
       </main>
 
       {ADSENSE_ENABLED && consent === null && <ConsentBanner t={t} onAnswer={answerConsent} />}
