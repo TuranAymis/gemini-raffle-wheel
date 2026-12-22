@@ -27,6 +27,16 @@ export function randomBelow(below: number, random: RandomSource = secureRandom):
   return value[0]! % below;
 }
 
+/** The same items in a random order, every order with the same chance. */
+export function shuffled<T>(items: readonly T[], random?: RandomSource): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = randomBelow(i + 1, random);
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
+}
+
 /** The names in a text with one name per line. Empty lines are skipped; names past MAX_ENTRIES are only counted. */
 export function parseEntries(text: string): { names: string[]; overflow: number } {
   const names = text.split(/\r\n|\r|\n/).map((line) => cleanName(line, MAX_LINE_LENGTH)).filter((name) => name !== '');

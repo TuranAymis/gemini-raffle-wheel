@@ -8,6 +8,12 @@ class AudioManager {
     }
   }
 
+  /** Call this from a click when the sound comes later: browsers allow sound only after the visitor did something. */
+  public prepare() {
+    this.init();
+    if (this.audioCtx?.state === 'suspended') void this.audioCtx.resume();
+  }
+
   public playTick() {
     this.init();
     if (!this.audioCtx) return;

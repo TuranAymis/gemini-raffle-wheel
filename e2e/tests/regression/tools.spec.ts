@@ -8,6 +8,9 @@ const PAGES = [
   ['/en/random-number/', '/tr/rastgele-sayi/', 'Random number', 'Rastgele Sayı'],
   ['/en/roll-dice/', '/tr/zar-at/', 'Roll dice', 'Zar At'],
   ['/en/yes-or-no-wheel/', '/tr/evet-hayir-carki/', 'Yes or no wheel', 'Evet Hayır Çarkı'],
+  ['/en/questions-for-couples/', '/tr/sevgiliye-sorulacak-sorular/', 'Questions for couples', 'Sevgiliye Sorulacak Sorular'],
+  ['/en/rock-paper-scissors/', '/tr/tas-kagit-makas/', 'Rock paper scissors', 'Taş Kağıt Makas'],
+  ['/en/countdown-timer/', '/tr/geri-sayim/', 'Countdown timer', 'Geri Sayım'],
 ] as const;
 
 test('@smoke @regression the coin counts its flips, and the count can be reset', async ({ page }) => {
@@ -107,6 +110,85 @@ test('@regression the wheel answers the question, and the question stays in the 
   expect(await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))).not.toContain('Zeppelin');
 });
 
+test('@smoke @regression every question of a topic comes once before any comes back', async ({ page }) => {
+  const tool = new ToolPage(page);
+  await tool.open('/en/questions-for-couples/');
+  await page.getByRole('radio', { name: 'Memories' }).check();
+  const drawn: string[] = [];
+  for (let n = 1; n <= 12; n++) {
+    await tool.button('Draw a question').click();
+    await expect(tool.result).toContainText(`${n} of 12`);
+    drawn.push((await tool.result.locator('p').first().textContent())!);
+  }
+  expect(new Set(drawn).size).toBe(12);
+  const listed = await page.getByRole('heading', { level: 3, name: 'Memories' }).locator('xpath=following-sibling::ol/li').allTextContents();
+  expect([...drawn].sort()).toEqual([...listed].sort());
+
+  await tool.button('Draw a question').click();
+  await expect(tool.result).toContainText('1 of 12');
+  expect(await tool.result.locator('p').first().textContent()).not.toBe(drawn[11]);
+});
+
+test('@smoke @regression rock paper scissors: the outcome follows the moves, and the score adds up', async ({ page }) => {
+  const tool = new ToolPage(page);
+  await tool.open('/en/rock-paper-scissors/');
+  const beats: Record<string, string> = { Rock: 'Scissors', Scissors: 'Paper', Paper: 'Rock' };
+  const score = { win: 0, lose: 0, draw: 0 };
+  for (const mine of ['Rock', 'Paper', 'Scissors', 'Rock', 'Paper', 'Scissors']) {
+    await tool.button(mine).click();
+    const [shown, other] = await tool.result.locator('svg + p').allTextContents();
+    expect(shown).toBe(mine);
+    const result = mine === other ? 'draw' : beats[mine] === other ? 'win' : 'lose';
+    score[result]++;
+    await expect(page.getByTestId('rps-outcome')).toHaveText({ win: 'You win', lose: 'The computer wins', draw: "It's a draw" }[result]);
+    await expect(page.getByTestId('rps-score')).toHaveText(`You: ${score.win} · Computer: ${score.lose} · Draws: ${score.draw}`);
+  }
+  await tool.button('Reset the score').click();
+  await expect(page.getByTestId('rps-score')).toHaveText('You: 0 · Computer: 0 · Draws: 0');
+});
+
+test('@smoke @regression the countdown pauses, goes on and says when the time is up', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-22T09:00:00Z') });
+  const tool = new ToolPage(page);
+  await tool.open('/en/countdown-timer/');
+  const title = await page.title();
+  const clock = page.getByTestId('countdown-clock');
+  await tool.button('3 min').click();
+  await expect(clock).toHaveText('3:00');
+  await tool.button('Start').click();
+  await expect(page.getByRole('spinbutton', { name: 'Minutes' })).toBeDisabled();
+
+  await page.clock.runFor(60_000);
+  await expect(clock).toHaveText('2:00');
+  await expect(page).toHaveTitle('2:00 · Countdown timer');
+
+  await tool.button('Pause').click();
+  await page.clock.runFor(30_000);
+  await expect(clock).toHaveText('2:00');
+  await tool.button('Continue').click();
+
+  // A page that slept in the background is right again as soon as it wakes up.
+  await page.clock.fastForward(119_000);
+  await expect(clock).toHaveText('0:01');
+  await expect(tool.result).toHaveText('');
+  await page.clock.runFor(1_200);
+  await expect(tool.result).toHaveText("Time's up!");
+  await expect(clock).toHaveText('0:00');
+  await expect(page).toHaveTitle(title);
+
+  await tool.button('Reset').click();
+  await expect(clock).toHaveText('3:00');
+});
+
+test('@regression a countdown of nothing does not start', async ({ page }) => {
+  const tool = new ToolPage(page);
+  await tool.open('/en/countdown-timer/');
+  await page.getByRole('spinbutton', { name: 'Minutes' }).fill('0');
+  await tool.button('Start').click();
+  await expect(page.getByRole('alert')).toContainText('Set a time first.');
+  await expect(tool.button('Start')).toBeVisible();
+});
+
 test('@regression every page leads to the others in the same language', async ({ page }) => {
   await page.goto('/tr/');
   for (const [, path, , heading] of PAGES) {
@@ -115,7 +197,7 @@ test('@regression every page leads to the others in the same language', async ({
     await expect(page.getByRole('heading', { level: 1, name: heading, exact: true })).toBeVisible();
   }
   await page.getByLabel('Dil', { exact: true }).selectOption('de');
-  await expect(page).toHaveURL(/\/en\/yes-or-no-wheel\/#lang=de$/);
+  await expect(page).toHaveURL(/\/en\/countdown-timer\/#lang=de$/);
   await page.getByRole('navigation', { name: 'Weitere' }).getByRole('link').first().click();
   await expect(page).toHaveURL(/\/en\/name-draw\/#lang=de$/);
 });
@@ -155,6 +237,13 @@ for (const theme of ['light', 'dark'] as const) {
       '/en/yes-or-no-wheel/': async () => {
         await page.getByLabel('Your question').fill('W'.repeat(120));
         await tool.spin();
+      },
+      '/en/questions-for-couples/': () => tool.button('Draw a question').click(),
+      '/en/rock-paper-scissors/': () => tool.button('Paper').click(),
+      '/en/countdown-timer/': async () => {
+        await page.getByRole('spinbutton', { name: 'Hours' }).fill('23');
+        await tool.button('Start').click();
+        await tool.button('Pause').click();
       },
     };
     for (const [path] of PAGES) {

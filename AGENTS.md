@@ -20,7 +20,7 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 - CI (`.github/workflows/ci.yml`): PR'da ve `main`'e push'ta `npm ci`, `tsc`, `test`, `build`; deploy adımı yok.
 
 ## Yapı (kök dizinde düz yapı, `src/` yok)
-- `index.tsx` — giriş; `App.tsx` — çark, `ToolPage.tsx` — kendi adresi olan araçların ortak sayfası (yalnız o adreslerde yüklenir); `tools/` — araçların kendisi (kura çekme, yazı tura, ne pişirsem, rastgele sayı, zar, evet hayır); `tools/ListTool.tsx` — hazır şablon sayfaları; `i18n/pages.json` — araçların ve şablon sayfalarının adresleri (uygulama da derleme de bunu okur); `components/` — çark, paneller, diyaloglar, `AdSlot`, `ConsentBanner`
+- `index.tsx` — giriş; `App.tsx` — çark, `ToolPage.tsx` — kendi adresi olan araçların ortak sayfası (yalnız o adreslerde yüklenir); `tools/` — araçların kendisi (kura çekme, yazı tura, ne pişirsem, rastgele sayı, zar, evet hayır, sevgiliye sorular, taş kağıt makas, geri sayım); `tools/ListTool.tsx` — hazır şablon sayfaları; `i18n/pages.json` — araçların ve şablon sayfalarının adresleri (uygulama da derleme de bunu okur); `components/` — çark, paneller, diyaloglar, `AdSlot`, `ConsentBanner`
 - `utils/` — seçenekler, CSV/Excel içe aktarma, paylaşım, geçmiş, kontrast, ses
 - `i18n/` — dil mesajları ve dil yolu; metin kaynağı `docs/tasarim/metin-sozlugu.md`
 - `templates/` — hazır şablon verisi (`docs/sablonlar/hazir-sablonlar.json`)

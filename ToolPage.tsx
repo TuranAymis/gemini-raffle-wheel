@@ -25,10 +25,13 @@ import { readConsent, writeConsent, type Consent } from './ads/consent';
 import { linkClass, type Notice, type ToolProps, type Translate } from './tools/shared';
 import CoinTool from './tools/CoinTool';
 import CookTool from './tools/CookTool';
+import CountdownTool from './tools/CountdownTool';
 import DiceTool from './tools/DiceTool';
 import DrawTool from './tools/DrawTool';
 import ListTool from './tools/ListTool';
+import LoveTool from './tools/LoveTool';
 import NumberTool from './tools/NumberTool';
+import RpsTool from './tools/RpsTool';
 import YesNoTool from './tools/YesNoTool';
 
 const TOOLS: Record<ToolId, React.FC<ToolProps>> = {
@@ -38,6 +41,9 @@ const TOOLS: Record<ToolId, React.FC<ToolProps>> = {
   number: NumberTool,
   dice: DiceTool,
   yesno: YesNoTool,
+  love: LoveTool,
+  rps: RpsTool,
+  countdown: CountdownTool,
 };
 
 /** The numbered texts of a page, or of `list` for the ready-made lists, e.g. `draw.how1`, `draw.how2`, as many as the dictionary has. */

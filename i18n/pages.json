@@ -5,7 +5,10 @@
     "cook": { "tr": "/tr/bugun-ne-pisirsem/", "en": "/en/what-to-cook/" },
     "number": { "tr": "/tr/rastgele-sayi/", "en": "/en/random-number/" },
     "dice": { "tr": "/tr/zar-at/", "en": "/en/roll-dice/" },
-    "yesno": { "tr": "/tr/evet-hayir-carki/", "en": "/en/yes-or-no-wheel/" }
+    "yesno": { "tr": "/tr/evet-hayir-carki/", "en": "/en/yes-or-no-wheel/" },
+    "love": { "tr": "/tr/sevgiliye-sorulacak-sorular/", "en": "/en/questions-for-couples/" },
+    "rps": { "tr": "/tr/tas-kagit-makas/", "en": "/en/rock-paper-scissors/" },
+    "countdown": { "tr": "/tr/geri-sayim/", "en": "/en/countdown-timer/" }
   },
   "lists": {
     "movies": { "tr": "/tr/film-onerisi/", "en": "/en/movie-picker/", "templates": ["film-gecesi"] },

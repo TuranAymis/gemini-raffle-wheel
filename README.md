@@ -75,6 +75,9 @@ Her biri kendi adresinde, Türkçe ve İngilizce:
 | Rastgele sayı | `/tr/rastgele-sayi/` | `/en/random-number/` |
 | Zar at | `/tr/zar-at/` | `/en/roll-dice/` |
 | Evet hayır çarkı | `/tr/evet-hayir-carki/` | `/en/yes-or-no-wheel/` |
+| Sevgiliye sorulacak sorular | `/tr/sevgiliye-sorulacak-sorular/` | `/en/questions-for-couples/` |
+| Taş kağıt makas | `/tr/tas-kagit-makas/` | `/en/rock-paper-scissors/` |
+| Geri sayım | `/tr/geri-sayim/` | `/en/countdown-timer/` |
 
 Aranan hazır şablonların da kendi sayfası var:
 
