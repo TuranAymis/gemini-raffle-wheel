@@ -20,7 +20,7 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 - CI (`.github/workflows/ci.yml`): PR'da ve `main`'e push'ta `npm ci`, `tsc`, `test`, `build`; deploy adımı yok.
 
 ## Yapı (kök dizinde düz yapı, `src/` yok)
-- `index.tsx` — giriş; `App.tsx` — çark, `ToolPage.tsx` — kendi adresi olan araçların ortak sayfası (yalnız o adreslerde yüklenir); `tools/` — araçların kendisi (kura çekme, yazı tura, ne pişirsem, rastgele sayı, zar, evet hayır, sevgiliye sorular, taş kağıt makas, geri sayım); `tools/ListTool.tsx` — hazır şablon sayfaları; `i18n/pages.json` — araçların ve şablon sayfalarının adresleri (uygulama da derleme de bunu okur); `components/` — çark, paneller, diyaloglar, `AdSlot`, `ConsentBanner`
+- `index.tsx` — giriş; `App.tsx` — çark, `ToolPage.tsx` — kendi adresi olan araçların ortak sayfası (yalnız o adreslerde yüklenir); `tools/` — araçların kendisi (kura çekme, yazı tura, ne pişirsem, rastgele sayı, zar, evet hayır, sevgiliye sorular, taş kağıt makas, geri sayım); `tools/ListTool.tsx` — hazır şablon sayfaları; `i18n/pages.json` — araçların ve şablon sayfalarının adresleri (uygulama da derleme de bunu okur); `i18n/info.ts` — gizlilik, hakkında ve iletişim metinleri ile iletişim adresi; `components/` — çark, paneller, diyaloglar, `AdSlot`, `ConsentBanner`
 - `utils/` — seçenekler, CSV/Excel içe aktarma, paylaşım, geçmiş, kontrast, ses
 - `i18n/` — dil mesajları ve dil yolu; metin kaynağı `docs/tasarim/metin-sozlugu.md`
 - `templates/` — hazır şablon verisi (`docs/sablonlar/hazir-sablonlar.json`)
@@ -31,6 +31,7 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 ## Konvansiyonlar
 - Sonuç, dönüş sonrası belirlenen dilime denk gelir; bu temel davranış korunur.
 - Paylaşılan çark içeriği analitiğe gönderilmez (korunan karar; `data-exclude-hash="true"` ve E2E testi).
+- Gizlilik metni (`i18n/info.ts`) kodun yaptığını anlatır. Yeni bir saklama anahtarı, dış bağlantı, ölçüm ya da reklam değişikliği aynı PR'da bu metne de (Türkçe ve İngilizce) ve tarihine yazılır.
 - Seçilen dil yalnız tarayıcıda saklanır, paylaşım bağlantısına eklenmez.
 - Erişilebilirlik: metin kontrastı 4.5:1, kontrol kenarlığı 3:1, 44px dokunma hedefi, `Esc` ile kapatma.
 - Tasarım kaynakları: `docs/tasarim/tasarim-sistemi.md`, `docs/tasarim/stitch-incelemesi.md`.

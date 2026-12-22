@@ -23,5 +23,10 @@
     "sketch": { "tr": "/tr/cizim-fikirleri/", "en": "/en/drawing-ideas/", "templates": ["cizim-hizli-nesneler"] },
     "rather": { "tr": "/tr/ya-bunu-ya-sunu/", "en": "/en/would-you-rather/", "templates": ["would-you-rather-kucuk-keyifler", "would-you-rather-imkansiz-secimler"] },
     "never": { "tr": "/tr/hic-yapmadim/", "en": "/en/never-have-i-ever/", "templates": ["never-have-i-ever-kucuk-maceralar"] }
+  },
+  "info": {
+    "privacy": { "tr": "/tr/gizlilik/", "en": "/en/privacy/" },
+    "about": { "tr": "/tr/hakkinda/", "en": "/en/about/" },
+    "contact": { "tr": "/tr/iletisim/", "en": "/en/contact/" }
   }
 }

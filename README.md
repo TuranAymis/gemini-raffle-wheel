@@ -96,6 +96,14 @@ Aranan hazır şablonların da kendi sayfası var:
 | Ya bunu ya şunu | `/tr/ya-bunu-ya-sunu/` | `/en/would-you-rather/` |
 | Hiç yapmadım | `/tr/hic-yapmadim/` | `/en/never-have-i-ever/` |
 
+Site hakkındaki sayfalar (`i18n/info.ts`), her sayfanın altından açılır:
+
+| Sayfa | Türkçe | İngilizce |
+| --- | --- | --- |
+| Gizlilik | `/tr/gizlilik/` | `/en/privacy/` |
+| Hakkında | `/tr/hakkinda/` | `/en/about/` |
+| İletişim | `/tr/iletisim/` | `/en/contact/` |
+
 Öteki dört dil İngilizce adreste açılır. Yazılan soru ve seçilen sayılar sayfada kalır, kaydedilmez ve gönderilmez.
 
 ## 🎨 Özellikler
@@ -109,8 +117,7 @@ Aranan hazır şablonların da kendi sayfası var:
 ## 📁 Proje Yapısı
 
 ```
-├── public/
-│   └── participants.json     # Katılımcı listesi
+├── public/                  # Simge, paylaşım görseli, robots.txt
 ├── components/
 │   └── Wheel.tsx            # Çark bileşeni
 ├── utils/

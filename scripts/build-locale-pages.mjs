@@ -1,4 +1,4 @@
-// Writes the pages that have an address of their own (the wheel and the tools, in Turkish and English) and the site map
+// Writes the pages that have an address of their own (the wheel, the tools, the ready-made lists and the texts about the site, in Turkish and English) and the site map
 // from the built index.html, after `vite build`. Each page gets its own language, title, description, canonical address, hreflang
 // links and starting text, so a crawler that does not run JavaScript still sees the right page. The app itself then
 // runs as before.
@@ -12,9 +12,9 @@ import { sitemap } from './sitemap.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
-/** The addresses of the tools and the ready-made lists, the same file the app reads. */
-const { tools, lists } = JSON.parse(read('i18n/pages.json'));
-const ADDRESSES = { ...tools, ...lists };
+/** The addresses of the pages, the same file the app reads. */
+const { tools, lists, info } = JSON.parse(read('i18n/pages.json'));
+const ADDRESSES = { ...tools, ...lists, ...info };
 
 /** One of the app's own files of texts. It has to import only types: those are taken out, and what is left runs alone. */
 async function load(path) {
@@ -23,6 +23,7 @@ async function load(path) {
 }
 const { TEMPLATES } = await load('templates/data.ts');
 const { QUESTIONS, QUESTION_KINDS } = await load('tools/questions.ts');
+const { INFO, CONTACT_EMAIL } = await load('i18n/info.ts');
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const SITE = 'https://kurala.fun';
@@ -67,8 +68,22 @@ function pageLists(id, locale) {
   ];
 }
 
+/** The privacy, about and contact texts, piece by piece. */
+const INFO_ELEMENTS = {
+  heading: (block) => ({ tag: 'h2', value: block.text }),
+  text: (block) => paragraph(block.text),
+  list: ({ items }) => ({ tag: 'ul', items }),
+  link: (block) => ({ tag: 'p', value: block.text, href: block.href }),
+  page: ({ page }, locale) => ({ tag: 'p', value: text(`${page}.title`, locale), href: info[page][locale] }),
+  email: () => ({ tag: 'p', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }),
+};
+
 /** A page's own text, the same as on the screen. */
 function pageBody(id, locale) {
+  if (id in info) {
+    const { intro, blocks } = INFO[id][locale];
+    return [paragraph(intro), ...blocks.map((block) => INFO_ELEMENTS[block.kind](block, locale))];
+  }
   const steps = numbered(`${id}.how`);
   return [
     paragraph(text(`${id}.intro`, locale)),
@@ -139,6 +154,7 @@ const escape = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
 const STYLES = {
   p: 'margin: 0 0 0.75rem',
   ol: 'list-style: decimal; margin: 0 0 0.75rem; padding-left: 2.5rem',
+  ul: 'list-style: disc; margin: 0 0 0.75rem; padding-left: 1.5rem',
   h2: 'font-size: 1.375rem; font-weight: 600; margin: 1.5rem 0 0.5rem',
   h3: 'font-weight: 600; margin: 0.75rem 0 0.25rem',
 };
@@ -152,8 +168,11 @@ const linksFor = (versions, locale) =>
     .map(([code, page]) => `<a href="${page.path}" hreflang="${code}" lang="${code}">${escape(page.link)}</a>`)
     .join(' · ');
 
-const element = ({ tag, value, items }) =>
-  `        <${tag} style="${STYLES[tag]}">${items ? items.map((item) => `<li>${escape(item)}</li>`).join('') : escape(value)}</${tag}>`;
+const content = ({ value, items, href }) => {
+  if (items) return items.map((item) => `<li>${escape(item)}</li>`).join('');
+  return href ? `<a href="${escape(href)}">${escape(value)}</a>` : escape(value);
+};
+const element = (piece) => `        <${piece.tag} style="${STYLES[piece.tag]}">${content(piece)}</${piece.tag}>`;
 
 /** The HTML of one page. The address in `canonical`, `hreflang` and `og:url` is always the page's own. */
 function render(versions, locale) {

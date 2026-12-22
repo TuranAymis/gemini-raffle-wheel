@@ -625,7 +625,7 @@ const App: React.FC = () => {
           {historyError && <p className="mt-sm text-body-sm text-warning">{t('history.storageError')}</p>}
         </section>
 
-        <SiteLinks />
+        <SiteLinks t={t} locale={locale} />
       </main>
 
       {ADSENSE_ENABLED && consent === null && <ConsentBanner t={t} onAnswer={answerConsent} />}
