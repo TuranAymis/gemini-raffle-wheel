@@ -4,7 +4,7 @@ import { MAX_COUNT, MAX_NUMBER, pickNumbers } from '../utils/numbers';
 import { NumberField, cardClass, primaryButtonClass, quietButtonClass, type ToolProps } from './shared';
 
 /** Random whole numbers from a range the visitor chooses. */
-const NumberTool: React.FC<ToolProps> = ({ t, locale, notify, ad }: ToolProps) => {
+const NumberTool: React.FC<ToolProps> = ({ t, locale, notify, aside }: ToolProps) => {
   const [min, setMin] = useState(1);
   const [max, setMax] = useState(100);
   const [count, setCount] = useState(1);
@@ -80,7 +80,7 @@ const NumberTool: React.FC<ToolProps> = ({ t, locale, notify, ad }: ToolProps) =
         <button type="submit" className={primaryButtonClass}>{t('number.pick')}</button>
         {picked && <button type="button" onClick={() => void copy()} className={quietButtonClass}>{t('number.copy')}</button>}
       </form>
-      <div className="md:col-span-5 mt-lg md:mt-0">{ad}</div>
+      <div className="md:col-span-5 mt-xl md:mt-0">{aside}</div>
     </>
   );
 };

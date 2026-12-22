@@ -9,7 +9,7 @@ const QUICK_MINUTES = [1, 3, 5, 10, 15, 30] as const;
 type Timer = { state: 'set' } | { state: 'running'; endsAt: number } | { state: 'paused'; left: number } | { state: 'done' };
 
 /** A countdown that says when the time is up. */
-const CountdownTool: React.FC<ToolProps> = ({ t, notify, ad }: ToolProps) => {
+const CountdownTool: React.FC<ToolProps> = ({ t, notify, aside }: ToolProps) => {
   const [duration, setDuration] = useState<Duration>({ hours: 0, minutes: 5, seconds: 0 });
   const [timer, setTimer] = useState<Timer>({ state: 'set' });
   const [now, setNow] = useState(() => Date.now());
@@ -125,7 +125,7 @@ const CountdownTool: React.FC<ToolProps> = ({ t, notify, ad }: ToolProps) => {
           </div>
         </fieldset>
       </div>
-      <div className="md:col-span-5 mt-lg md:mt-0">{ad}</div>
+      <div className="md:col-span-5 mt-xl md:mt-0">{aside}</div>
     </>
   );
 };

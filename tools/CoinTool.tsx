@@ -11,7 +11,7 @@ const faceClass =
   'absolute inset-0 flex items-center justify-center rounded-full border-[10px] border-double border-amber-700 bg-amber-300 px-md text-center font-display text-headline-md font-extrabold text-amber-950 [backface-visibility:hidden]';
 
 /** A coin: every flip is a new, even choice between two sides. */
-const CoinTool: React.FC<ToolProps> = ({ t, locale, ad }: ToolProps) => {
+const CoinTool: React.FC<ToolProps> = ({ t, locale, aside }: ToolProps) => {
   const [side, setSide] = useState<Side | null>(null);
   const [flipping, setFlipping] = useState(false);
   const [turn, setTurn] = useState(0);
@@ -66,7 +66,7 @@ const CoinTool: React.FC<ToolProps> = ({ t, locale, ad }: ToolProps) => {
           )}
         </div>
       </div>
-      <div className="md:col-span-5 mt-lg md:mt-0">{ad}</div>
+      <div className="md:col-span-5 mt-xl md:mt-0">{aside}</div>
     </>
   );
 };

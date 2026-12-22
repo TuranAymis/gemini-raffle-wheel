@@ -8,11 +8,11 @@ export const ADSENSE_ENABLED = /^ca-pub-\d+$/.test(ADSENSE_CLIENT);
 
 /** The ad unit id for each slot. Without one, the slot goes straight to the house ads. */
 export const ADSENSE_SLOTS: Record<AdPlacement, string> = {
-  sidebar: import.meta.env.VITE_ADSENSE_SLOT_SIDEBAR ?? '',
+  content: import.meta.env.VITE_ADSENSE_SLOT_CONTENT ?? '',
   footer: import.meta.env.VITE_ADSENSE_SLOT_FOOTER ?? '',
 };
 
-export type AdPlacement = 'sidebar' | 'footer';
+export type AdPlacement = 'content' | 'footer';
 
 export interface HouseAd {
   id: 'devtoolbox' | 'vento';

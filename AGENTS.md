@@ -24,6 +24,7 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 - `utils/` — seçenekler, CSV/Excel içe aktarma, paylaşım, geçmiş, kontrast, ses
 - `i18n/` — dil mesajları ve dil yolu; metin kaynağı `docs/tasarim/metin-sozlugu.md`
 - `templates/` — hazır şablon verisi (`docs/sablonlar/hazir-sablonlar.json`)
+- `guides/` — her sayfanın kendi anlatımı, örnekleri ve soruları (Türkçe ve İngilizce, sayfa başına bir dosya; her sayfa yalnız kendininkini yükler)
 - `theme/` — tasarım token'ları; `ads/` — reklam ve onay mantığı
 - `e2e/` — `pages/` (page object), `tests/smoke/`, `tests/regression/`, `fixtures.ts`
 - `public/` — favicon, manifest, `og-image.png`, `robots.txt`, `ads.txt`
@@ -32,6 +33,7 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 - Sonuç, dönüş sonrası belirlenen dilime denk gelir; bu temel davranış korunur.
 - Paylaşılan çark içeriği analitiğe gönderilmez (korunan karar; `data-exclude-hash="true"` ve E2E testi).
 - Gizlilik metni (`i18n/info.ts`) kodun yaptığını anlatır. Yeni bir saklama anahtarı, dış bağlantı, ölçüm ya da reklam değişikliği aynı PR'da bu metne de (Türkçe ve İngilizce) ve tarihine yazılır.
+- Reklam, çarktan, oyun alanlarından ve her düğmeden en az 150 piksel uzakta durur (`ads/distance.ts`; E2E testi telefon, tablet ve bilgisayarda ölçer).
 - Seçilen dil yalnız tarayıcıda saklanır, paylaşım bağlantısına eklenmez.
 - Erişilebilirlik: metin kontrastı 4.5:1, kontrol kenarlığı 3:1, 44px dokunma hedefi, `Esc` ile kapatma.
 - Tasarım kaynakları: `docs/tasarim/tasarim-sistemi.md`, `docs/tasarim/stitch-incelemesi.md`.

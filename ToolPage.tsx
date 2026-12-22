@@ -18,6 +18,9 @@ import { applyTheme, initialTheme, saveTheme, type Theme } from './theme/tokens'
 import TopBar, { navClass } from './components/TopBar';
 import InfoArticle from './components/InfoArticle';
 import AdSlot from './components/AdSlot';
+import { AD_GAP } from './ads/distance';
+import { Faq, GuideSection, GuideSections } from './components/PageGuide';
+import { guideIn, type Guide } from './guides';
 import ConsentBanner from './components/ConsentBanner';
 import SiteLinks from './components/SiteLinks';
 import Toast from './components/Toast';
@@ -48,7 +51,10 @@ const TOOLS: Record<ToolId, React.FC<ToolProps>> = {
   countdown: CountdownTool,
 };
 
-/** The numbered texts of a page, or of `list` for the ready-made lists, e.g. `draw.how1`, `draw.how2`, as many as the dictionary has. */
+/** The tools with nothing of their own in the second column of a wide screen: the page's text stands there. */
+const ONE_COLUMN: ReadonlySet<PageId> = new Set<ToolId>(['coin', 'number', 'dice', 'love', 'rps', 'countdown']);
+
+/** The numbered texts of a page, or of `list` for the ready-made lists, as many as the dictionary has. */
 function numbered(page: PageId | 'list', part: 'how' | 'q'): number[] {
   const found: number[] = [];
   while (`${page}.${part}${found.length + 1}` in MESSAGES) found.push(found.length + 1);
@@ -56,7 +62,7 @@ function numbered(page: PageId | 'list', part: 'how' | 'q'): number[] {
 }
 
 /** A tool, a ready-made list or a text about the site, with an address of its own: the page around it is the same for all of them. */
-const ToolPage: React.FC<{ page: PageId }> = ({ page }: { page: PageId }) => {
+const ToolPage: React.FC<{ page: PageId; guide: Guide | null }> = ({ page, guide }: { page: PageId; guide: Guide | null }) => {
   const [locale, setLocale] = useState<Locale>(() => startingPageLocale(window.location.pathname, window.location.hash));
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -86,9 +92,22 @@ const ToolPage: React.FC<{ page: PageId }> = ({ page }: { page: PageId }) => {
     saveTheme(theme);
   }, [theme]);
 
-  // The ready-made lists share their questions.
-  const faq = isListPage(page) ? 'list' : page;
+  const text = isInfoPage(page) ? null : guideIn(guide, locale);
+  // In the languages without a text of its own a ready-made list shows the questions all lists share.
+  const shared = isListPage(page) ? (text ? null : 'list') : page;
+  const questions = [
+    ...(shared ? numbered(shared, 'q').map((n) => ({ q: t(`${shared}.q${n}` as MessageKey), a: t(`${shared}.a${n}` as MessageKey) })) : []),
+    ...(text?.faq ?? []),
+  ];
+  const faq = (className: string) => <Faq title={t('draw.faqTitle')} items={questions} className={className} />;
+
+  const oneColumn = ONE_COLUMN.has(page);
   const steps = numbered(page, 'how');
+  const sections = text
+    ? text.sections.slice(oneColumn ? 1 : 0)
+    : steps.length > 0
+      ? [{ title: t('draw.howTitle'), body: [{ steps: steps.map((n) => own(`how${n}`)) }] }]
+      : [];
 
   const toolProps: ToolProps = {
     t,
@@ -96,7 +115,7 @@ const ToolPage: React.FC<{ page: PageId }> = ({ page }: { page: PageId }) => {
     theme,
     notify: setNotice,
     address: `${window.location.host}${pagePath(page, locale === 'tr' ? 'tr' : 'en')}`,
-    ad: <AdSlot key={`side-${consent}`} placement="sidebar" t={t} consent={consent} />,
+    aside: text ? <GuideSection section={text.sections[0]!} /> : faq(''),
   };
 
   return (
@@ -125,37 +144,25 @@ const ToolPage: React.FC<{ page: PageId }> = ({ page }: { page: PageId }) => {
           <>
             {isListPage(page) ? <ListTool page={page} {...toolProps} /> : React.createElement(TOOLS[page], toolProps)}
 
-            {steps.length > 0 && (
-              <section aria-labelledby="tool-how" className="md:col-span-5 mt-xl md:mt-lg">
-                <h2 id="tool-how" className="font-display text-headline-md mb-sm">{t('draw.howTitle')}</h2>
-                <ol className="list-decimal space-y-sm pl-lg text-body-md text-ink-secondary">
-                  {steps.map((n) => <li key={n}>{own(`how${n}`)}</li>)}
-                </ol>
-              </section>
+            {sections.length > 0 && <GuideSections sections={sections} />}
+            {text && (
+              <div className="md:col-span-12 mt-xl md:mt-lg">
+                <AdSlot key={`content-${consent}`} placement="content" t={t} consent={consent} />
+              </div>
             )}
 
-            <section aria-labelledby="tool-faq" className={`mt-xl md:mt-lg ${steps.length > 0 ? 'md:col-span-7' : 'md:col-span-12'}`}>
-              <h2 id="tool-faq" className="font-display text-headline-md mb-sm">{t('draw.faqTitle')}</h2>
-              <div className="max-w-3xl space-y-md">
-                {numbered(faq, 'q').map((n) => (
-                  <div key={n}>
-                    <h3 className="font-semibold text-body-md">{t(`${faq}.q${n}` as MessageKey)}</h3>
-                    <p className="text-body-md text-ink-secondary">{t(`${faq}.a${n}` as MessageKey)}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <div className="md:col-span-12 mt-xl md:mt-lg">
+            {(text || !oneColumn) && faq('md:col-span-12 mt-xl md:mt-lg')}
+            <div className={`md:col-span-12 ${text ? 'mt-xl md:mt-lg' : AD_GAP}`}>
               <AdSlot key={`foot-${consent}`} placement="footer" t={t} consent={consent} />
             </div>
 
-            <ToolLinks t={t} locale={locale} />
-
+            {/* Text again between the ad and the links below. */}
             <section aria-labelledby="privacy-heading" className="md:col-span-12 mt-xl md:mt-lg rounded-card bg-surface-muted p-lg">
               <h2 id="privacy-heading" className="font-display text-headline-sm mb-xs">{t('privacy.badge')}</h2>
               <p className="text-body-sm text-ink-secondary">{t('privacy.card')}</p>
             </section>
+
+            <ToolLinks t={t} locale={locale} />
           </>
         )}
 

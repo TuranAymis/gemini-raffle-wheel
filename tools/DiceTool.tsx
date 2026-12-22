@@ -25,7 +25,7 @@ const Die: React.FC<{ value: number }> = ({ value }) => (
 );
 
 /** One to six dice, thrown together. */
-const DiceTool: React.FC<ToolProps> = ({ t, locale, ad }: ToolProps) => {
+const DiceTool: React.FC<ToolProps> = ({ t, locale, aside }: ToolProps) => {
   const [count, setCount] = useState(2);
   const [roll, setRoll] = useState<{ values: number[]; id: number } | null>(null);
 
@@ -77,7 +77,7 @@ const DiceTool: React.FC<ToolProps> = ({ t, locale, ad }: ToolProps) => {
           {t('dice.roll')}
         </button>
       </div>
-      <div className="md:col-span-5 mt-lg md:mt-0">{ad}</div>
+      <div className="md:col-span-5 mt-xl md:mt-0">{aside}</div>
     </>
   );
 };

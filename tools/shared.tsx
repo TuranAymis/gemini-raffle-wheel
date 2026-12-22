@@ -13,13 +13,13 @@ export interface Notice {
   restore?: () => void;
 }
 
-/** What the page gives every tool: its texts, the page's message line and the advertisement that goes beside the result. */
+/** What the page gives every tool: its texts, the page's message line and the text that stands beside a tool with one column. */
 export interface ToolProps {
   t: Translate;
   locale: Locale;
   theme: Theme;
   notify: (notice: Notice | null) => void;
-  ad: React.ReactNode;
+  aside: React.ReactNode;
   /** The address of this page, without the protocol, as a result card shows it. */
   address: string;
 }

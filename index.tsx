@@ -2,7 +2,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import { pageAt } from './i18n';
+import { isInfoPage, pageAt } from './i18n';
+import { loadGuide } from './guides';
 import { applyTheme, initialTheme } from './theme/tokens';
 import './styles.css';
 import '@fontsource/inter/400.css';
@@ -26,5 +27,9 @@ const show = (content: React.ReactNode) =>
 
 // The tools have their own addresses and are loaded only there.
 const page = pageAt(window.location.pathname);
-if (page) void import('./ToolPage').then(({ default: ToolPage }) => show(<ToolPage page={page} />));
+if (page) {
+  void Promise.all([import('./ToolPage'), isInfoPage(page) ? null : loadGuide(page)]).then(([{ default: ToolPage }, guide]) =>
+    show(<ToolPage page={page} guide={guide} />),
+  );
+}
 else show(<App />);

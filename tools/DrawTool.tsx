@@ -9,7 +9,7 @@ import DrawResultCard from '../components/DrawResultCard';
 import { NumberField, cardClass, fieldClass, labelClass, primaryButtonClass, quietButtonClass, type ToolProps } from './shared';
 
 /** The name draw: a list of names in, winners and reserves out. Everything happens and stays in this browser. */
-const DrawTool: React.FC<ToolProps> = ({ t, locale, notify, ad, address }: ToolProps) => {
+const DrawTool: React.FC<ToolProps> = ({ t, locale, notify, address }: ToolProps) => {
   const [draw, setDraw] = useState<DrawState>(loadDraw);
   const change = (part: Partial<DrawState>) => setDraw((current) => ({ ...current, ...part }));
   const [savedWheels] = useState(loadSavedWheels);
@@ -207,7 +207,6 @@ const DrawTool: React.FC<ToolProps> = ({ t, locale, notify, ad, address }: ToolP
           address={address}
           onNotice={showNotice}
         />
-        {ad}
       </div>
     </>
   );
