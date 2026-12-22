@@ -25,6 +25,16 @@ export function fitLabel(label: string, maxWidth: number, measure: (text: string
   return measure(ELLIPSIS) <= maxWidth ? ELLIPSIS : '';
 }
 
+/** The label size for a number of slices, in canvas pixels: from 16 down to 12, never smaller. */
+export const labelFontSize = (slices: number): number => (slices > 30 ? 12 : slices > 20 ? 14 : 16);
+
+/**
+ * How near the center a label may reach: to the hub, or, on narrow slices, to where the slice is just as wide as the
+ * letters are high. Closer in, the text would run over the neighbors.
+ */
+export const labelInnerRadius = (hubRadius: number, fontSize: number, sliceAngle: number): number =>
+  Math.max(hubRadius, (fontSize * 0.8) / sliceAngle);
+
 export interface LabelPlacement {
   /** Canvas rotation, in radians, applied before the text is drawn. */
   rotation: number;

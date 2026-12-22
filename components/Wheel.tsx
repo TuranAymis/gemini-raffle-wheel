@@ -13,7 +13,7 @@ import {
 } from '../utils/motion';
 import { audioManager } from '../utils/audio';
 import { WHEEL_CHROME, WHEEL_PALETTE, labelColorFor, type WheelTheme } from './wheelPalette';
-import { fitLabel, labelPlacement } from './wheelLabel';
+import { fitLabel, labelFontSize, labelInnerRadius, labelPlacement } from './wheelLabel';
 import BoxIcon from './BoxIcon';
 
 interface WheelProps {
@@ -93,7 +93,7 @@ const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinnin
       ctx.fillStyle = labelColor;
 
       // Responsive font size, never below 12px
-      const fontSize = segments.length > 20 ? 12 : 16;
+      const fontSize = labelFontSize(segments.length);
       ctx.font = `bold ${fontSize}px sans-serif`;
       // The shadow only helps white text; on dark text it would blur the letters
       ctx.shadowBlur = labelColor === '#FFFFFF' ? 6 : 0;
@@ -107,7 +107,7 @@ const Wheel = forwardRef<WheelHandle, WheelProps>(({ segments, onResult, spinnin
 
       // Long names end with "…" once they would reach the hub. The hub button covers 16% of the wheel's width.
       const hubRadius = 0.08 * width;
-      const label = fitLabel(segment.label, Math.max(0, outer - hubRadius), (text) => ctx.measureText(text).width);
+      const label = fitLabel(segment.label, Math.max(0, outer - labelInnerRadius(hubRadius, fontSize, sliceAngle)), (text) => ctx.measureText(text).width);
       // A label is left out when its slice is too narrow to hold the text (many slices): the full names stay in the list.
       const arcWidth = sliceAngle * outer;
       if (label && arcWidth >= fontSize * 1.4) ctx.fillText(label, placement.anchor, fontSize / 3);
