@@ -20,7 +20,7 @@ import { shareOrCopy } from './utils/nativeShare';
 import { loadSavedWheels, removeWheel, saveWheel, storeSavedWheels, type SavedWheel } from './utils/savedWheels';
 import { addToHistory, loadHistory, saveHistory, type HistoryEntry } from './utils/history';
 import { WHEEL_PALETTE, assignSliceColors } from './components/wheelPalette';
-import { applyLocale, drawHref, formatNumber, isLocale, saveLocale, startingLocale, translate, type Locale } from './i18n';
+import { applyLocale, formatNumber, isLocale, pageHref, saveLocale, startingLocale, translate, type Locale } from './i18n';
 import { MESSAGES, type MessageKey } from './i18n/messages';
 import { applyTheme, initialTheme, saveTheme, type Theme } from './theme/tokens';
 import { CONFETTI_MS, prefersReducedMotion } from './utils/motion';
@@ -35,6 +35,7 @@ import BottomNav from './components/BottomNav';
 import AdSlot from './components/AdSlot';
 import ConsentBanner from './components/ConsentBanner';
 import SiteLinks from './components/SiteLinks';
+import ToolLinks from './components/ToolLinks';
 import Toast from './components/Toast';
 import { applyUndo, type Undo } from './utils/undo';
 import { ADSENSE_ENABLED } from './ads/config';
@@ -492,7 +493,7 @@ const App: React.FC = () => {
         onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
       >
         <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })} aria-current="page" className={navClass}>{t('nav.wheel')}</button>
-        <a href={drawHref(locale)} className={navClass}>{t('draw.nav')}</a>
+        <a href={pageHref('draw', locale)} className={navClass}>{t('draw.nav')}</a>
         <button type="button" onClick={() => setTemplatesOpen(true)} className={navClass}>{t('templates.title')}</button>
         <button type="button" onClick={() => setHistoryOpen(true)} className={navClass}>{t('history.title')}</button>
       </TopBar>
@@ -569,7 +570,7 @@ const App: React.FC = () => {
             </>
           )}
           <a
-            href={drawHref(locale)}
+            href={pageHref('draw', locale)}
             className="mt-sm inline-flex min-h-[44px] items-center rounded-control px-sm text-center text-label-md text-primary-hover underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             {t('draw.fromWheel')} →
@@ -615,6 +616,8 @@ const App: React.FC = () => {
         <div className="md:col-span-12 mt-xl">
           <AdSlot key={`foot-${consent}`} placement="footer" t={t} consent={consent} />
         </div>
+
+        <ToolLinks t={t} locale={locale} />
 
         <section aria-labelledby="privacy-heading" className="md:col-span-12 mt-xl rounded-card bg-surface-muted p-lg">
           <h2 id="privacy-heading" className="font-display text-headline-sm mb-xs">{t('privacy.badge')}</h2>

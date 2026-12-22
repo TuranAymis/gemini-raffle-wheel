@@ -31,7 +31,7 @@ export class SharePage {
    */
   async useInstalledApp(sheet: 'shares' | 'closed' = 'shares') {
     await this.page.addInitScript((mode) => {
-      const shared: { title?: string; url?: string }[] = [];
+      const shared: { title?: string; url?: string; files?: File[] }[] = [];
       Object.assign(window, { sharedLinks: shared });
       const original = window.matchMedia.bind(window);
       window.matchMedia = (query: string) =>
@@ -40,16 +40,29 @@ export class SharePage {
           : original(query);
       Object.defineProperty(navigator, 'share', {
         configurable: true,
-        value: async (data: { title?: string; url?: string }) => {
+        value: async (data: { title?: string; url?: string; files?: File[] }) => {
           if (mode === 'closed') throw new DOMException('closed', 'AbortError');
           shared.push(data);
         },
       });
+      Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
     }, sheet);
   }
 
   sharedLinks(): Promise<{ title?: string; url?: string }[]> {
     return this.page.evaluate(() => (window as unknown as { sharedLinks: { title?: string; url?: string }[] }).sharedLinks);
+  }
+
+  /** The files given to the share sheet, with the letters a PNG file starts with. */
+  sharedFiles(): Promise<{ title?: string; type: string; signature: string }[]> {
+    return this.page.evaluate(() => {
+      const shared = (window as unknown as { sharedLinks: { title?: string; files: File[] }[] }).sharedLinks;
+      return Promise.all(
+        shared.flatMap(({ title, files }) =>
+          files.map(async (file) => ({ title, type: file.type, signature: (await file.text()).slice(1, 4) })),
+        ),
+      );
+    });
   }
 
   copiedLinks(): Promise<string[]> {

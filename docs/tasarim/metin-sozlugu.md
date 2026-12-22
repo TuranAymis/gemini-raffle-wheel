@@ -273,3 +273,73 @@ Dil adları her dilde kendi dilinde yazılır (İngilizce kullanıcı da "Deutsc
 | draw.a4 | Repeated names are removed unless you turn that off. Capital letters make no difference. For two people with the same name, add something that tells them apart. | Siz kapatmadıkça tekrar eden adlar silinir. Büyük ya da küçük harf fark etmez. Aynı adı taşıyan iki kişi varsa onları ayıracak bir bilgi ekleyin. | Doppelte Namen werden entfernt, solange du das nicht ausschaltest. Groß- und Kleinschreibung spielt keine Rolle. Bei zwei Personen mit gleichem Namen ergänze etwas zur Unterscheidung. | Los nombres repetidos se quitan salvo que lo desactives. Las mayúsculas no importan. Si dos personas se llaman igual, añade algo que las distinga. | オフにしない限り、重複する名前は除かれます。大文字と小文字は区別しません。同姓同名の人がいる場合は、区別できる情報を加えてください。 | 除非您关闭此选项，否则重复名字会被去除，不区分大小写。如果两人同名，请添加可以区分的信息。 |
 | draw.toWheel | For a quick choice between a few options, spin the wheel | Birkaç seçenek arasında hızlı karar için çarkı çevirin | Für eine schnelle Wahl zwischen wenigen Optionen dreh das Rad | Para elegir rápido entre pocas opciones, gira la ruleta | 少ない選択肢からすぐ決めたいときはルーレットへ | 想在几个选项中快速决定，请使用转盘 |
 | draw.fromWheel | Drawing winners from a long list? Use the name draw | Uzun bir listeden kazanan mı seçeceksiniz? Kura çekin | Gewinner aus einer langen Liste? Zur Auslosung | ¿Ganadores de una lista larga? Haz un sorteo | 長いリストから当選者を選ぶなら抽選へ | 要从长名单中选出中签者？请使用抽签 |
+
+## Araç sayfaları
+
+| key | en | tr | de | es | ja | zh-CN |
+| --- | --- | --- | --- | --- | --- | --- |
+| tools.title | More tools | Diğer araçlar | Weitere Werkzeuge | Más herramientas | その他のツール | 更多工具 |
+| tools.toWheel | Make your own wheel | Kendi çarkınızı yapın | Erstelle dein eigenes Rad | Crea tu propia ruleta | 自分のルーレットを作る | 制作自己的转盘 |
+| coin.title | Flip a coin | Yazı Tura | Münze werfen | Cara o cruz | コイントス | 抛硬币 |
+| coin.intro | Flip a coin and get heads or tails. Both sides have the same chance. | Parayı atın, yazı mı tura mı görün. İki yüzün şansı eşittir. | Wirf eine Münze: Kopf oder Zahl. Beide Seiten haben dieselbe Chance. | Lanza una moneda: cara o cruz. Las dos caras tienen la misma probabilidad. | コインを投げて、表か裏かを決めます。どちらの面も確率は同じです。 | 抛一枚硬币，看是正面还是反面。两面机会均等。 |
+| coin.heads | Heads | Tura | Kopf | Cara | 表 | 正面 |
+| coin.tails | Tails | Yazı | Zahl | Cruz | 裏 | 反面 |
+| coin.flip | Flip the coin | Parayı at | Münze werfen | Lanzar la moneda | コインを投げる | 抛硬币 |
+| coin.score | Heads: {h} · Tails: {n} | Tura: {h} · Yazı: {n} | Kopf: {h} · Zahl: {n} | Cara: {h} · Cruz: {n} | 表：{h} · 裏：{n} | 正面：{h} · 反面：{n} |
+| coin.reset | Reset the count | Sayacı sıfırla | Zähler zurücksetzen | Reiniciar la cuenta | 回数をリセット | 清零 |
+| coin.q1 | Is it really fifty-fifty? | Gerçekten yarı yarıya mı? | Ist es wirklich fünfzig zu fünfzig? | ¿Es realmente cincuenta y cincuenta? | 本当に五分五分ですか？ | 真的是一半一半吗？ |
+| coin.a1 | Yes. Every flip uses your browser's secure random numbers, and earlier flips do not change the next one. | Evet. Her atış, tarayıcınızın güvenli rastgele sayılarını kullanır ve önceki atışlar sonrakini değiştirmez. | Ja. Jeder Wurf nutzt die sicheren Zufallszahlen deines Browsers, und frühere Würfe ändern den nächsten nicht. | Sí. Cada lanzamiento usa los números aleatorios seguros de tu navegador, y los anteriores no cambian el siguiente. | はい。毎回ブラウザの安全な乱数を使い、前の結果が次に影響することはありません。 | 是的。每次都使用您浏览器的安全随机数，之前的结果不会影响下一次。 |
+| coin.q2 | Which side is heads? | Yazı ve tura hangi yüzdür? | Welche Seite ist Kopf? | ¿Qué lado es la cara? | 表はどちらの面ですか？ | 哪一面是正面？ |
+| coin.a2 | Heads is usually the side with a portrait. Tails is the other side. | Tura, portrenin olduğu yüzdür. Yazı, paranın değerinin yazdığı yüzdür. | Kopf ist meist die Seite mit dem Porträt. Zahl ist die Seite mit dem Wert. | La cara suele ser el lado con el retrato. La cruz es el otro lado. | このページでは「表」と「裏」と書かれた面で表します。始める前に、どちらを選ぶか決めてください。 | 本页硬币的两面写着“正面”和“反面”。抛之前先选好一面。 |
+| cook.title | What should I cook today? | Bugün Ne Pişirsem? | Was koche ich heute? | ¿Qué cocino hoy? | 今日は何を作る？ | 今天做什么菜？ |
+| cook.intro | Spin the wheel for a dinner idea. You can choose a kind of dish first. | Akşama yemek fikri için çarkı çevirin. İsterseniz önce yemek türünü seçin. | Dreh das Rad für eine Essensidee. Du kannst vorher eine Art von Gericht wählen. | Gira la ruleta y obtén una idea para la cena. Puedes elegir antes un tipo de plato. | ルーレットを回して夕食のアイデアを決めましょう。先に料理の種類も選べます。 | 转动转盘，获得晚餐灵感。也可以先选择菜的种类。 |
+| cook.kind | Kind of dish | Yemek türü | Art des Gerichts | Tipo de plato | 料理の種類 | 菜的种类 |
+| cook.all | All | Hepsi | Alle | Todos | すべて | 全部 |
+| cook.soup | Soup | Çorba | Suppe | Sopa | スープ | 汤 |
+| cook.meat | Meat and chicken | Et ve tavuk | Fleisch und Hähnchen | Carne y pollo | 肉・鶏肉 | 肉类和鸡肉 |
+| cook.vegetable | Vegetables | Sebze | Gemüse | Verduras | 野菜 | 蔬菜 |
+| cook.legume | Beans and lentils | Bakliyat | Hülsenfrüchte | Legumbres | 豆料理 | 豆类 |
+| cook.grain | Pasta, rice and dough | Makarna, pilav ve hamur işi | Nudeln, Reis und Teig | Pasta, arroz y masa | パスタ・米・粉もの | 面食和米饭 |
+| cook.result | Today's dish | Bugünün yemeği | Das Gericht für heute | El plato de hoy | 今日の料理 | 今天的菜 |
+| cook.edit | Edit this list in the wheel | Bu listeyi çarkta düzenleyin | Diese Liste im Rad bearbeiten | Editar esta lista en la ruleta | このリストをルーレットで編集 | 在转盘中编辑此清单 |
+| cook.q1 | Can I add my own dishes? | Kendi yemeklerimi ekleyebilir miyim? | Kann ich eigene Gerichte hinzufügen? | ¿Puedo añadir mis platos? | 自分の料理を追加できますか？ | 可以添加自己的菜吗？ |
+| cook.a1 | Yes. Open the list in the wheel, add or delete dishes, and save it to My wheels in this browser. | Evet. Listeyi çarkta açın, yemek ekleyip silin ve bu tarayıcıda Çarklarım'a kaydedin. | Ja. Öffne die Liste im Rad, füge Gerichte hinzu oder lösche sie und speichere sie in diesem Browser unter „Meine Räder“. | Sí. Abre la lista en la ruleta, añade o elimina platos y guárdala en Mis ruletas en este navegador. | はい。リストをルーレットで開き、料理を追加・削除して、このブラウザのマイルーレットに保存できます。 | 可以。在转盘中打开清单，添加或删除菜品，然后保存到此浏览器的“我的转盘”。 |
+| cook.q2 | How is the dish chosen? | Yemek nasıl seçiliyor? | Wie wird das Gericht ausgewählt? | ¿Cómo se elige el plato? | 料理はどのように選ばれますか？ | 菜是怎么选出来的？ |
+| cook.a2 | Every dish has a slice of the same size. The slice the wheel stops on is your dish. | Her yemeğin dilimi aynı büyüklüktedir. Çark hangi dilimde durursa o yemek seçilir. | Jedes Gericht hat ein gleich großes Feld. Das Feld, auf dem das Rad stehen bleibt, ist dein Gericht. | Cada plato tiene un sector del mismo tamaño. El sector donde se detiene la ruleta es tu plato. | どの料理も同じ大きさのマスです。ルーレットが止まったマスの料理に決まります。 | 每道菜的扇区大小相同，转盘停在哪个扇区就是哪道菜。 |
+| number.title | Random number | Rastgele Sayı | Zufallszahl | Número aleatorio | 乱数ジェネレーター | 随机数 |
+| number.intro | Choose a range and how many numbers you need. Every number in the range has the same chance. | Aralığı ve kaç sayı istediğinizi seçin. Aralıktaki her sayının şansı eşittir. | Wähle einen Bereich und wie viele Zahlen du brauchst. Jede Zahl im Bereich hat dieselbe Chance. | Elige un rango y cuántos números necesitas. Cada número del rango tiene la misma probabilidad. | 範囲と必要な個数を選んでください。範囲内のどの数も確率は同じです。 | 选择范围和所需个数。范围内每个数机会均等。 |
+| number.min | Smallest | En küçük | Kleinste | Mínimo | 最小 | 最小 |
+| number.max | Largest | En büyük | Größte | Máximo | 最大 | 最大 |
+| number.count | How many | Kaç sayı | Wie viele | Cuántos | 個数 | 个数 |
+| number.unique | No repeats | Aynı sayı tekrar etmesin | Keine Wiederholungen | Sin repeticiones | 重複なし | 不重复 |
+| number.pick | Pick a number | Sayı seç | Zahl ziehen | Elegir número | 数を選ぶ | 生成随机数 |
+| number.copy | Copy | Kopyala | Kopieren | Copiar | コピー | 复制 |
+| number.copyFailed | Couldn't copy. Select the numbers and copy them. | Kopyalanamadı. Sayıları seçip kopyalayabilirsiniz. | Kopieren fehlgeschlagen. Markiere die Zahlen und kopiere sie. | No se pudo copiar. Selecciona los números y cópialos. | コピーできませんでした。数字を選択してコピーしてください。 | 无法复制。请选中数字后复制。 |
+| number.badRange | The smallest number can't be larger than the largest. | En küçük sayı, en büyük sayıdan büyük olamaz. | Die kleinste Zahl darf nicht größer als die größte sein. | El mínimo no puede ser mayor que el máximo. | 最小の数は最大の数より大きくできません。 | 最小值不能大于最大值。 |
+| number.tooFew | This range has only {n} different numbers. | Bu aralıkta yalnız {n} farklı sayı var. | Dieser Bereich hat nur {n} verschiedene Zahlen. | Este rango solo tiene {n} números distintos. | この範囲には異なる数が{n}個しかありません。 | 此范围内只有 {n} 个不同的数。 |
+| number.q1 | Can the smallest and the largest number come up? | En küçük ve en büyük sayı da çıkabilir mi? | Können auch die kleinste und die größte Zahl kommen? | ¿Pueden salir el mínimo y el máximo? | 最小の数と最大の数も出ますか？ | 最小值和最大值也会出现吗？ |
+| number.a1 | Yes. Both ends of the range are included. | Evet. Aralığın iki ucu da dahildir. | Ja. Beide Enden des Bereichs gehören dazu. | Sí. Los dos extremos del rango están incluidos. | はい。範囲の両端も含まれます。 | 会。范围的两端都包含在内。 |
+| number.q2 | Can I use it for a draw? | Çekiliş için kullanabilir miyim? | Kann ich das für eine Verlosung nutzen? | ¿Sirve para un sorteo? | 抽選に使えますか？ | 可以用来抽奖吗？ |
+| number.a2 | Yes, when people have numbers. Turn on “No repeats” to pick several. For a list of names, use the name draw. | Evet, katılımcıların numarası varsa. Birden çok kazanan için “Aynı sayı tekrar etmesin” seçeneğini açın. Ad listesi için Kura Çekme sayfasını kullanın. | Ja, wenn alle eine Nummer haben. Schalte für mehrere Zahlen „Keine Wiederholungen“ ein. Für eine Namensliste nimm die Auslosung. | Sí, si cada persona tiene un número. Activa «Sin repeticiones» para elegir varios. Para una lista de nombres, usa el sorteo de nombres. | はい、参加者に番号がある場合に使えます。複数選ぶときは「重複なし」をオンにしてください。名前のリストには抽選ページをご利用ください。 | 可以，前提是每个人都有编号。选多个数时请打开“不重复”。如果是名单，请使用姓名抽签。 |
+| dice.title | Roll dice | Zar At | Würfeln | Lanzar dados | サイコロを振る | 掷骰子 |
+| dice.intro | Roll one to six dice and see the total. | Birden altıya kadar zar atın, toplamı görün. | Wirf ein bis sechs Würfel und sieh die Summe. | Lanza de uno a seis dados y mira el total. | 1〜6個のサイコロを振り、合計を確認できます。 | 掷一到六颗骰子，查看总点数。 |
+| dice.count | Number of dice | Zar sayısı | Anzahl der Würfel | Número de dados | サイコロの数 | 骰子数量 |
+| dice.roll | Roll | Zarları at | Würfeln | Lanzar | 振る | 掷骰子 |
+| dice.total | Total: {n} | Toplam: {n} | Summe: {n} | Total: {n} | 合計：{n} | 总点数：{n} |
+| dice.q1 | Is every number equally likely? | Her sayının gelme şansı eşit mi? | Ist jede Zahl gleich wahrscheinlich? | ¿Todos los números tienen la misma probabilidad? | どの目も同じ確率で出ますか？ | 每个点数的机会相同吗？ |
+| dice.a1 | On one die, yes. Totals are different: with two dice, 7 comes up most often because more pairs add up to it. | Tek zarda evet. Toplamlarda durum farklıdır: iki zarda en sık 7 gelir, çünkü en çok ikili 7 eder. | Bei einem Würfel ja. Bei Summen nicht: Mit zwei Würfeln kommt die 7 am häufigsten, weil die meisten Paare sie ergeben. | En un dado, sí. Con los totales no: con dos dados, el 7 sale más porque más parejas lo suman. | 1個なら同じです。合計は異なり、2個の場合は組み合わせが最も多い7が一番よく出ます。 | 单颗骰子是的。总点数则不同：两颗骰子时 7 最常出现，因为凑成 7 的组合最多。 |
+| dice.q2 | Can I use it for board games? | Kutu oyunlarında kullanabilir miyim? | Kann ich das für Brettspiele nutzen? | ¿Sirve para juegos de mesa? | ボードゲームに使えますか？ | 可以用来玩桌游吗？ |
+| dice.a2 | Yes. Choose as many dice as the game needs, for example two for backgammon. | Evet. Oyunun istediği kadar zar seçin, örneğin tavla için iki. | Ja. Wähle so viele Würfel, wie das Spiel braucht, zum Beispiel zwei für Backgammon. | Sí. Elige tantos dados como pida el juego, por ejemplo dos para el backgammon. | はい。ゲームに必要な数を選んでください。たとえばバックギャモンなら2個です。 | 可以。按游戏需要选择骰子数量，例如双陆棋用两颗。 |
+| yesno.title | Yes or no wheel | Evet Hayır Çarkı | Ja-oder-Nein-Rad | Ruleta de sí o no | はい・いいえルーレット | 是或否转盘 |
+| yesno.intro | Ask your question and spin. The wheel answers yes or no. | Sorunuzu sorun, çarkı çevirin. Çark evet ya da hayır der. | Stell deine Frage und dreh. Das Rad antwortet mit Ja oder Nein. | Haz tu pregunta y gira. La ruleta responde sí o no. | 質問を決めて回してください。「はい」か「いいえ」で答えます。 | 提出问题并转动转盘，它会回答是或否。 |
+| yesno.question | Your question | Sorunuz | Deine Frage | Tu pregunta | 質問 | 您的问题 |
+| yesno.placeholder | E.g. Shall we go out tonight? | Ör. Bu akşam dışarı çıkalım mı? | Z. B. Gehen wir heute Abend aus? | Ej.: ¿Salimos esta noche? | 例：今夜は出かける？ | 例如：今晚出去吗？ |
+| yesno.yes | Yes | Evet | Ja | Sí | はい | 是 |
+| yesno.no | No | Hayır | Nein | No | いいえ | 否 |
+| yesno.maybe | Maybe | Belki | Vielleicht | Quizás | たぶん | 也许 |
+| yesno.addMaybe | Add “Maybe” | “Belki” de olsun | „Vielleicht“ hinzufügen | Añadir «Quizás» | 「たぶん」も加える | 加入“也许” |
+| yesno.answer | Answer | Cevap | Antwort | Respuesta | 答え | 答案 |
+| yesno.q1 | Do yes and no have the same chance? | Evet ile hayırın şansı eşit mi? | Haben Ja und Nein dieselbe Chance? | ¿Sí y no tienen la misma probabilidad? | 「はい」と「いいえ」の確率は同じですか？ | 是和否的机会相同吗？ |
+| yesno.a1 | Yes. Each answer has the same number of slices, and all slices are the same size. | Evet. Her cevabın dilim sayısı aynıdır ve bütün dilimler eşit büyüklüktedir. | Ja. Jede Antwort hat gleich viele Felder, und alle Felder sind gleich groß. | Sí. Cada respuesta tiene el mismo número de sectores, y todos son iguales. | はい。どの答えもマスの数が同じで、すべてのマスは同じ大きさです。 | 相同。每个答案的扇区数量一样，所有扇区大小相等。 |
+| yesno.q2 | Is my question sent anywhere? | Sorum bir yere gönderiliyor mu? | Wird meine Frage irgendwohin gesendet? | ¿Se envía mi pregunta a algún sitio? | 質問はどこかに送信されますか？ | 我的问题会被发送到其他地方吗？ |
+| yesno.a2 | No. It stays on this page and is gone when you close it. | Hayır. Bu sayfada kalır ve sayfayı kapatınca silinir. | Nein. Sie bleibt auf dieser Seite und ist weg, wenn du sie schließt. | No. Se queda en esta página y desaparece al cerrarla. | いいえ。このページ内にのみ残り、閉じると消えます。 | 不会。它只留在本页面，关闭后即消失。 |

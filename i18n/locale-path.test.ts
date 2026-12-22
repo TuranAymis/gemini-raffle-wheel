@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { DRAW_PATHS, LOCALES, drawHref, isDrawPath, localeFromPath, startingDrawLocale, startingLocale, wheelHref } from './index';
+import {
+  LOCALES,
+  PAGE_IDS,
+  localeFromPath,
+  pageAt,
+  pageHref,
+  pagePath,
+  startingLocale,
+  startingPageLocale,
+  wheelHref,
+} from './index';
 
 describe('the language in the address', () => {
   it('reads /tr/ and /en/, with or without a trailing part', () => {
@@ -24,26 +34,38 @@ describe('the language in the address', () => {
   });
 });
 
-describe('the name draw page', () => {
-  it('has its own address in Turkish and English, with or without the last slash', () => {
-    expect(isDrawPath('/tr/kura-cekme/')).toBe(true);
-    expect(isDrawPath('/en/name-draw')).toBe(true);
-    expect(isDrawPath('/tr/')).toBe(false);
-    expect(isDrawPath('/')).toBe(false);
-    expect(localeFromPath(DRAW_PATHS.tr)).toBe('tr');
-    expect(localeFromPath(DRAW_PATHS.en)).toBe('en');
-  });
-
-  it('keeps the language of the visitor when they come from the wheel', () => {
-    for (const locale of LOCALES) {
-      const { pathname, hash } = new URL(drawHref(locale), 'https://kurala.fun');
-      expect(isDrawPath(pathname)).toBe(true);
-      expect(startingDrawLocale(pathname, hash)).toBe(locale);
+describe('the tools with their own address', () => {
+  it('are found by their Turkish and English address, with or without the last slash', () => {
+    for (const page of PAGE_IDS) {
+      for (const locale of ['tr', 'en'] as const) {
+        const path = pagePath(page, locale);
+        expect(path).toMatch(new RegExp(`^/${locale}/[a-z0-9-]+/$`));
+        expect(pageAt(path)).toBe(page);
+        expect(pageAt(path.slice(0, -1))).toBe(page);
+        expect(localeFromPath(path)).toBe(locale);
+      }
     }
-    expect(startingDrawLocale('/tr/kura-cekme/', '#lang=xx')).toBe('tr');
+    expect(pageAt('/tr/')).toBeNull();
+    expect(pageAt('/')).toBeNull();
   });
 
-  it('leads back to the wheel in the same language', () => {
+  it('have different addresses', () => {
+    const paths = PAGE_IDS.flatMap((page) => [pagePath(page, 'tr'), pagePath(page, 'en')]);
+    expect(new Set(paths).size).toBe(paths.length);
+  });
+
+  it('keep the language of the visitor when they come from another page', () => {
+    for (const page of PAGE_IDS) {
+      for (const locale of LOCALES) {
+        const { pathname, hash } = new URL(pageHref(page, locale), 'https://kurala.fun');
+        expect(pageAt(pathname)).toBe(page);
+        expect(startingPageLocale(pathname, hash)).toBe(locale);
+      }
+    }
+    expect(startingPageLocale('/tr/kura-cekme/', '#lang=xx')).toBe('tr');
+  });
+
+  it('lead back to the wheel in the same language', () => {
     expect(wheelHref('tr')).toBe('/tr/');
     expect(wheelHref('en')).toBe('/en/');
     expect(wheelHref('de')).toBe('/');

@@ -1,5 +1,6 @@
 import { devices } from '@playwright/test';
 import { expect, test } from '../../fixtures';
+import { DrawPage } from '../../pages/DrawPage';
 import { SharePage } from '../../pages/SharePage';
 
 /**
@@ -76,6 +77,19 @@ for (const [phone, profile] of [
 
       await button.click();
       expect(await share.sharedLinks()).toEqual([{ title: 'IMDb Top 250 Movies', url: `${baseURL}/#template=imdb-top-250` }]);
+    });
+
+    test('the result card of a name draw goes to the share sheet as a picture', async ({ page }) => {
+      const share = new SharePage(page);
+      await share.useInstalledApp();
+      const draw = new DrawPage(page);
+      await draw.open();
+      await page.getByLabel('Name of the draw').fill('Team');
+      await draw.names.fill('Pat\nSam\nKim');
+      await draw.draw();
+      await expect(draw.card).toBeVisible();
+      await page.getByRole('button', { name: 'Share the result card' }).click();
+      expect(await share.sharedFiles()).toEqual([{ title: 'Team', type: 'image/png', signature: 'PNG' }]);
     });
   });
 }
