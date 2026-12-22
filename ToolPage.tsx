@@ -1,5 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { applyLocale, pageHref, pagePath, saveLocale, startingPageLocale, translate, wheelHref, type Locale, type PageId } from './i18n';
+import {
+  applyLocale,
+  isListPage,
+  pageHref,
+  pagePath,
+  saveLocale,
+  startingPageLocale,
+  translate,
+  wheelHref,
+  type Locale,
+  type PageId,
+  type ToolId,
+} from './i18n';
 import { MESSAGES, type MessageKey } from './i18n/messages';
 import { applyTheme, initialTheme, saveTheme, type Theme } from './theme/tokens';
 import TopBar, { navClass } from './components/TopBar';
@@ -15,10 +27,11 @@ import CoinTool from './tools/CoinTool';
 import CookTool from './tools/CookTool';
 import DiceTool from './tools/DiceTool';
 import DrawTool from './tools/DrawTool';
+import ListTool from './tools/ListTool';
 import NumberTool from './tools/NumberTool';
 import YesNoTool from './tools/YesNoTool';
 
-const TOOLS: Record<PageId, React.FC<ToolProps>> = {
+const TOOLS: Record<ToolId, React.FC<ToolProps>> = {
   draw: DrawTool,
   coin: CoinTool,
   cook: CookTool,
@@ -27,14 +40,14 @@ const TOOLS: Record<PageId, React.FC<ToolProps>> = {
   yesno: YesNoTool,
 };
 
-/** The numbered texts of a page, e.g. `draw.how1`, `draw.how2`, as many as the dictionary has. */
-function numbered(page: PageId, part: 'how' | 'q'): number[] {
+/** The numbered texts of a page, or of `list` for the ready-made lists, e.g. `draw.how1`, `draw.how2`, as many as the dictionary has. */
+function numbered(page: PageId | 'list', part: 'how' | 'q'): number[] {
   const found: number[] = [];
   while (`${page}.${part}${found.length + 1}` in MESSAGES) found.push(found.length + 1);
   return found;
 }
 
-/** A tool with an address of its own: the page around it is the same for all of them. */
+/** A tool or ready-made list with an address of its own: the page around it is the same for all of them. */
 const ToolPage: React.FC<{ page: PageId }> = ({ page }: { page: PageId }) => {
   const [locale, setLocale] = useState<Locale>(() => startingPageLocale(window.location.pathname, window.location.hash));
   const [theme, setTheme] = useState<Theme>(initialTheme);
@@ -65,8 +78,18 @@ const ToolPage: React.FC<{ page: PageId }> = ({ page }: { page: PageId }) => {
     saveTheme(theme);
   }, [theme]);
 
-  const Tool = TOOLS[page];
+  // The ready-made lists share their questions.
+  const faq = isListPage(page) ? 'list' : page;
   const steps = numbered(page, 'how');
+
+  const toolProps: ToolProps = {
+    t,
+    locale,
+    theme,
+    notify: setNotice,
+    address: `${window.location.host}${pagePath(page, locale === 'tr' ? 'tr' : 'en')}`,
+    ad: <AdSlot key={`side-${consent}`} placement="sidebar" t={t} consent={consent} />,
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -88,14 +111,7 @@ const ToolPage: React.FC<{ page: PageId }> = ({ page }: { page: PageId }) => {
           <a href={wheelHref(locale)} className={linkClass}>{t(page === 'draw' ? 'draw.toWheel' : 'tools.toWheel')} →</a>
         </div>
 
-        <Tool
-          t={t}
-          locale={locale}
-          theme={theme}
-          notify={setNotice}
-          address={`${window.location.host}${pagePath(page, locale === 'tr' ? 'tr' : 'en')}`}
-          ad={<AdSlot key={`side-${consent}`} placement="sidebar" t={t} consent={consent} />}
-        />
+        {isListPage(page) ? <ListTool page={page} {...toolProps} /> : React.createElement(TOOLS[page], toolProps)}
 
         {steps.length > 0 && (
           <section aria-labelledby="tool-how" className="md:col-span-5 mt-xl md:mt-lg">
@@ -109,10 +125,10 @@ const ToolPage: React.FC<{ page: PageId }> = ({ page }: { page: PageId }) => {
         <section aria-labelledby="tool-faq" className={`mt-xl md:mt-lg ${steps.length > 0 ? 'md:col-span-7' : 'md:col-span-12'}`}>
           <h2 id="tool-faq" className="font-display text-headline-md mb-sm">{t('draw.faqTitle')}</h2>
           <div className="max-w-3xl space-y-md">
-            {numbered(page, 'q').map((n) => (
+            {numbered(faq, 'q').map((n) => (
               <div key={n}>
-                <h3 className="font-semibold text-body-md">{own(`q${n}`)}</h3>
-                <p className="text-body-md text-ink-secondary">{own(`a${n}`)}</p>
+                <h3 className="font-semibold text-body-md">{t(`${faq}.q${n}` as MessageKey)}</h3>
+                <p className="text-body-md text-ink-secondary">{t(`${faq}.a${n}` as MessageKey)}</p>
               </div>
             ))}
           </div>

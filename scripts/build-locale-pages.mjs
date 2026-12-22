@@ -5,11 +5,20 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { transformWithEsbuild } from 'vite';
 import { messages } from './read-messages.mjs';
+import { SEARCH_TEXTS } from './search-texts.mjs';
 import { sitemap } from './sitemap.mjs';
 
-/** The addresses of the tools, the same file the app reads. */
-const ADDRESSES = JSON.parse(readFileSync(new URL('../i18n/pages.json', import.meta.url), 'utf8'));
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+/** The addresses of the tools and the ready-made lists, the same file the app reads. */
+const { tools, lists } = JSON.parse(read('i18n/pages.json'));
+const ADDRESSES = { ...tools, ...lists };
+
+/** The ready-made lists, from the app's own file. It imports only types, so it runs once those are taken out. */
+const { code } = await transformWithEsbuild(read('templates/data.ts'), 'data.ts');
+const { TEMPLATES } = await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const SITE = 'https://kurala.fun';
@@ -33,101 +42,33 @@ function numbered(prefix) {
   return keys;
 }
 
-/** A tool's own text, the same as on the screen. */
-function toolBody(id, locale) {
+/** What is in a ready-made list. */
+const listOptions = (id, locale) =>
+  lists[id].templates.flatMap((name) => {
+    const template = TEMPLATES.find((one) => one.id === name);
+    if (!template) throw new Error(`i18n/pages.json: no ready-made list is called ${name}`);
+    return template.options.map((option) => option[locale]);
+  });
+
+/** A page's own text, the same as on the screen. */
+function pageBody(id, locale) {
   const steps = numbered(`${id}.how`);
+  const isList = id in lists;
   return [
     paragraph(text(`${id}.intro`, locale)),
     ...(steps.length > 0 ? [{ tag: 'h2', value: text('draw.howTitle', locale) }] : []),
     ...steps.map((key) => paragraph(text(key, locale))),
+    ...(isList ? [{ tag: 'h2', value: text('list.options', locale) }, { tag: 'ol', items: listOptions(id, locale) }] : []),
     { tag: 'h2', value: text('draw.faqTitle', locale) },
-    ...numbered(`${id}.q`).flatMap((key) => [
+    ...numbered(`${isList ? 'list' : id}.q`).flatMap((key) => [
       { tag: 'h3', value: text(key, locale) },
       paragraph(text(key.replace('.q', '.a'), locale)),
     ]),
   ];
 }
 
-/** What a search result shows for each tool. The title has to say what people search for. */
-const TOOLS = {
-  draw: {
-    en: {
-      title: 'Name Draw: Pick Random Winners and Reserves | Kurala',
-      description:
-        'Free online name draw. Paste a list or import Excel, remove repeated names, pick winners and reserves, and share the result card. The names stay in your browser.',
-      short: 'Paste the names, pick winners and reserves, share the result card.',
-    },
-    tr: {
-      title: 'Kura Çekme ve Çekiliş Yapma: Asıl ve Yedek Kazanan | Kurala',
-      description:
-        'Ücretsiz online kura çekin, çekiliş yapın. Listeyi yapıştırın ya da Excel’den alın, tekrar edenleri silin, asıl ve yedek kazananları belirleyin. Adlar tarayıcınızda kalır.',
-      short: 'Adları yapıştırın, asıl ve yedek kazananları çekin, sonuç kartını paylaşın.',
-    },
-  },
-  coin: {
-    en: {
-      title: 'Flip a Coin: Heads or Tails Online | Kurala',
-      description: 'Flip a coin online for free. Heads or tails with an even chance, a running count of your flips, no sign-up.',
-      short: 'Heads or tails with an even chance, and a count of your flips.',
-    },
-    tr: {
-      title: 'Yazı Tura At: Online Yazı Tura | Kurala',
-      description: 'Online yazı tura atın. Parayı atın, yazı mı tura mı hemen görün. İki yüzün şansı eşittir, atışlarınız sayılır. Ücretsiz, üyelik yok.',
-      short: 'Parayı atın, yazı mı tura mı hemen görün. İki yüzün şansı eşittir.',
-    },
-  },
-  cook: {
-    en: {
-      title: 'What Should I Cook Today? Dinner Idea Wheel | Kurala',
-      description: 'Can’t decide what to cook? Spin the wheel for a dinner idea: soups, meat, vegetables, beans, pasta and rice. Edit the list to match your kitchen.',
-      short: 'Spin the wheel for a dinner idea, or edit the list to match your kitchen.',
-    },
-    tr: {
-      title: 'Bugün Ne Pişirsem? Yemek Çarkı ile Karar Verin | Kurala',
-      description: 'Bugün ne pişirsem diye düşünmeyin: çarkı çevirin, akşam yemeği fikrini alın. Çorba, et, sebze, bakliyat, makarna ve pilav. Listeyi kendi mutfağınıza göre düzenleyin.',
-      short: 'Çarkı çevirin, akşam yemeği fikrini alın. Listeyi kendi mutfağınıza göre düzenleyin.',
-    },
-  },
-  number: {
-    en: {
-      title: 'Random Number Generator: Pick From Any Range | Kurala',
-      description: 'Free random number generator. Choose the smallest and largest number and how many you need, with or without repeats. Every number has the same chance.',
-      short: 'Choose a range and how many numbers you need, with or without repeats.',
-    },
-    tr: {
-      title: 'Rastgele Sayı Üretici: İstediğiniz Aralıkta Sayı Seçin | Kurala',
-      description: 'Ücretsiz rastgele sayı üretin. En küçük ve en büyük sayıyı, kaç sayı istediğinizi seçin; tekrar etsin ya da etmesin. Her sayının şansı eşittir.',
-      short: 'Aralığı ve kaç sayı istediğinizi seçin, rastgele sayıyı alın.',
-    },
-  },
-  dice: {
-    en: {
-      title: 'Roll Dice Online: One to Six Dice | Kurala',
-      description: 'Roll dice online for free. Throw one to six dice at once and see the total. Made for board games when the dice are missing.',
-      short: 'Throw one to six dice at once and see the total.',
-    },
-    tr: {
-      title: 'Zar At: Online Zar Atma, Tek ve Çift Zar | Kurala',
-      description: 'Online zar atın. Birden altıya kadar zarı birlikte atın, toplamı görün. Tavla ve kutu oyunlarında zar yoksa işinizi görür. Ücretsiz.',
-      short: 'Birden altıya kadar zarı birlikte atın, toplamı görün.',
-    },
-  },
-  yesno: {
-    en: {
-      title: 'Yes or No Wheel: Ask a Question and Spin | Kurala',
-      description: 'Ask a question and spin the yes or no wheel. Yes and no have the same chance, and you can add “Maybe”. Your question stays on the page.',
-      short: 'Ask a question and spin. Yes and no have the same chance.',
-    },
-    tr: {
-      title: 'Evet Hayır Çarkı: Sorunuzu Sorun, Çevirin | Kurala',
-      description: 'Karar veremediğinizde evet hayır çarkını çevirin. Evet ile hayırın şansı eşittir, isterseniz “Belki” de ekleyin. Sorunuz sayfada kalır.',
-      short: 'Sorunuzu sorun, çarkı çevirin. Evet ile hayırın şansı eşittir.',
-    },
-  },
-};
-
-const toolPage = (id, locale) => {
-  const { title, description, short } = TOOLS[id][locale];
+const ownPage = (id, locale) => {
+  const { title, description, short } = SEARCH_TEXTS[id][locale];
   return {
     path: ADDRESSES[id][locale],
     link: text(`${id}.title`, locale),
@@ -136,7 +77,7 @@ const toolPage = (id, locale) => {
     ogDescription: short,
     twitterDescription: short,
     heading: text(`${id}.title`, locale),
-    body: toolBody(id, locale),
+    body: pageBody(id, locale),
   };
 };
 
@@ -172,7 +113,7 @@ const PAGES = [
       ],
     },
   },
-  ...Object.keys(ADDRESSES).map((id) => ({ en: toolPage(id, 'en'), tr: toolPage(id, 'tr') })),
+  ...Object.keys(ADDRESSES).map((id) => ({ en: ownPage(id, 'en'), tr: ownPage(id, 'tr') })),
 ];
 
 const template = readFileSync(join(root, 'index.html'), 'utf8');
@@ -181,14 +122,22 @@ const escape = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
 
 const STYLES = {
   p: 'margin: 0 0 0.75rem',
+  ol: 'list-style: decimal; margin: 0 0 0.75rem; padding-left: 2.5rem',
   h2: 'font-size: 1.375rem; font-weight: 600; margin: 1.5rem 0 0.5rem',
   h3: 'font-weight: 600; margin: 0.75rem 0 0.25rem',
 };
 
-// Plain links to every page, so a crawler that starts on one finds the rest.
-const links = PAGES.flatMap((versions) => Object.entries(versions))
-  .map(([locale, page]) => `<a href="${page.path}" hreflang="${locale}" lang="${locale}">${escape(page.link)}</a>`)
-  .join(' · ');
+/**
+ * Plain links to every page in the same language, and to this page in the other one, so a crawler that starts on any
+ * page finds the rest.
+ */
+const linksFor = (versions, locale) =>
+  [...PAGES.map((page) => [locale, page[locale]]), ...Object.entries(versions).filter(([other]) => other !== locale)]
+    .map(([code, page]) => `<a href="${page.path}" hreflang="${code}" lang="${code}">${escape(page.link)}</a>`)
+    .join(' · ');
+
+const element = ({ tag, value, items }) =>
+  `        <${tag} style="${STYLES[tag]}">${items ? items.map((item) => `<li>${escape(item)}</li>`).join('') : escape(value)}</${tag}>`;
 
 /** The HTML of one page. The address in `canonical`, `hreflang` and `og:url` is always the page's own. */
 function render(versions, locale) {
@@ -210,8 +159,8 @@ function render(versions, locale) {
   const main = `
       <main style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem; font-family: Inter, system-ui, sans-serif">
         <h1 style="font-size: 2rem; font-weight: 700; margin: 0 0 0.75rem">${escape(page.heading)}</h1>
-${page.body.map(({ tag, value }) => `        <${tag} style="${STYLES[tag]}">${escape(value)}</${tag}>`).join('\n')}
-        <p style="margin: 1.5rem 0 0">${links}</p>
+${page.body.map(element).join('\n')}
+        <p style="margin: 1.5rem 0 0">${linksFor(versions, locale)}</p>
       </main>
     `;
 

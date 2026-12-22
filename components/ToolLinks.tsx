@@ -1,5 +1,5 @@
 import React from 'react';
-import { PAGE_IDS, pageHref, type Locale } from '../i18n';
+import { LIST_IDS, TOOL_IDS, pageHref, type Locale, type PageId } from '../i18n';
 import type { MessageKey } from '../i18n/messages';
 
 interface ToolLinksProps {
@@ -7,12 +7,17 @@ interface ToolLinksProps {
   locale: Locale;
 }
 
-/** Links to the tools with an address of their own, in the visitor's language. */
-const ToolLinks: React.FC<ToolLinksProps> = ({ t, locale }: ToolLinksProps) => (
-  <nav aria-labelledby="tool-links" className="md:col-span-12 mt-xl md:mt-lg">
-    <h2 id="tool-links" className="font-display text-headline-md mb-sm">{t('tools.title')}</h2>
+const Group: React.FC<ToolLinksProps & { id: string; title: MessageKey; pages: readonly PageId[] }> = ({
+  t,
+  locale,
+  id,
+  title,
+  pages,
+}: ToolLinksProps & { id: string; title: MessageKey; pages: readonly PageId[] }) => (
+  <nav aria-labelledby={id} className="md:col-span-12 mt-xl md:mt-lg">
+    <h2 id={id} className="font-display text-headline-md mb-sm">{t(title)}</h2>
     <ul className="grid grid-cols-2 gap-sm md:grid-cols-3">
-      {PAGE_IDS.map((page) => {
+      {pages.map((page) => {
         const href = pageHref(page, locale);
         return (
           <li key={page}>
@@ -28,6 +33,14 @@ const ToolLinks: React.FC<ToolLinksProps> = ({ t, locale }: ToolLinksProps) => (
       })}
     </ul>
   </nav>
+);
+
+/** Links to the tools and the ready-made lists with an address of their own, in the visitor's language. */
+const ToolLinks: React.FC<ToolLinksProps> = ({ t, locale }: ToolLinksProps) => (
+  <>
+    <Group t={t} locale={locale} id="tool-links" title="tools.title" pages={TOOL_IDS} />
+    <Group t={t} locale={locale} id="list-links" title="templates.title" pages={LIST_IDS} />
+  </>
 );
 
 export default ToolLinks;

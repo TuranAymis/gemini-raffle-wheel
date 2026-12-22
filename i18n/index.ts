@@ -1,5 +1,5 @@
 import { MESSAGES, type MessageKey } from './messages';
-import PAGES from './pages.json';
+import PAGE_FILE from './pages.json' with { type: 'json' };
 
 export const LOCALES = ['en', 'tr', 'de', 'es', 'ja', 'zh-CN'] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -44,13 +44,27 @@ export function startingLocale(pathname: string): Locale {
   return localeFromPath(pathname) ?? savedLocale();
 }
 
-/** The tools with an address of their own, in each of the languages that have one. The build reads the same file. */
-export type PageId = keyof typeof PAGES;
-export const PAGE_IDS = Object.keys(PAGES) as PageId[];
+/**
+ * The pages with an address of their own, in each of the languages that have one: the tools, and the ready-made lists
+ * people search for. The build reads the same file.
+ */
+export type ToolId = keyof typeof PAGE_FILE.tools;
+export type ListId = keyof typeof PAGE_FILE.lists;
+export type PageId = ToolId | ListId;
+
+const PAGES: Record<PageId, { tr: string; en: string }> = { ...PAGE_FILE.tools, ...PAGE_FILE.lists };
+export const TOOL_IDS = Object.keys(PAGE_FILE.tools) as ToolId[];
+export const LIST_IDS = Object.keys(PAGE_FILE.lists) as ListId[];
+export const PAGE_IDS: readonly PageId[] = [...TOOL_IDS, ...LIST_IDS];
+
+export const isListPage = (page: PageId): page is ListId => page in PAGE_FILE.lists;
+
+/** The ready-made lists (templates/data.ts) a list page shows, by id. */
+export const listTemplates = (page: ListId): readonly string[] => PAGE_FILE.lists[page].templates;
 
 export const pagePath = (page: PageId, locale: 'tr' | 'en'): string => PAGES[page][locale];
 
-/** The tool at this address, with or without the last slash, or null on any other address. */
+/** The tool or list at this address, with or without the last slash, or null on any other address. */
 export function pageAt(pathname: string): PageId | null {
   const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
   return PAGE_IDS.find((page) => PAGES[page].tr === path || PAGES[page].en === path) ?? null;
@@ -60,13 +74,13 @@ export function pageAt(pathname: string): PageId | null {
 export const wheelHref = (locale: Locale): string => (PATH_LOCALES.includes(locale) ? `/${locale}/` : '/');
 
 /**
- * The address of a tool in a language. The languages without one open the English address and carry the choice in the
+ * The address of a tool or list in a language. The languages without one open the English address and carry the choice in the
  * fragment, so moving between the pages does not change the language.
  */
 export const pageHref = (page: PageId, locale: Locale): string =>
   locale === 'tr' || locale === 'en' ? PAGES[page][locale] : `${PAGES[page].en}#lang=${locale}`;
 
-/** The language a tool starts in: the one carried by the fragment, else the one of the address. */
+/** The language a page starts in: the one carried by the fragment, else the one of the address. */
 export function startingPageLocale(pathname: string, hash: string): Locale {
   const carried = /^#lang=([A-Za-z-]+)$/.exec(hash)?.[1];
   return isLocale(carried) ? carried : startingLocale(pathname);

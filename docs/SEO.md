@@ -14,8 +14,9 @@ Kaynak: [Cloudflare, Block AI bots](https://developers.cloudflare.com/bots/addit
 
 ## Koddaki kurallar
 
-- Asıl adresler çark için `/en/` ve `/tr/`, araçlar için `i18n/pages.json` dosyasındakilerdir. Kök adres İngilizce metni gösterir ve asıl sayfa olarak `/en/`'yi bildirir.
+- Asıl adresler çark için `/en/` ve `/tr/`, araçlar ve hazır şablonlar için `i18n/pages.json` dosyasındakilerdir. Kök adres İngilizce metni gösterir ve asıl sayfa olarak `/en/`'yi bildirir.
 - `hreflang` adreslerinin hepsi asıl adreslerdir; `x-default` da `/en/`'yi gösterir.
 - `public/robots.txt` site haritasının yerini bildirir. Cloudflare kendi bölümünü bu dosyanın başına ekleyebilir.
-- Yeni bir araç eklenince: adresi `i18n/pages.json`'a, metinleri (`<araç>.title`, `.intro`, `.q1`, `.a1` …) metin sözlüğüne, arama başlığı ve açıklaması `scripts/build-locale-pages.mjs`'e, bileşeni `ToolPage.tsx`'e yazılır. Site haritası ve sayfa altındaki bağlantılar bu listeden kendiliğinden çıkar.
+- Yeni bir araç eklenince: adresi `i18n/pages.json`'ın `tools` bölümüne, metinleri (`<araç>.title`, `.intro`, `.q1`, `.a1` …) metin sözlüğüne, arama başlığı ve açıklaması `scripts/search-texts.mjs`'e, bileşeni `ToolPage.tsx`'e yazılır. Site haritası ve sayfa altındaki bağlantılar bu listeden kendiliğinden çıkar.
+- Hazır bir şablona sayfa verilince: `i18n/pages.json`'ın `lists` bölümüne adresi ve şablonun kimliği, sözlüğe `.title` ve `.intro`, `scripts/search-texts.mjs`'e arama metni yazılır. Ad doldurmak gereken şablonlara (`requiresCustomization`) sayfa verilmez.
 - Site haritası derlemede yazılır (`dist/sitemap.xml`); repoda ayrı bir kopyası yoktur.

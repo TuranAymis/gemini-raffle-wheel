@@ -76,6 +76,23 @@ Her biri kendi adresinde, Türkçe ve İngilizce:
 | Zar at | `/tr/zar-at/` | `/en/roll-dice/` |
 | Evet hayır çarkı | `/tr/evet-hayir-carki/` | `/en/yes-or-no-wheel/` |
 
+Aranan hazır şablonların da kendi sayfası var:
+
+| Şablon | Türkçe | İngilizce |
+| --- | --- | --- |
+| Film önerisi | `/tr/film-onerisi/` | `/en/movie-picker/` |
+| IMDb Top 250 | `/tr/imdb-top-250/` | `/en/imdb-top-250/` |
+| Dizi önerisi | `/tr/dizi-onerisi/` | `/en/tv-series-picker/` |
+| Bugün ne yesem | `/tr/bugun-ne-yesem/` | `/en/what-to-eat/` |
+| Doğruluk soruları | `/tr/dogruluk-sorulari/` | `/en/truth-questions/` |
+| Doğruluk mu cesaret mi | `/tr/dogruluk-mu-cesaret-mi/` | `/en/truth-or-dare/` |
+| Ben kimim oyunu | `/tr/ben-kimim-oyunu/` | `/en/who-am-i/` |
+| Sessiz sinema | `/tr/sessiz-sinema/` | `/en/charades/` |
+| Ülke çarkı | `/tr/ulke-carki/` | `/en/country-wheel/` |
+| Çizim fikirleri | `/tr/cizim-fikirleri/` | `/en/drawing-ideas/` |
+| Ya bunu ya şunu | `/tr/ya-bunu-ya-sunu/` | `/en/would-you-rather/` |
+| Hiç yapmadım | `/tr/hic-yapmadim/` | `/en/never-have-i-ever/` |
+
 Öteki dört dil İngilizce adreste açılır. Yazılan soru ve seçilen sayılar sayfada kalır, kaydedilmez ve gönderilmez.
 
 ## 🎨 Özellikler
