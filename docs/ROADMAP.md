@@ -25,13 +25,13 @@ Son güncelleme: 22 Aralık 2026 · Site: kurala.fun
 - [x] Gizlilik, hakkında ve iletişim sayfaları (PR #38, 22 Aralık)
 - [x] Sayfalara özgü metinler ve çarktan uzak reklam yerleri (PR #39, 22 Aralık)
 - [ ] Yeni sayfalara ve reklam yerlerine gerçek telefonda bak
-- [ ] AdSense hesabındaki Siteler sayfasında yazan nedeni oku **(Turan)**
-- [ ] O nedene göre kalan eksikleri tamamla
+- [x] AdSense hesabındaki Siteler sayfasında yazan nedeni oku **(Turan)**: "politika ihlali" yazıyor, hangisi olduğu yazmıyor (22 Aralık)
+- [ ] AdSense hesabını bildiren etiket her sayfanın başında
 
 ## 4. AdSense
 
 - [ ] Ana araç sayfaları dizine girince yeniden başvur **(Turan)**
-- [ ] Onay gelince gerçek reklamı aç, çerez onayını ekle
+- [ ] Onay gelince gerçek reklamı aç; Avrupa'daki ziyaretçiler için Google'ın onayladığı bir çerez onayı kullan
 - [ ] Gelir başlamadan mali müşavire vergiyi sor **(Turan)**
 
 ## 5. Veriye göre büyütme
