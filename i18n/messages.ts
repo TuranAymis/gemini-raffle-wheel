@@ -2536,6 +2536,30 @@ export const MESSAGES = {
     "ja": "音には頼らないでください。画面が消えるとウェブページは止まります。ページを開いたままにするか、スマホのタイマーを使ってください。",
     "zh-CN": "那时请不要依赖声音：屏幕关闭后，手机会暂停网页。请保持页面打开，或使用手机自带的计时器。",
   },
+  "privacy.title": {
+    "en": "Privacy",
+    "tr": "Gizlilik",
+    "de": "Datenschutz",
+    "es": "Privacidad",
+    "ja": "プライバシー",
+    "zh-CN": "隐私",
+  },
+  "about.title": {
+    "en": "About",
+    "tr": "Hakkında",
+    "de": "Über Kurala",
+    "es": "Acerca de",
+    "ja": "Kuralaについて",
+    "zh-CN": "关于",
+  },
+  "contact.title": {
+    "en": "Contact",
+    "tr": "İletişim",
+    "de": "Kontakt",
+    "es": "Contacto",
+    "ja": "お問い合わせ",
+    "zh-CN": "联系我们",
+  },
 } as const;
 
 export type MessageKey = keyof typeof MESSAGES;

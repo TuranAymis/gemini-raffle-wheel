@@ -254,4 +254,40 @@ export const SEARCH_TEXTS = {
       short: 'Çarkı çevirin, çıkanı yaptıysanız bir parmağınızı indirin.',
     },
   },
+  privacy: {
+    en: {
+      title: 'Privacy: What Kurala Stores and Measures | Kurala',
+      description: 'What you enter in Kurala stays in your browser. What the site stores, how it counts visits, and when ads may use cookies.',
+      short: 'What the site stores, how it counts visits, and when ads may use cookies.',
+    },
+    tr: {
+      title: 'Gizlilik: Kurala Neyi Saklar, Neyi Ölçer | Kurala',
+      description: 'Kurala’da yazdıklarınız tarayıcınızda kalır. Sitenin neyi sakladığı, ziyaretleri nasıl saydığı ve reklamların ne zaman çerez kullanabileceği.',
+      short: 'Sitenin neyi sakladığı, ziyaretleri nasıl saydığı ve reklam çerezleri.',
+    },
+  },
+  about: {
+    en: {
+      title: 'About: Free Picker Wheel and Name Draw | Kurala',
+      description: 'What Kurala is, what you can do with it and how it works: a free site for drawing names and making easy decisions.',
+      short: 'What Kurala is, what you can do with it and how it works.',
+    },
+    tr: {
+      title: 'Hakkında: Ücretsiz Çark ve Kura Sitesi | Kurala',
+      description: 'Kurala nedir, neler yapabilirsiniz, nasıl çalışır? Kura çekmek ve kolayca karar vermek için ücretsiz bir site.',
+      short: 'Kurala nedir, neler yapabilirsiniz, nasıl çalışır?',
+    },
+  },
+  contact: {
+    en: {
+      title: 'Contact | Kurala',
+      description: 'Report a bug, send an idea or ask about privacy: the email address of Kurala.',
+      short: 'Report a bug, send an idea or ask about privacy.',
+    },
+    tr: {
+      title: 'İletişim | Kurala',
+      description: 'Hata bildirmek, öneri göndermek ya da gizlilikle ilgili soru sormak için Kurala’nın e-posta adresi.',
+      short: 'Hata bildirin, öneri gönderin ya da gizlilikle ilgili soru sorun.',
+    },
+  },
 };

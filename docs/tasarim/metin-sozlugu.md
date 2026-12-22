@@ -433,3 +433,13 @@ Dil adları her dilde kendi dilinde yazılır (İngilizce kullanıcı da "Deutsc
 | countdown.a1 | Yes, and the time left is shown in the tab's title. The browser may play the sound a little late while the page is in the background. | Evet, kalan süre sekmenin başlığında da görünür. Sayfa arkadayken tarayıcı sesi biraz geç çalabilir. | Ja, die verbleibende Zeit steht auch im Titel des Tabs. Im Hintergrund kann der Browser den Ton etwas später abspielen. | Sí, y el tiempo restante se ve en el título de la pestaña. En segundo plano, el sonido puede llegar un poco tarde. | はい。残り時間はタブのタイトルにも出ます。背面にある間は、音が少し遅れることがあります。 | 会，剩余时间也显示在标签页标题中。页面在后台时，声音可能会稍晚播放。 |
 | countdown.q2 | Does it work when my phone is locked? | Telefon kilitliyken çalışır mı? | Funktioniert er bei gesperrtem Handy? | ¿Funciona con el móvil bloqueado? | スマホをロックしていても動きますか？ | 手机锁屏时能用吗？ |
 | countdown.a2 | Don't count on the sound then: phones stop web pages when the screen is off. Keep the page open, or use the phone's own timer. | O zaman sese güvenmeyin: ekran kapanınca telefon web sayfalarını durdurur. Sayfayı açık tutun ya da telefonun kendi sayacını kullanın. | Verlass dich dann nicht auf den Ton: Bei ausgeschaltetem Bildschirm halten Handys Webseiten an. Lass die Seite offen oder nimm den Timer des Handys. | No te fíes del sonido entonces: con la pantalla apagada, el móvil detiene las páginas. Deja la página abierta o usa el temporizador del móvil. | 音には頼らないでください。画面が消えるとウェブページは止まります。ページを開いたままにするか、スマホのタイマーを使ってください。 | 那时请不要依赖声音：屏幕关闭后，手机会暂停网页。请保持页面打开，或使用手机自带的计时器。 |
+
+## Site hakkındaki sayfalar
+
+Her sayfanın altındaki bağlantılar ve sayfa başlıkları. Metinlerin kendisi yalnız Türkçe ve İngilizcedir ve `i18n/info.ts` dosyasındadır; öteki dillerde İngilizce metin gösterilir.
+
+| key | en | tr | de | es | ja | zh-CN |
+| --- | --- | --- | --- | --- | --- | --- |
+| privacy.title | Privacy | Gizlilik | Datenschutz | Privacidad | プライバシー | 隐私 |
+| about.title | About | Hakkında | Über Kurala | Acerca de | Kuralaについて | 关于 |
+| contact.title | Contact | İletişim | Kontakt | Contacto | お問い合わせ | 联系我们 |

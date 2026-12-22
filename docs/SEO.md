@@ -19,4 +19,5 @@ Kaynak: [Cloudflare, Block AI bots](https://developers.cloudflare.com/bots/addit
 - `public/robots.txt` site haritasının yerini bildirir. Cloudflare kendi bölümünü bu dosyanın başına ekleyebilir.
 - Yeni bir araç eklenince: adresi `i18n/pages.json`'ın `tools` bölümüne, metinleri (`<araç>.title`, `.intro`, `.q1`, `.a1` …) metin sözlüğüne, arama başlığı ve açıklaması `scripts/search-texts.mjs`'e, bileşeni `ToolPage.tsx`'e yazılır. Site haritası ve sayfa altındaki bağlantılar bu listeden kendiliğinden çıkar.
 - Hazır bir şablona sayfa verilince: `i18n/pages.json`'ın `lists` bölümüne adresi ve şablonun kimliği, sözlüğe `.title` ve `.intro`, `scripts/search-texts.mjs`'e arama metni yazılır. Ad doldurmak gereken şablonlara (`requiresCustomization`) sayfa verilmez.
+- Gizlilik, hakkında ve iletişim sayfalarının adresleri `i18n/pages.json`'ın `info` bölümünde, metinleri `i18n/info.ts`'tedir.
 - Site haritası derlemede yazılır (`dist/sitemap.xml`); repoda ayrı bir kopyası yoktur.
