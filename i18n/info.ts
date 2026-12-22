@@ -33,6 +33,9 @@ const GOOGLE_PARTNER_SITES = 'https://policies.google.com/technologies/partner-s
  *
  * The privacy text describes what the code does. Change it together with: storage (every `kurala-…` key), the
  * measurement script in index.html, ads/, the fonts in i18n/index.ts and the hosting in wrangler.jsonc.
+ *
+ * One thing it describes is not in this repo: Cloudflare adds its own measurement script (Web Analytics) to the live pages.
+ * If that is turned off in the Cloudflare dashboard, take its two paragraphs out.
  */
 export const INFO: Record<InfoId, { tr: InfoText; en: InfoText }> = {
   privacy: {
@@ -57,7 +60,10 @@ export const INFO: Record<InfoId, { tr: InfoText; en: InfoText }> = {
         heading('Ziyaret ölçümü'),
         text('Hangi sayfaların kullanıldığını görmek için kendi sunucumuzda çalışan Umami adlı ölçüm aracını kullanıyoruz. Umami çerez kullanmaz.'),
         text('Kaydedilenler: açtığınız sayfanın adresi ve başlığı, sizi buraya getiren sayfanın adresi, tarayıcınız, işletim sisteminiz, cihaz türünüz, ekran boyutunuz, diliniz ve ülke gibi yaklaşık konumunuz.'),
-        text('Umami, ziyaretleri birbirinden ayırmak için IP adresinizden ve tarayıcı bilginizden bir kod üretir; IP adresinin kendisini kayda yazmaz. Paylaşım bağlantısının içindeki liste ölçüme gönderilmez.'),
+        text('Umami, ziyaretleri birbirinden ayırmak için IP adresinizden ve tarayıcı bilginizden bir kod üretir; IP adresinin kendisini kayda yazmaz.'),
+        text('Sitede Cloudflare’in ölçüm aracı olan Cloudflare Web Analytics de kullanılır. O da çerez kullanmaz ve tarayıcınızda bir şey saklamaz.'),
+        text('Cloudflare’e gönderilenler: açtığınız sayfanın adresi, sizi buraya getiren sayfanın adresi, tarayıcınız, işletim sisteminiz, cihaz türünüz, ülkeniz ve sayfanın ne kadar sürede açılıp tepki verdiği gibi hız bilgileri. Cloudflare, bu ölçümde IP adresinizi saklamadığını belirtiyor.'),
+        text('Paylaşım bağlantısının içindeki liste iki ölçüme de gönderilmez.'),
         heading('Reklamlar'),
         text('Sayfalarda kendi uygulamalarımızın kartları görünebilir. Bunlar düz bağlantılardır, izleme kodu içermez.'),
         text('Kurala, Google AdSense reklamları da gösterebilir. Bunun için önce size sorulur ve Google’ın reklam kodu yalnızca kabul ederseniz yüklenir. Reddettiyseniz ya da böyle bir soru görmediyseniz yüklenmemiştir.'),
@@ -94,7 +100,10 @@ export const INFO: Record<InfoId, { tr: InfoText; en: InfoText }> = {
         heading('Visit statistics'),
         text('To see which pages are used, we run a measurement tool called Umami on our own server. Umami does not use cookies.'),
         text('It records the address and title of the page you open, the address of the page that brought you here, your browser, operating system, device type, screen size, language and approximate location, such as your country.'),
-        text('To tell visits apart, Umami makes a code from your IP address and browser details; it does not write the IP address itself into the record. The list inside a share link is not sent to the statistics.'),
+        text('To tell visits apart, Umami makes a code from your IP address and browser details; it does not write the IP address itself into the record.'),
+        text('The site also uses Cloudflare Web Analytics, Cloudflare’s own measurement tool. It uses no cookies either and stores nothing in your browser.'),
+        text('Cloudflare is sent the address of the page you open, the address of the page that brought you here, your browser, operating system, device type and country, and speed details, such as how long the page takes to load and respond. Cloudflare says that it does not keep your IP address for these statistics.'),
+        text('The list inside a share link is not sent to either of them.'),
         heading('Ads'),
         text('Pages may show cards for our own apps. They are plain links with no tracking code.'),
         text('Kurala may also show Google AdSense ads. You are asked first, and Google’s ad code is loaded only if you accept. If you declined, or never saw such a question, it was not loaded.'),

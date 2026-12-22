@@ -4,6 +4,7 @@ Yalnız repoda yazılı ya da kodda/git geçmişinde görünen kararlar. Yeni te
 
 | Tarih | Karar | Neden | Alternatif | Kaynak |
 | --- | --- | --- | --- | --- |
+| 22.12.2026 | Gizlilik metni Cloudflare Web Analytics'i de anlatır | Betiği Cloudflare canlı sayfalara kendisi ekler, repoda yoktur; metin yalnız Umami'yi sayıyordu. Betik okundu: sayfa adresinden `#` ve `?` sonrasını siler, yani paylaşılan liste gönderilmez | Ölçümü Cloudflare panelinden kapatmak (o zaman metindeki iki paragraf çıkarılır) | `i18n/info.ts`, [Cloudflare, RUM beacon](https://developers.cloudflare.com/speed/observatory/rum-beacon/) |
 | 22.12.2026 | Her sayfanın başında AdSense hesabını bildiren `google-adsense-account` etiketi var; AdSense kodu (script) yok | Google incelemede hesabı sayfada görebilsin. Etiket betik yüklemez, çerez bırakmaz; gizlilik metni olduğu gibi doğru kalır | AdSense kodunu her sayfaya koymak (ziyaretçi izin vermeden Google'dan betik yüklerdi) | `index.html`, `public/ads.txt`, `i18n/search-files.test.ts` |
 | – | React 19 + TypeScript + Vite; çark HTML5 Canvas | Tarayıcıda, sunucusuz çark | – | `package.json`, `components/Wheel.tsx`, `docs/PRODUCT_ANALYSIS.md` 2.2 |
 | – | Hesap ve sunucu yok; veri `localStorage`, paylaşım listesi URL hash'inde | Hesapsız, gizlilik dostu kullanım | Sunucu/veritabanı (kapsam dışı) | `docs/PRODUCT_ANALYSIS.md` 2.2, 2.7 |
