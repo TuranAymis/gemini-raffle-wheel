@@ -3,6 +3,8 @@ import { cleanName } from './options';
 /** The most entries one draw takes, and the most winners or reserves it picks. */
 export const MAX_ENTRIES = 10_000;
 export const MAX_PLACES = 50;
+/** A line may hold more than a name, e.g. a ticket number. Cutting it short could make two people look like one. */
+const MAX_LINE_LENGTH = 200;
 
 /** Fills an array with random 32-bit numbers. The browser's secure generator by default; tests pass their own. */
 export type RandomSource = (into: Uint32Array) => void;
@@ -27,7 +29,7 @@ export function randomBelow(below: number, random: RandomSource = secureRandom):
 
 /** The names in a text with one name per line. Empty lines are skipped; names past MAX_ENTRIES are only counted. */
 export function parseEntries(text: string): { names: string[]; overflow: number } {
-  const names = text.split(/\r\n|\r|\n/).map(cleanName).filter((name) => name !== '');
+  const names = text.split(/\r\n|\r|\n/).map((line) => cleanName(line, MAX_LINE_LENGTH)).filter((name) => name !== '');
   return { names: names.slice(0, MAX_ENTRIES), overflow: Math.max(0, names.length - MAX_ENTRIES) };
 }
 

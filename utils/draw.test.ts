@@ -34,6 +34,11 @@ describe('the list', () => {
     expect(parseEntries('  Ayşe   Yılmaz \r\n\r\nMehmet\nAli').names).toEqual(['Ayşe Yılmaz', 'Mehmet', 'Ali']);
   });
 
+  it('does not take two long lines for one person', () => {
+    const start = 'Ayşe Yılmaz, Kadıköy şubesi, yılbaşı kampanyası, katılım numarası';
+    expect(prepareEntries(parseEntries(`${start} 1041\n${start} 1042`).names, true).distinct).toBe(2);
+  });
+
   it('counts the names that do not fit', () => {
     const { names, overflow } = parseEntries(Array.from({ length: MAX_ENTRIES + 3 }, (_, i) => `n${i}`).join('\n'));
     expect(names).toHaveLength(MAX_ENTRIES);

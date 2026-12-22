@@ -19,7 +19,7 @@ export const MAX_OPTION_LENGTH = 60;
 const keyOf = (name: string) => name.toLocaleLowerCase('tr-TR');
 
 /** Trims, collapses inner spaces and limits the length. Empty names come back as "". */
-export const cleanName = (raw: string): string => raw.replace(/\s+/g, ' ').trim().slice(0, MAX_OPTION_LENGTH);
+export const cleanName = (raw: string, max = MAX_OPTION_LENGTH): string => raw.replace(/\s+/g, ' ').trim().slice(0, max);
 
 export interface AddResult {
   list: string[];
