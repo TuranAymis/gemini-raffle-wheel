@@ -117,8 +117,7 @@ Site hakkındaki sayfalar (`i18n/info.ts`), her sayfanın altından açılır:
 ## 📁 Proje Yapısı
 
 ```
-├── public/
-│   └── participants.json     # Katılımcı listesi
+├── public/                  # Simge, paylaşım görseli, robots.txt
 ├── components/
 │   └── Wheel.tsx            # Çark bileşeni
 ├── utils/
