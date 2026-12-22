@@ -46,6 +46,14 @@ describe('what the privacy text says', () => {
     ]);
   });
 
+  it('names both measurement tools: ours, and the one Cloudflare adds to the live pages', () => {
+    for (const locale of ['tr', 'en'] as const) {
+      const privacy = JSON.stringify(INFO.privacy[locale]);
+      expect(privacy).toContain('Umami');
+      expect(privacy).toContain('Cloudflare Web Analytics');
+    }
+  });
+
   it('is still true: no cookies and no requests of its own', () => {
     expect(CODE).not.toMatch(/document\.cookie|sessionStorage|indexedDB|\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket/);
   });

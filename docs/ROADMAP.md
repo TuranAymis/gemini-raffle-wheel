@@ -26,7 +26,8 @@ Son güncelleme: 22 Aralık 2026 · Site: kurala.fun
 - [x] Sayfalara özgü metinler ve çarktan uzak reklam yerleri (PR #39, 22 Aralık)
 - [ ] Yeni sayfalara ve reklam yerlerine gerçek telefonda bak
 - [x] AdSense hesabındaki Siteler sayfasında yazan nedeni oku **(Turan)**: "politika ihlali" yazıyor, hangisi olduğu yazmıyor (22 Aralık)
-- [ ] AdSense hesabını bildiren etiket her sayfanın başında
+- [x] AdSense hesabını bildiren etiket her sayfanın başında (PR #41, 22 Aralık)
+- [ ] Gizlilik metni sitenin iki ölçüm aracını da anlatıyor
 
 ## 4. AdSense
 
