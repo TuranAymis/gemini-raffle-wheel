@@ -20,13 +20,13 @@ import { shareOrCopy } from './utils/nativeShare';
 import { loadSavedWheels, removeWheel, saveWheel, storeSavedWheels, type SavedWheel } from './utils/savedWheels';
 import { addToHistory, loadHistory, saveHistory, type HistoryEntry } from './utils/history';
 import { WHEEL_PALETTE, assignSliceColors } from './components/wheelPalette';
-import { applyLocale, formatNumber, isLocale, saveLocale, startingLocale, translate, type Locale } from './i18n';
+import { applyLocale, drawHref, formatNumber, isLocale, saveLocale, startingLocale, translate, type Locale } from './i18n';
 import { MESSAGES, type MessageKey } from './i18n/messages';
 import { applyTheme, initialTheme, saveTheme, type Theme } from './theme/tokens';
 import { CONFETTI_MS, prefersReducedMotion } from './utils/motion';
 import TemplatesDialog, { type ApplyMode } from './components/TemplatesDialog';
 import { optionsFor, templateById, templateMatching, type Template } from './templates/data';
-import TopBar from './components/TopBar';
+import TopBar, { navClass } from './components/TopBar';
 import OptionsPanel, { type ImportStatus } from './components/OptionsPanel';
 import ResultDialog from './components/ResultDialog';
 import HistoryDialog from './components/HistoryDialog';
@@ -490,10 +490,12 @@ const App: React.FC = () => {
         onLocale={setLocale}
         theme={theme}
         onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
-        onWheel={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
-        onTemplates={() => setTemplatesOpen(true)}
-        onHistory={() => setHistoryOpen(true)}
-      />
+      >
+        <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })} aria-current="page" className={navClass}>{t('nav.wheel')}</button>
+        <a href={drawHref(locale)} className={navClass}>{t('draw.nav')}</a>
+        <button type="button" onClick={() => setTemplatesOpen(true)} className={navClass}>{t('templates.title')}</button>
+        <button type="button" onClick={() => setHistoryOpen(true)} className={navClass}>{t('history.title')}</button>
+      </TopBar>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-md py-lg pb-24 md:px-lg md:py-xl md:pb-xl md:grid md:grid-cols-12 md:gap-lg">
         <section aria-labelledby="wheel-heading" className="md:col-span-7 flex flex-col items-center">
@@ -566,7 +568,12 @@ const App: React.FC = () => {
               <p className="text-center text-label-sm text-ink-secondary">{t('wheel.hint')}</p>
             </>
           )}
-
+          <a
+            href={drawHref(locale)}
+            className="mt-sm inline-flex min-h-[44px] items-center rounded-control px-sm text-center text-label-md text-primary-hover underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          >
+            {t('draw.fromWheel')} →
+          </a>
         </section>
 
         {sheetOpen && (
@@ -615,7 +622,7 @@ const App: React.FC = () => {
           {historyError && <p className="mt-sm text-body-sm text-warning">{t('history.storageError')}</p>}
         </section>
 
-        <SiteLinks t={t} locale={locale} />
+        <SiteLinks />
       </main>
 
       {ADSENSE_ENABLED && consent === null && <ConsentBanner t={t} onAnswer={answerConsent} />}

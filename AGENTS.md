@@ -15,12 +15,12 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 - Çalıştır: `npm run dev` (port 3000)
 - Test: `npm test` (Vitest); `npm run test:e2e` (Playwright; production build'i derleyip 4173'te sunar), `npm run test:e2e:smoke`, `npm run test:e2e:regression`; tarayıcılar bir kez `npx playwright install chromium firefox webkit` ile kurulur (bildirim testi üçünde de çalışır)
 - Tip kontrolü: `npx tsc --noEmit` (script yok)
-- Build: `npm run build` (Vite + `scripts/build-locale-pages.mjs` ile `/tr/` ve `/en/` sayfaları)
+- Build: `npm run build` (Vite + `scripts/build-locale-pages.mjs` ile adresi olan sayfalar: çark ve kura çekme, Türkçe ve İngilizce)
 - Çeviri mesajları: `npm run i18n` (`scripts/build-messages.mjs`)
 - CI (`.github/workflows/ci.yml`): PR'da ve `main`'e push'ta `npm ci`, `tsc`, `test`, `build`; deploy adımı yok.
 
 ## Yapı (kök dizinde düz yapı, `src/` yok)
-- `App.tsx`, `index.tsx` — uygulama girişi; `components/` — çark, paneller, diyaloglar, `AdSlot`, `ConsentBanner`
+- `index.tsx` — giriş; `App.tsx` — çark, `DrawApp.tsx` — kura çekme (`/tr/kura-cekme/`, `/en/name-draw/`; yalnız orada yüklenir); `components/` — çark, paneller, diyaloglar, `AdSlot`, `ConsentBanner`
 - `utils/` — seçenekler, CSV/Excel içe aktarma, paylaşım, geçmiş, kontrast, ses
 - `i18n/` — dil mesajları ve dil yolu; metin kaynağı `docs/tasarim/metin-sozlugu.md`
 - `templates/` — hazır şablon verisi (`docs/sablonlar/hazir-sablonlar.json`)
