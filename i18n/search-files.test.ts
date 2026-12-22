@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { SEARCH_TEXTS } from '../scripts/search-texts.mjs';
 import { sitemap as buildSitemap } from '../scripts/sitemap.mjs';
-import { PAGE_IDS, PATH_LOCALES, pagePath } from './index';
+import { TEMPLATES } from '../templates/data';
+import { LIST_IDS, PAGE_IDS, PATH_LOCALES, listTemplates, pagePath } from './index';
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const all = (text: string, pattern: RegExp) => [...text.matchAll(pattern)].map((match) => match[1]!);
@@ -28,6 +30,30 @@ describe('the sitemap', () => {
     const alternates = all(sitemap, /<xhtml:link [^>]*href="([^"]+)"/g);
     expect(alternates.length).toBeGreaterThan(0);
     for (const address of alternates) expect(addresses).toContain(address);
+  });
+});
+
+describe('the pages', () => {
+  const texts = SEARCH_TEXTS as Record<string, Record<'tr' | 'en', { title: string; description: string; short: string }>>;
+
+  it('each have their own title and description for search results, short enough to be shown', () => {
+    const shown = PAGE_IDS.flatMap((page) => [texts[page]!.tr, texts[page]!.en]);
+    expect(new Set(shown.map(({ title }) => title)).size).toBe(PAGE_IDS.length * 2);
+    for (const { title, description, short } of shown) {
+      expect(title).toMatch(/ \| Kurala$/);
+      expect(title.length, title).toBeLessThanOrEqual(70);
+      expect(description.length, description).toBeLessThanOrEqual(180);
+      expect(short.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('show ready-made lists that exist and need no names filled in', () => {
+    for (const page of LIST_IDS) {
+      expect(listTemplates(page).length).toBeGreaterThan(0);
+      for (const id of listTemplates(page)) {
+        expect(TEMPLATES.find((template) => template.id === id)?.requiresCustomization, id).toBe(false);
+      }
+    }
   });
 });
 

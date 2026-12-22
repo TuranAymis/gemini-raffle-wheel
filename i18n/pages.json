@@ -1,8 +1,24 @@
 {
-  "draw": { "tr": "/tr/kura-cekme/", "en": "/en/name-draw/" },
-  "coin": { "tr": "/tr/yazi-tura/", "en": "/en/flip-a-coin/" },
-  "cook": { "tr": "/tr/bugun-ne-pisirsem/", "en": "/en/what-to-cook/" },
-  "number": { "tr": "/tr/rastgele-sayi/", "en": "/en/random-number/" },
-  "dice": { "tr": "/tr/zar-at/", "en": "/en/roll-dice/" },
-  "yesno": { "tr": "/tr/evet-hayir-carki/", "en": "/en/yes-or-no-wheel/" }
+  "tools": {
+    "draw": { "tr": "/tr/kura-cekme/", "en": "/en/name-draw/" },
+    "coin": { "tr": "/tr/yazi-tura/", "en": "/en/flip-a-coin/" },
+    "cook": { "tr": "/tr/bugun-ne-pisirsem/", "en": "/en/what-to-cook/" },
+    "number": { "tr": "/tr/rastgele-sayi/", "en": "/en/random-number/" },
+    "dice": { "tr": "/tr/zar-at/", "en": "/en/roll-dice/" },
+    "yesno": { "tr": "/tr/evet-hayir-carki/", "en": "/en/yes-or-no-wheel/" }
+  },
+  "lists": {
+    "movies": { "tr": "/tr/film-onerisi/", "en": "/en/movie-picker/", "templates": ["film-gecesi"] },
+    "imdb": { "tr": "/tr/imdb-top-250/", "en": "/en/imdb-top-250/", "templates": ["imdb-top-250"] },
+    "series": { "tr": "/tr/dizi-onerisi/", "en": "/en/tv-series-picker/", "templates": ["dizi-secici"] },
+    "eat": { "tr": "/tr/bugun-ne-yesem/", "en": "/en/what-to-eat/", "templates": ["bugun-ne-yiyelim"] },
+    "truths": { "tr": "/tr/dogruluk-sorulari/", "en": "/en/truth-questions/", "templates": ["dogruluk-sorulari-hafif"] },
+    "truthdare": { "tr": "/tr/dogruluk-mu-cesaret-mi/", "en": "/en/truth-or-dare/", "templates": ["dogruluk-mu-cesaret-mi"] },
+    "whoami": { "tr": "/tr/ben-kimim-oyunu/", "en": "/en/who-am-i/", "templates": ["kim-ben-hayvan"] },
+    "charades": { "tr": "/tr/sessiz-sinema/", "en": "/en/charades/", "templates": ["charades-gunluk-hareketler"] },
+    "country": { "tr": "/tr/ulke-carki/", "en": "/en/country-wheel/", "templates": ["hangi-ulkeye-gidelim"] },
+    "sketch": { "tr": "/tr/cizim-fikirleri/", "en": "/en/drawing-ideas/", "templates": ["cizim-hizli-nesneler"] },
+    "rather": { "tr": "/tr/ya-bunu-ya-sunu/", "en": "/en/would-you-rather/", "templates": ["would-you-rather-kucuk-keyifler", "would-you-rather-imkansiz-secimler"] },
+    "never": { "tr": "/tr/hic-yapmadim/", "en": "/en/never-have-i-ever/", "templates": ["never-have-i-ever-kucuk-maceralar"] }
+  }
 }
