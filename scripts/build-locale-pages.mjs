@@ -11,6 +11,7 @@ const SITE = 'https://kurala.fun';
 const PAGES = {
   en: {
     lang: 'en',
+    name: 'English',
     ogLocale: 'en_US',
     title: 'Kurala: Free Online Raffle and Random Picker Wheel',
     description:
@@ -25,6 +26,7 @@ const PAGES = {
   },
   tr: {
     lang: 'tr',
+    name: 'Türkçe',
     ogLocale: 'tr_TR',
     title: 'Kurala: Ücretsiz Online Kura ve Rastgele Seçim Çarkı',
     description:
@@ -41,7 +43,11 @@ const PAGES = {
 
 const template = readFileSync(join(root, 'index.html'), 'utf8');
 
-// The address each page answers at, and the page that the root address is treated as.
+// The page the root address is treated as, and the one for every other language. It is named by its own address, not
+// by the root: a search engine ignores an hreflang address whose canonical is another page.
+const DEFAULT = 'en';
+
+// The address each page answers at.
 const addressOf = (locale) => `${SITE}/${locale}/`;
 
 function render(locale, { canonicalLocale }) {
@@ -52,7 +58,7 @@ function render(locale, { canonicalLocale }) {
     `    <link rel="canonical" href="${canonical}" />`,
     `    <link rel="alternate" hreflang="tr" href="${addressOf('tr')}" />`,
     `    <link rel="alternate" hreflang="en" href="${addressOf('en')}" />`,
-    `    <link rel="alternate" hreflang="x-default" href="${SITE}/" />`,
+    `    <link rel="alternate" hreflang="x-default" href="${addressOf(DEFAULT)}" />`,
     `    <meta property="og:locale" content="${page.ogLocale}" />`,
     `    <meta property="og:title" content="${page.title}" />`,
     `    <meta property="og:description" content="${page.ogDescription}" />`,
@@ -61,10 +67,16 @@ function render(locale, { canonicalLocale }) {
     `    <meta name="twitter:description" content="${page.twitterDescription}" />`,
   ].join('\n');
 
+  // Plain links to the other language, so a crawler that starts on one page finds the rest.
+  const links = Object.entries(PAGES)
+    .map(([code, { name }]) => `<a href="/${code}/" hreflang="${code}" lang="${code}">${name}</a>`)
+    .join(' · ');
+
   const main = `
       <main style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem; font-family: Inter, system-ui, sans-serif">
         <h1 style="font-size: 2rem; font-weight: 700; margin: 0 0 0.75rem">${page.heading}</h1>
 ${page.paragraphs.map((text, index) => `        <p style="margin: ${index === page.paragraphs.length - 1 ? '0' : '0 0 0.75rem'}">${text}</p>`).join('\n')}
+        <p style="margin: 1.5rem 0 0">${links}</p>
       </main>
     `;
 
@@ -82,7 +94,7 @@ ${page.paragraphs.map((text, index) => `        <p style="margin: ${index === pa
 }
 
 // The root address keeps the English text and points its canonical at the English page.
-writeFileSync(join(root, 'index.html'), render('en', { canonicalLocale: 'en' }));
+writeFileSync(join(root, 'index.html'), render(DEFAULT, { canonicalLocale: DEFAULT }));
 for (const locale of ['tr', 'en']) {
   mkdirSync(join(root, locale), { recursive: true });
   writeFileSync(join(root, locale, 'index.html'), render(locale, { canonicalLocale: locale }));
