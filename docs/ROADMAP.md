@@ -1,16 +1,19 @@
 # Kurala yol haritası
 
-Son güncelleme: 22 Aralık 2026 · Site: kurala.fun
+Son güncelleme: 24 Aralık 2026 · Site: kurala.fun
 
 **Hedef:** aramadan ziyaretçi almak ve reklamla kazanmak. Ücretli özellik yok.
-**Şu an:** 3. adım.
+**Dil ve kapsam:** global site, ana dili İngilizce (Turan, 22 Aralık).
+**Şu an:** 4. adım, reklam başvurusu incelemede. 1. ve 3. adımda birer iş açık.
 
 ## 1. Google erişimi
 
 - [x] Googlebot'a dönen 403 hatası kalktı
 - [x] Site haritası gönderildi
 - [x] Kök adres ve kura çekme sayfası Google dizininde
-- [ ] /tr/, /en/ ve öteki araç sayfaları Google dizininde
+- [x] /tr/ ve /en/ ana sayfaları Google dizininde (24 Aralık)
+- [x] İlk araç ve şablon sayfaları Google dizininde: Türkçede kura çekme, yazı tura, ne pişirsem, rastgele sayı, film ve dizi önerisi, İngilizcede kura çekme (24 Aralık)
+- [ ] Öteki araç ve şablon sayfaları Google dizininde, önce İngilizceler: 42 sayfadan 35'ini Google 24 Aralık'ta henüz görmemişti
 
 ## 2. Aranan sayfalar
 
@@ -24,21 +27,22 @@ Son güncelleme: 22 Aralık 2026 · Site: kurala.fun
 
 - [x] Gizlilik, hakkında ve iletişim sayfaları (PR #38, 22 Aralık)
 - [x] Sayfalara özgü metinler ve çarktan uzak reklam yerleri (PR #39, 22 Aralık)
-- [ ] Yeni sayfalara ve reklam yerlerine gerçek telefonda bak
-- [x] AdSense hesabındaki Siteler sayfasında yazan nedeni oku **(Turan)**: "politika ihlali" yazıyor, hangisi olduğu yazmıyor (22 Aralık)
+- [ ] Yeni sayfalara ve reklam yerlerine gerçek telefonda bak **(Turan)**
 - [x] AdSense hesabını bildiren etiket her sayfanın başında (PR #41, 22 Aralık)
-- [ ] Gizlilik metni sitenin iki ölçüm aracını da anlatıyor
+- [x] Gizlilik metni sitenin iki ölçüm aracını da anlatıyor (PR #42, 22 Aralık)
 
 ## 4. AdSense
 
-- [ ] Ana araç sayfaları dizine girince yeniden başvur **(Turan)**
+- [x] Ana araç sayfaları dizine girince başvur **(Turan)** (23 Aralık)
+- [ ] Google'ın yanıtı: başvuru incelemede
 - [ ] Onay gelince gerçek reklamı aç; Avrupa'daki ziyaretçiler için Google'ın onayladığı bir çerez onayı kullan
 - [ ] Gelir başlamadan mali müşavire vergiyi sor **(Turan)**
 
 ## 5. Veriye göre büyütme
 
 - [ ] Search Console'da ilk tıklamaları incele, zayıf sayfaları düzelt *(öneri)*
-- [ ] Sıradaki konuları seç: renk, seviyor sevmiyor, harf, şans, ceza, şişe çevirmece *(öneri)*
+- [ ] İngilizce aramalara göre konu listesi çıkar, şimdiye kadarki konular Türkçe aramalara göre seçildi *(öneri)*
+- [ ] Sıradaki konuları o listeden seç; Türkçe adaylar: renk, seviyor sevmiyor, harf, şans, ceza, şişe çevirmece *(öneri)*
 - [ ] Ziyaretçi gelince film önerisi ve ne pişirsem için satış ortaklığını değerlendir *(öneri)*
 
 ## Bu dosya nasıl takip edilir
