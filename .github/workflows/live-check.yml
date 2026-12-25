@@ -1,0 +1,37 @@
+name: Live site check
+
+# Opens the published site and tries it: docs/DEPLOY.md. It reads only, and publishes nothing.
+# deploy.yml runs it after every publish. A pull request that changes the check itself tries it on the site as it is now.
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'live/**'
+      - 'playwright.live.config.ts'
+      - '.github/workflows/live-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  live-check:
+    name: Check kurala.fun
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:live
+      - name: Keep the traces of a failed check
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-check
+          path: test-results
+          retention-days: 14
