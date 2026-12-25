@@ -18,6 +18,7 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 - Build: `npm run build` (Vite + `scripts/build-locale-pages.mjs` ile adresi olan sayfalar (çark, araçlar ve aranan hazır şablonlar, Türkçe ve İngilizce) ve `sitemap.xml`)
 - Çeviri mesajları: `npm run i18n` (`scripts/build-messages.mjs`)
 - CI (`.github/workflows/ci.yml`): PR'da ve `main`'e push'ta `npm ci`, `tsc`, `test`, `build`; deploy adımı yok.
+- Yayın sonrası kontrol: `npm run test:live` canlı siteyi dener; `deploy.yml` her yayından sonra kendisi çalıştırır. Yayın, kontrol ve geri alma: `docs/DEPLOY.md`
 
 ## Yapı (kök dizinde düz yapı, `src/` yok)
 - `index.tsx` — giriş; `App.tsx` — çark, `ToolPage.tsx` — kendi adresi olan araçların ortak sayfası (yalnız o adreslerde yüklenir); `tools/` — araçların kendisi (kura çekme, yazı tura, ne pişirsem, rastgele sayı, zar, evet hayır, sevgiliye sorular, taş kağıt makas, geri sayım); `tools/ListTool.tsx` — hazır şablon sayfaları; `i18n/pages.json` — araçların ve şablon sayfalarının adresleri (uygulama da derleme de bunu okur); `i18n/info.ts` — gizlilik, hakkında ve iletişim metinleri ile iletişim adresi; `components/` — çark, paneller, diyaloglar, `AdSlot`, `ConsentBanner`
@@ -27,6 +28,7 @@ Tarayıcıda çalışan seçenek çarkı: liste oluştur, çarkı döndür, rast
 - `guides/` — her sayfanın kendi anlatımı, örnekleri ve soruları (Türkçe ve İngilizce, sayfa başına bir dosya; her sayfa yalnız kendininkini yükler)
 - `theme/` — tasarım token'ları; `ads/` — reklam ve onay mantığı
 - `e2e/` — `pages/` (page object), `tests/smoke/`, `tests/regression/`, `fixtures.ts`
+- `live/` — canlı siteyi deneyen testler (`playwright.live.config.ts`)
 - `public/` — favicon, manifest, `og-image.png`, `robots.txt`, `ads.txt`
 
 ## Konvansiyonlar
